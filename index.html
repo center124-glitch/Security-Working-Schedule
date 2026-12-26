@@ -346,7 +346,22 @@ tr.rkn td{background:rgba(166,61,47,.07)}
 /* ===== v16: แถบสัญลักษณ์ + บันทึกเปลี่ยนวันหยุด ===== */
 .lgbar{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 8px}.lgbar span{padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}.lgbar .lgp{background:transparent;border:1px dashed var(--bd);color:var(--mu)}
 #ts{z-index:90}/* แจ้งเตือน (มีปุ่มเลิกทำ) ต้องอยู่เหนือหน้าต่างเปลี่ยนวันหยุด/ตัวอย่างรายงาน */
-td .pd{display:block;font-size:9.5px;line-height:1;font-weight:800;opacity:.95;margin-top:1px;letter-spacing:-.2px}
+td .pd{display:block;width:max-content;max-width:100%;margin:2px auto 0;padding:1px 3px;border-radius:5px;font-size:11px;line-height:1.15;font-weight:800;letter-spacing:-.3px;background:#EEF2FF;color:#3730A3;box-sizing:border-box}
+td .pd.pq{background:#FEF3C7;color:#92400E}td .pd.bad{background:#DC2626;color:#fff}
+html[data-theme=dark] td .pd{background:#312E81;color:#E0E7FF}html[data-theme=dark] td .pd.pq{background:#78350F;color:#FEF3C7}html[data-theme=dark] td .pd.bad{background:#DC2626;color:#fff}
+td .pd.cv2{background:#D1FAE5}html[data-theme=dark] td .pd.cv2{background:#064E3B}
+.lgbad{border-color:#DC2626!important;color:#DC2626!important;font-weight:700}
+.swsum{padding:7px 10px;border-radius:10px;font-weight:700;font-size:13px;margin:4px 0 8px;background:color-mix(in srgb,#10B981 14%,var(--card));color:var(--tx)}.swsum.pq{background:color-mix(in srgb,#F59E0B 18%,var(--card))}.swsum.bad{background:color-mix(in srgb,#EF4444 16%,var(--card))}
+.swc{border:1px solid var(--bd);border-left:5px solid #10B981;border-radius:12px;padding:8px 10px;margin-bottom:8px;background:var(--card);color:var(--tx)}.swc.pend{border-left-color:#F59E0B}.swc.bad{border-left-color:#DC2626}
+.swch{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.swst{margin-left:auto;font-size:12px;font-weight:700;color:#047857}.swc.pend .swst{color:#B45309}.swc.bad .swst,.swmsg{color:#C81E1E}
+html[data-theme=dark] .swst{color:#6EE7B7}html[data-theme=dark] .swc.pend .swst{color:#FCD34D}html[data-theme=dark] .swc.bad .swst,html[data-theme=dark] .swmsg{color:#FCA5A5}
+.swdd{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:6px 0}.swdd>div{background:var(--bg);border-radius:9px;padding:5px 9px;min-width:0}.swdd small{display:block;font-size:11.5px}.swdd b{font-size:15px}
+.swmsg{font-size:12.5px;font-weight:600;margin-bottom:4px}.swcf{display:flex;justify-content:space-between;align-items:center;gap:8px}.swcf>span{display:flex;gap:6px;flex:none}.swcf button{min-height:36px;padding:4px 10px;font-size:12.5px}
+.swcur{width:100%;padding:6px 10px;border-radius:9px;background:color-mix(in srgb,#10B981 14%,var(--card))}.swcur.pq{background:color-mix(in srgb,#F59E0B 18%,var(--card))}.swcur.bad{background:color-mix(in srgb,#EF4444 16%,var(--card))}
+.pg.fm .fo p{margin:0 0 3px;display:grid;grid-template-columns:26px 1fr}.pg.fm .fo p:last-child{margin:0}.pg.fm .fo p>b{color:#1F3A5F}
+.pg.fm table.num th,.pg.fm table.num td{text-align:center}.pg.fm table.num.c1 th:first-child,.pg.fm table.num.c1 td:first-child,.pg.fm table.num.c2 td:nth-child(2),.pg.fm table.num.c2 td:nth-child(3),.pg.fm table.num tr.gh2 td{text-align:left}
+.pg.fm .swreg td{padding:3px 6px}.pg.fm .swreg th{text-align:center;line-height:1.25}.pg.fm .swreg td.swv{white-space:normal;line-height:1.3}.pg.fm .swreg td.swv small{font-size:10.5px;color:#991B1B}
+.pg.fm .wsw{font-size:10px;margin-left:2px}.pg.fm .wsw.bad{color:#B91C1C}
 td .pd.cv2{color:#0B5E52}html[data-theme=dark] td .pd.cv2{color:#5EEAD4}
 #nbcd{min-height:38px;border-radius:10px;border:1px solid color-mix(in srgb,#0F766E 40%,var(--bd));background:color-mix(in srgb,#14B8A6 8%,var(--card));font-weight:700}
 .bswn{display:inline-block;min-width:18px;padding:0 5px;margin-left:5px;border-radius:9px;background:var(--ax);color:#fff;font-size:11px;line-height:18px;text-align:center}
@@ -662,7 +677,7 @@ html[data-theme=dark] header .hnav #nf.on,html[data-theme=dark] header .hnav #nd
 .pvck{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:12px;background:rgba(20,196,130,.12);border:1px solid rgba(20,196,130,.45);font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
 .pvck input{width:auto;margin:0}
 .pg table.wg{table-layout:fixed;font-size:10px;width:100%}
-.fm .wg th,.fm .wg td{padding:0!important;text-align:center;height:18px;line-height:17px;overflow:hidden;font-variant-numeric:tabular-nums}
+.fm .wg th,.fm .wg td{padding:0!important;text-align:center;height:var(--rh,18px);line-height:calc(var(--rh,18px) - 1px);overflow:hidden;font-variant-numeric:tabular-nums}
 .fm .wg th{font-size:9px;line-height:11px;padding:2px 0!important;font-weight:700}
 .fm .wg .gn{width:20px}.fm .wg .gm{width:148px;text-align:left!important;padding-left:4px!important;text-overflow:ellipsis;font-size:10.5px}
 .fm .wg .gt{width:33px;font-size:10.5px}.fm .wg td.gt{background:#F8FAFC}
@@ -672,6 +687,7 @@ html[data-theme=dark] header .hnav #nf.on,html[data-theme=dark] header .hnav #nd
 .wg .gi,.wgl .gi{background:#FCE7F3;color:#BE185D;font-size:8.5px}.wg .gb,.wgl .gb{background:#CCFBF1;color:#0F766E;font-size:8.5px}.wg .gh,.wgl .gh{background:#DBEAFE;color:#1E40AF;font-size:8.5px}
 .wg .ge,.wgl .ge2{background:#FEF3C7;color:#B45309;font-size:8.5px}.wg .gv,.wgl .gv{background:#EDE9FE;color:#5B21B6;font-size:8.5px}.wg .gs,.wgl .gs{background:#E2E8F0;color:#334155;font-size:8.5px}
 .wg .go,.wgl .go{background:#F1F5F9;color:#94A3B8;font-size:8.5px}.wg .gx,.wgl .gx{background:#CCFBF1;color:#115E59;font-size:8.5px;font-weight:700}
+.pg.fm .wg td.g2{line-height:1;font-size:8.5px;font-weight:700}.pg.fm .wg td.g2 i{display:block;font-style:normal;font-size:8.5px;line-height:1;font-weight:700;letter-spacing:-.3px;color:#1E3A8A}.pg.fm .wg td.gbad,.pg.fm .wg td.gbad i{background:#FEE2E2;color:#B91C1C}
 .wg td.gf{background:#E2E8F0}
 .wgl{line-height:1.9;margin:5px 0 0!important}.wgl i{font-style:normal;display:inline-block;min-width:18px;padding:0 4px;border-radius:4px;text-align:center;font-size:10px;line-height:15px;margin-left:5px}
 
@@ -791,7 +807,7 @@ html[data-theme=dark] .swin>b{color:#C7D2FE}
 <noscript><style>#sp{display:none}</style></noscript>
 <div class="w">
 <header id="hd" data-pg="f">
- <h1><svg class="lgo" aria-hidden="true"><use href="#lg"/></svg><span>SBK Security Working Schedule <b class="ver" title="เวอร์ชันของโปรแกรม">v38</b><small id="sub"></small></span></h1>
+ <h1><svg class="lgo" aria-hidden="true"><use href="#lg"/></svg><span>SBK Security Working Schedule <b class="ver" title="เวอร์ชันของโปรแกรม">v39</b><small id="sub"></small></span></h1>
  <nav class="navt hnav" role="tablist" aria-label="เลือกหน้า"><button id="nf" class="on" role="tab">📝 ฟอร์มเช็คชื่อ</button><button id="nd" role="tab">📊 แดชบอร์ดสรุป</button></nav>
  <div class="hact">
   <span class="sy" id="syh" role="button" tabindex="0" title="สถานะการซิงค์ Google Sheets (แตะเพื่อซิงค์ตอนนี้)"></span><select id="mo" aria-label="เลือกเดือนตารางเวร" hidden></select><button id="bi" title="นำเข้าตารางเวร (Excel)" aria-label="นำเข้าตารางเวร">📥<span class="bl"> นำเข้าตารางเวร</span></button><input type="file" id="fi" accept=".xlsx,.xls" hidden>
@@ -831,7 +847,7 @@ html[data-theme=dark] .swin>b{color:#C7D2FE}
    </div>
   </div>
   <div id="lkbar" class="lkbar lk" role="status" aria-live="polite"></div>
-  <div class="lgd lgbar" aria-label="ความหมายสัญลักษณ์"><span class="lgs-p">✓ มา</span><span class="lgs-l">ส สาย</span><span class="lgs-a">✗ ขาด</span><span class="lgs-i">ป่วย ลาป่วย</span><span class="lgs-b">กิจ ลากิจ</span><span class="lgs-h">พร ลาพักร้อน</span><span class="lgs-e">Extra ลาแทนวันหยุดประจำปี</span><span class="lgs-v">ลา ลาอื่น ๆ</span><span class="lgs-sx">หย เปลี่ยนวันหยุด</span><span class="lgs-o">off วันหยุด</span><span class="lgs-ot">OT ทำวันหยุด</span><span class="lgs-cv">แทน ทำงานแทน</span><span class="lgs-sw">สล มาทำแทนวันที่เปลี่ยน</span><span class="lgwe">ส อา = เสาร์-อาทิตย์ (แถบสีฟ้าอ่อน)</span><span class="lgp">⇄9 = วันคู่ที่สลับ</span><span class="lgp">↷12 = ทำแทนของวันที่ 12</span></div>
+  <div class="lgd lgbar" aria-label="ความหมายสัญลักษณ์"><span class="lgs-p">✓ มา</span><span class="lgs-l">ส สาย</span><span class="lgs-a">✗ ขาด</span><span class="lgs-i">ป่วย ลาป่วย</span><span class="lgs-b">กิจ ลากิจ</span><span class="lgs-h">พร ลาพักร้อน</span><span class="lgs-e">Extra ลาแทนวันหยุดประจำปี</span><span class="lgs-v">ลา ลาอื่น ๆ</span><span class="lgs-sx">หย เปลี่ยนวันหยุด</span><span class="lgs-o">off วันหยุด</span><span class="lgs-ot">OT ทำวันหยุด</span><span class="lgs-cv">แทน ทำงานแทน</span><span class="lgs-sw">สล มาทำแทนวันที่เปลี่ยน</span><span class="lgwe">ส อา = เสาร์-อาทิตย์ (แถบสีฟ้าอ่อน)</span><span class="lgp">⇄9 = สลับกับวันที่ 9</span><span class="lgp">⇄25/11 = สลับข้ามเดือน (วัน/เดือน)</span><span class="lgp lgbad">⇄ สีแดง = วันคู่ไม่ครบ/ไม่ตรง</span><span class="lgp">↷12 = ทำแทนของวันที่ 12</span></div>
  <details id="hp" class="hint2 lg" open><summary>❓ วิธีใช้ และความหมายของสถานะ (พับเก็บได้ ระบบจำค่าให้)</summary><div class="lg hint">👆 <b>แตะช่องว่าง = “มา” ทันที</b> • แตะช่องที่มีสถานะแล้ว (หรือช่อง off) = เปิดหน้าต่างเลือก <b>สถานะ + หมายเหตุ</b> พร้อมปุ่มลัด • “เปลี่ยนวันหยุด” กดปุ่ม <b>🔁 เปลี่ยนวันหยุด</b> ด้านบน (หรือแตะช่องแล้วเลือกวันคู่) ระบบบันทึกให้ครบทั้ง 2 วัน และแสดงวันคู่ในช่อง (⇄) • <b>เส้นประสีทอง</b> = ยังไม่มีหมายเหตุ, <b>มุมสามเหลี่ยม</b> = มีหมายเหตุแล้ว • คลิกหัววันที่เพื่อเลือกวัน • บันทึกอัตโนมัติในเครื่อง • ระบบส่งขึ้น Sheets ให้เองหลังแก้ไข 6 วินาที (เมื่อกรอกชื่อผู้บันทึกแล้ว)</div><ul><li><b>มา / สาย</b> — มาปฏิบัติงานในวันทำงานปกติ (สาย = มาช้ากว่าเวลา) นับเป็นวันทำงานทั้งคู่</li><li><b>ขาด</b> — ไม่มาโดยไม่ได้ลา ไม่นับเป็นวันทำงาน</li><li><b>ป่วย ลาป่วย</b> • <b>กิจ ลากิจ</b> • <b>พร ลาพักร้อน</b> • <b>Extra ลาแทนวันหยุดประจำปี</b> • <b>ลา ลาอื่น ๆ</b> (ลาคลอด/ลาบวช/ลาไม่รับค่าจ้าง ฯลฯ) — ช่องตารางแสดงชนิดการลาเลย ทุกชนิดไม่นับเป็นวันขาด และไม่นับในแผนวันทำงาน แต่แยกยอดในแดชบอร์ดและรายงาน (แยกกะกลางวัน/กลางคืนด้วย)</li><li><b>🛡️ ป้องกันกดพลาด</b> — ตารางล็อกอยู่เมื่อเปิดหน้า/ไม่ได้ใช้งาน (แตะ “ปลดล็อก” ก่อนแก้ไข) • ทุกการแก้ไขเลิกทำได้ด้วยปุ่ม ↩ หรือ Ctrl+Z • “📜 ประวัติแก้ไข” ย้อนกลับรายช่องได้ • แตะตอนเลื่อนจอจะไม่ถูกนับ • ติ๊กมาทั้งหมด/ล้างวัน มีถามยืนยันก่อน • เปิด “แตะ 2 ครั้งเพื่อติ๊ก” ได้ถ้าต้องการกันเผลอเพิ่ม</li><li><b>หย เปลี่ยนวันหยุด</b> — วันปกติที่หยุด เพราะไปทำงานในวันหยุดเดิมแทน (จับคู่กับ “สล”)</li><li><b>OT</b> — มาทำในวันหยุด (off) ตามคำสั่ง • <b>แทน</b> — มาทำแทนเพื่อนที่ไม่มา/ลา • <b>สล</b> — มาทำในวันหยุด เพราะไปหยุดวันอื่นแทน (จับคู่กับ “หย”) — ทั้ง 3 แบบนับเป็นวันทำงาน</li></ul></details>
  <div id="fg"></div><div id="fe" class="em" hidden>ไม่พบข้อมูลตามตัวกรอง</div>
 </div>
@@ -919,7 +935,8 @@ html[data-theme=dark] .swin>b{color:#C7D2FE}
  <div class="shf"><button id="shPrev" aria-label="คนก่อนหน้า">◀ ก่อน</button><button id="shNext" aria-label="คนถัดไป">ถัดไป ▶</button><span class="sp"></span><button id="shClr">🧹 ล้างช่องนี้</button><button id="shDone" class="on">✔ เสร็จ</button></div>
 </div></div>
 <script>
-/* v38 — ช่อง “ทำแทน” ระบุและแสดงวันที่ที่เกี่ยวข้องได้ (แทน ↷วันที่) ทั้งตารางฟอร์มและแดชบอร์ด
+/* v39 — ตรวจทานความแม่นยำทั้งระบบ: ทะเบียน/ตรวจวันคู่สลับวันหยุดทุกรายการ • ไม่เขียนทับข้อมูลเครื่องอื่น • ไม่นับวันที่ยังมาไม่ถึง • รายงานรูปแบบทางการ
+   v38 — ช่อง “ทำแทน” ระบุและแสดงวันที่ที่เกี่ยวข้องได้ (แทน ↷วันที่) ทั้งตารางฟอร์มและแดชบอร์ด
    v37 — เปลี่ยนวันหยุดข้ามเดือน (บันทึกทั้ง 2 เดือน + แสดงในเดือนถัดไป) • สร้างตารางเวรเดือนถัดไปล่วงหน้า • นำช่องลงชื่อออกจากรายงาน
    v36 — ตัวหนังสือแถวยอดรวมเป็นสีขาวหนาบนแถบสีเข้ม (ชัดในโหมดสว่าง)
    v35 — แถวยอดรวม หัวหน้า/ตรวจการ (ทอง) และ รปภ. (น้ำเงิน) สีแยกชัด
@@ -985,13 +1002,13 @@ const LVS=new Set(['v','i','b','h','e']);// ชนิดของ "ลา": v �
 const XOFF={p:'o',l:'o',o:'o',c:'c',w:'w'};
 const here=(off,v)=>off?!!XOFF[v]:(v==='p'||v==='l'||v==='o'||v==='c'||v==='w');// มาปฏิบัติงานจริงในวันนั้นหรือไม่
 // upTo = วันที่ล่าสุดที่ "ควรเช็คแล้ว" (ใช้คิดความครบถ้วนของข้อมูล ไม่ให้วันในอนาคตทำให้เปอร์เซ็นต์เพี้ยน)
-function stats(R,s,a,min,upTo){const U=upTo==null?R.days:upTo;let attReg=0,late=0,abs=0,mark=0,plan=0,ot=0,cover=0,swIn=0,swOut=0,leave=0,lvI=0,lvB=0,lvH=0,lvE=0,planTo=0,markTo=0;
+function stats(R,s,a,min,upTo){const U=upTo==null?R.days:upTo;let attReg=0,late=0,abs=0,mark=0,plan=0,ot=0,cover=0,swIn=0,swOut=0,leave=0,lvI=0,lvB=0,lvH=0,lvE=0,planTo=0,markTo=0,fx=0,fs=0,fl=0;/* v39: fx/fs/fl = มาทำวันหยุด/หยุดเปลี่ยน/ลา ที่ลงล่วงหน้า (วันยังมาไม่ถึง) — ไม่นับเป็นวันที่เกิดขึ้นแล้ว */
  for(let d=1;d<=R.days;d++){const v=a[d];
-  if(s.off.includes(d)){const x=XOFF[v];if(x==='o')ot++;else if(x==='c')cover++;else if(x==='w')swIn++;continue;}
-  if(v==='s'){swOut++;continue;}if(LVS.has(v)){leave++;if(v==='i')lvI++;else if(v==='b')lvB++;else if(v==='h')lvH++;else if(v==='e')lvE++;continue;}
+  if(s.off.includes(d)){const x=XOFF[v];if(x&&d>U){fx++;continue;}if(x==='o')ot++;else if(x==='c')cover++;else if(x==='w')swIn++;continue;}
+  if(v==='s'){if(d>U)fs++;else swOut++;continue;}if(LVS.has(v)){if(d>U){fl++;continue;}leave++;if(v==='i')lvI++;else if(v==='b')lvB++;else if(v==='h')lvH++;else if(v==='e')lvE++;continue;}
   plan++;if(d<=U)planTo++;if(!v)continue;mark++;if(d<=U)markTo++;if(v==='p'||v==='l'||v==='o'||v==='c'||v==='w')attReg++;/* v26: o/c/w บนวันปกติ = มาทำงาน */if(v==='l')late++;if(v==='a')abs++;}
- const extra=ot+cover+swIn,att=attReg+extra,max=plan-abs+extra;// max = วันทำงานสูงสุดถ้ามาครบทุกวันปกติ (ยังไม่รวมวันหยุดที่จะมาทำเพิ่ม)
- return{att,attReg,late,abs,mark,plan,ot,cover,swIn,swOut,leave,lvI,lvB,lvH,lvE,lvV:leave-lvI-lvB-lvH-lvE,extra,max,planTo,markTo,pass:att>=min,fail:max<min&&att<min};}
+ const extra=ot+cover+swIn,att=attReg+extra,max=plan-abs+extra+fx;// max = วันทำงานสูงสุดถ้ามาครบทุกวันปกติ (ยังไม่รวมวันหยุดที่จะมาทำเพิ่ม)
+ return{att,attReg,late,abs,mark,plan,ot,cover,swIn,swOut,leave,lvI,lvB,lvH,lvE,lvV:leave-lvI-lvB-lvH-lvE,extra,max,planTo,markTo,fx,fs,fl,pass:att>=min,fail:max<min&&att<min};}
 // ตรวจว่าวัน off ตรงกับ "Day Off" ประจำหรือไม่ (จับข้อมูลพิมพ์ผิดในตารางเวร) — เป็นข้อสังเกต ไม่ใช่ข้อผิดพลาดแน่นอน (เช่นหยุดสลับสัปดาห์)
 function check(R,s){const lab=String(s.dayOff||'').split('/').map(x=>TH.indexOf(normDay(x))).filter(i=>i>=0);if(!lab.length)return'';
  const exp=[];for(let d=1;d<=R.days;d++)if(lab.includes(wdOf(R,d)))exp.push(d);
@@ -1022,13 +1039,15 @@ const lvMatrix=(recs,single,onlyNz)=>{const ty=LVT.filter(x=>!onlyNz||lvAgg(recs
 const lvPages=(recs,ttl,caps)=>{const its=[];let ix=0;[['day','☀️ กะกลางวัน (09.00–21.00 น.)'],['night','🌙 กะกลางคืน (21.00–09.00 น.)']].forEach(([sh,lb])=>{const b=recs.filter(r=>r.sh===sh&&r.c.leave);if(!b.length)return;its.push({h:lb+' — '+b.length+' คน'});b.forEach(r=>its.push({r,i:++ix}));});
  const row=it=>{if(it.h)return`<tr class="gh2"><td colspan="9">${it.h}</td></tr>`;const r=it.r,c=r.c;return`<tr><td>${it.i}</td><td>${r.nm}</td><td>${r.role==='sup'?'หัวหน้า/ตรวจการ':'รปภ.'}</td>${LVT.map(x=>`<td>${c[x[4]]||'-'}</td>`).join('')}<td><b>${c.leave}</b></td></tr>`;};
  let pages=paginate(its,caps);if(!pages.length)pages=[[]];
- return pages.map((pg,i)=>`<div class="rs">${ttl}${i?' (ต่อ)':''}</div>`+(i?'':lvMatrix(recs,false)+'<div class="rs" style="margin-top:12px">รายชื่อผู้ลา แยกตามกะ</div>')+(pg.length?`<table class="cmp"><tr><th style="width:34px">#</th><th>ชื่อ-สกุล</th><th style="width:120px">ตำแหน่ง</th>${LVT.map(x=>`<th>${x[1]}</th>`).join('')}<th>รวม (วัน)</th></tr>${pg.map(row).join('')}</table>`:'<div class="rn">ไม่มีผู้ลาในช่วงนี้</div>')+(i===pages.length-1?'<div class="rn">ตัวเลข = จำนวนวันลา (คน-วัน) • ลาทุกชนิดไม่นับเป็นวันขาดและไม่นับในแผนวันทำงาน • “คน” = จำนวนคนที่ลาอย่างน้อย 1 วัน</div>':''));};
+ return pages.map((pg,i)=>`<div class="rs">${ttl}${i?' (ต่อ)':''}</div>`+(i?'':lvMatrix(recs,false)+'<div class="rs" style="margin-top:12px">รายชื่อผู้ลา แยกตามกะ</div>')+(pg.length?`<table class="cmp num c2"><tr><th style="width:34px">ที่</th><th>ชื่อ-สกุล</th><th style="width:120px">ตำแหน่ง</th>${LVT.map(x=>`<th>${x[1]}</th>`).join('')}<th>รวม (วัน)</th></tr>${pg.map(row).join('')}</table>`:'<div class="rn">ไม่มีผู้ลาในช่วงนี้</div>')+(i===pages.length-1?'<div class="rn">ตัวเลข = จำนวนวันลา (คน-วัน) • ลาทุกชนิดไม่นับเป็นวันขาดและไม่นับในแผนวันทำงาน • “คน” = จำนวนคนที่ลาอย่างน้อย 1 วัน</div>':''));};
 // แดชบอร์ด: แถวรายชื่อผู้ลาแยกกะ
 const lvList=rc=>{let h='';[['day','☀️ กะกลางวัน (09.00–21.00 น.)'],['night','🌙 กะกลางคืน (21.00–09.00 น.)']].forEach(([sh,lb])=>{const b=rc.filter(r=>r.sh===sh&&r.c.leave);if(!b.length)return;h+=`<tr class="lvg"><td colspan="9">${lb} — ${b.length} คน • ${b.reduce((s,r)=>s+r.c.leave,0)} วัน</td></tr>`+b.map((r,i)=>`<tr><td>${i+1}</td><td class="nl"><b>${r.nm}</b></td><td>${r.role==='sup'?'หัวหน้า/ตรวจการ':'รปภ.'}</td>${LVT.map(x=>`<td>${r.c[x[4]]||'-'}</td>`).join('')}<td><b>${r.c.leave}</b></td></tr>`).join('');});return h||'<tr><td colspan="9" class="em">ไม่มีผู้ลาในเดือนนี้ (ตามตัวกรองที่เลือก)</td></tr>';};
 // ข้อความแยกชนิดลา จาก stats() — ว่างเมื่อไม่มีลาพักร้อน/Extra
-function auditData(R,A,NT){const o=[];let nn=0;R.staff.forEach(s=>{const k=s.shift+'|'+s.name,a=A[k]||{},n=NT[k]||{};let si=0,so=0;
- for(let d=1;d<=R.days;d++){const v=a[d];if(s.off.includes(d)?v==='w':false)si++;if(!s.off.includes(d)&&v==='s')so++;if(NEED.has(s.off.includes(d)?({p:'o',l:'o',o:'o',c:'c',w:'w'})[v]:v)&&!n[d])nn++;}
- if(si!==so)o.push(s.name+' — สลับมาทำ '+si+' วัน แต่หยุดเปลี่ยน '+so+' วัน (ควรเท่ากัน ยกเว้นสลับข้ามเดือน)');});
+function auditData(R,A,NT){const o=[];let nn=0;R.staff.forEach(s=>{const k=s.shift+'|'+s.name,a=A[k]||{},n=NT[k]||{};
+ for(let d=1;d<=R.days;d++){const v=a[d];if(NEED.has(s.off.includes(d)?XOFF[v]:v)&&!n[d])nn++;}});
+ /* v39: ตรวจวันคู่ของการเปลี่ยนวันหยุดทีละรายการ และระบุวันที่ที่ผิด (เดิมเทียบแค่จำนวนครั้ง สล = หย จึงไม่พบคู่ที่วันที่ไม่ตรงกัน) */
+ {const L=swPairs(),pn=L.filter(z=>z.st==='pend');L.filter(z=>z.st==='bad').forEach(z=>o.push('เปลี่ยนวันหยุด: '+shortNm(z.s.name)+' '+(z.w?'มาทำวันที่ '+z.w:'หยุดวันที่ '+z.x)+' — '+z.msg));
+  if(pn.length)o.push('เปลี่ยนวันหยุดข้ามเดือน '+pn.length+' รายการ รอข้อมูลของอีกเดือนเพื่อยืนยันวันคู่: '+pn.slice(0,4).map(z=>shortNm(z.s.name)+' ('+(z.w||z.x)+' ⇄ '+pdT(z.cross)+')').join(', '));}
  if(nn)o.push('มี '+nn+' ช่อง (สาย/ขาด/ลา/หยุดเปลี่ยน/OT/ทำแทน/สลับ) ที่ยังไม่มีหมายเหตุ');
  {const ks=new Set(R.staff.map(s=>s.shift+'|'+s.name)),orf=Object.keys(A).filter(k=>!ks.has(k)&&Object.values(A[k]||{}).some(Boolean));// ชื่อในข้อมูลที่ไม่อยู่ในตารางเวร = ไม่ถูกนับ ต้องแจ้งให้รู้
   if(orf.length)o.push('มีข้อมูลเช็คชื่อของ '+orf.length+' รายชื่อที่ไม่ตรงกับตารางเวรปัจจุบัน (สะกดชื่อต่างกัน / ย้ายกะ / ไม่อยู่ในตารางแล้ว) จึงไม่ถูกนับในสรุป: '+orf.slice(0,5).map(k=>k.slice(k.indexOf('|')+1)+(k.startsWith('night')?' (กลางคืน)':' (กลางวัน)')).join(', ')+(orf.length>5?' …':''));}
@@ -1141,10 +1160,10 @@ const TIPC={p:'#14C482',l:'#FF8A1F',a:'#E5383B',s:'#8C6A4F',o:'#079669',c:'#8C6A
 const TIPD={l:'มาช้ากว่าเวลา (นับเป็นวันทำงาน)',a:'ไม่มาโดยไม่ได้ลา (ไม่นับเป็นวันทำงาน)',s:'หยุดวันทำงานปกติ เพราะไปทำงานในวันหยุดเดิมแทน',o:'มาทำงานในวันหยุดตามคำสั่ง (นับเป็นวันทำงาน)',c:'มาทำงานแทนเพื่อนที่ไม่มา/ลา (นับเป็นวันทำงาน)',w:'มาทำในวันหยุด เพราะไปหยุดวันอื่นแทน (นับเป็นวันทำงาน)',v:'ลา — ไม่นับขาด ไม่นับในแผนวันทำงาน',i:'ลาป่วย — ไม่นับขาด ไม่นับในแผนวันทำงาน',b:'ลากิจ — ไม่นับขาด ไม่นับในแผนวันทำงาน',h:'ลาพักร้อน — ไม่นับขาด ไม่นับในแผนวันทำงาน',e:'ลาแทนวันหยุดประจำปี — ไม่นับขาด ไม่นับในแผนวันทำงาน'};
 function tipInfo(i,d){const s=R.staff[i];if(!s)return null;const k=key(s),v=(A[k]||{})[d]||'',off=s.off.includes(d),nt=v?((NT[k]||{})[d]||''):'';
  if(!v)return null;if(!off&&v==='p'&&!nt)return null;
- const ev=off?XOFF[v]:v,lb=LBL[ev]||ST[ev]||ev,col=TIPC[ev]||'#14C482',w=wdOf(R,d),pp=(ev==='s'||ev==='w')?swPartner(nt,d):null;
+ const ev=off?XOFF[v]:v,lb=LBL[ev]||ST[ev]||ev,col=TIPC[ev]||'#14C482',w=wdOf(R,d),pp=(ev==='s'||ev==='w')?swMap(s)[d]:null;
  let h=`<h4>${esc(s.name)}</h4><div class="tm">${s.shift==='day'?'☀️ กะกลางวัน':'🌙 กะกลางคืน'} • ${s.role==='sup'?'หัวหน้า/ตรวจการ':'รปภ.'}</div><div class="tm">📅 วัน${WDN[w]}ที่ ${d} ${MON[R.month]} ${R.year}</div>`;
  h+=`<div class="tc">ตารางเวร: <b>${off?'วันหยุด (off)':'วันทำงานปกติ'}</b> → <span class="tst">${esc(lb)}</span></div><div class="tc">${TIPD[ev]||''}</div>`;
- if(pp){const pa=pp.m===R.month?((A[k]||{})[pp.d]||''):'';h+=`<div class="tc">⇄ วันคู่: <b>วันที่ ${pp.d}${pp.m===R.month?'':' เดือน '+MON[pp.m]}</b>${pa?' ('+esc(LBL[XOFF[pa]&&s.off.includes(pp.d)?XOFF[pa]:pa]||pa)+')':''}</div>`;}
+ if(pp)h+=`<div class="tc">⇄ วันคู่: <b>${pp.p?pdF(R,pp.p):'ยังไม่ได้ระบุ'}</b> — ${pp.ok?'✔ ถูกต้องทั้งสองวัน':(pp.pend?'⏳ ':'⚠️ ')+esc(pp.msg)}</div>`;
  h+=nt?`<div class="tn">📝 ${esc(nt)}</div>`:(NEED.has(ev)?'<div class="tn no">📝 ยังไม่มีหมายเหตุ</div>':'');
  try{const lg=JSON.parse(lsg(LGK())||'[]').filter(z=>z.k===k&&z.d===d).slice(-3).reverse();if(lg.length)h+='<hr><div class="th">🕘 ประวัติช่องนี้ (เครื่องนี้)</div>'+lg.map(z=>`<div class="th">${new Date(z.t).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})} ${new Date(z.t).toLocaleDateString('th-TH',{day:'numeric',month:'short'})} • ${stNm(z.f)} → <b>${stNm(z.s)}</b>${z.w?' • '+esc(z.w):''}</div>`).join('');}catch(e){}
  return{h,c:col};}
@@ -1196,8 +1215,8 @@ function setDay(v,sh){if(v==='p'&&day>lastDay()){toast('วันที่ '+day
  let n=0;const pre=[];mkRows(sh,'all',fq).forEach(r=>{const k=key(r.s);A[k]=A[k]||{};const c=A[k][day],nt=(NT[k]||{})[day]||'',q=k+'|'+day;
   if(v==='p'&&!r.s.off.includes(day)&&!c){pre.push({k,d:day,s:'',n:''});A[k][day]='p';DT[q]=1;n++;}
   if(v===''&&c){pre.push({k,d:day,s:c,n:nt});delete A[k][day];if(NT[k])delete NT[k][day];DT[q]=1;n++;}});
- pre.forEach(z=>logChg(z.k,z.d,z.s,z.n,v==='p'?'p':''));pushUndo((v?`ติ๊กมา วันที่ ${day}`:`ล้างวันที่ ${day}`)+' • '+SHL[sh],pre);save();rf();toast((v?`ติ๊กมาวันที่ ${day} • ${SHL[sh]} แล้ว ${n} คน`:`ล้างวันที่ ${day} • ${SHL[sh]} แล้ว ${n} ช่อง`),true,n?{t:'↩ เลิกทำ',f:()=>undoCells(pre)}:null);}
-function undoCells(pre){pre.forEach(z=>{A[z.k]=A[z.k]||{};logChg(z.k,z.d,A[z.k][z.d]||'',(NT[z.k]||{})[z.d]||'',z.s,1);z.s?A[z.k][z.d]=z.s:delete A[z.k][z.d];NT[z.k]=NT[z.k]||{};z.n?NT[z.k][z.d]=z.n:delete NT[z.k][z.d];DT[z.k+'|'+z.d]=1;});UNDO=UNDO.filter(u=>u.pre!==pre);renderUndo();save();rf();toast('เลิกทำแล้ว ('+pre.length+' ช่อง)');}
+ pre.forEach(z=>logChg(z.k,z.d,z.s,z.n,v==='p'?'p':''));pushUndo((v?`ติ๊กมา วันที่ ${day}`:`ล้างวันที่ ${day}`)+' • '+SHL[sh],pre);save();rf();toast((v?`ติ๊กมาวันที่ ${day} • ${SHL[sh]} แล้ว ${n} คน`:`ล้างวันที่ ${day} • ${SHL[sh]} แล้ว ${n} ช่อง`)+(pre.some(z=>z.s==='s'||z.s==='w')?' • มีช่องที่เคยสลับวันหยุด กรุณาตรวจวันคู่ที่ 🔁 เปลี่ยนวันหยุด':''),true,n?{t:'↩ เลิกทำ',f:()=>undoCells(pre)}:null);}
+function undoCells(pre){if(pre.ext){const f=pre.ext;pre.ext=null;try{f();}catch(e){onAppErr(e.message);}}/* v39: คืนช่องคู่ในเดือนอื่นด้วย */pre.forEach(z=>{A[z.k]=A[z.k]||{};logChg(z.k,z.d,A[z.k][z.d]||'',(NT[z.k]||{})[z.d]||'',z.s,1);z.s?A[z.k][z.d]=z.s:delete A[z.k][z.d];NT[z.k]=NT[z.k]||{};z.n?NT[z.k][z.d]=z.n:delete NT[z.k][z.d];DT[z.k+'|'+z.d]=1;});UNDO=UNDO.filter(u=>u.pre!==pre);renderUndo();save();rf();if(!$('swp').hidden){swFill();renderSwList();}toast('เลิกทำแล้ว ('+pre.length+' ช่อง)');}
 const hhmm=d=>d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}),sg=(s,n)=>(s||'')+'\u0001'+(n||'');
 function setSync(s){syncSt=s;renderSync();}
 function renderSync(){const n=Object.keys(DT).length,cf=Object.keys(CF).length;let c,t;
@@ -1212,40 +1231,54 @@ function syncClick(){if(Object.keys(CF).length)openConf();else if(Object.keys(DT
 // ส่งอัตโนมัติหลังแก้ไข 6 วินาที (ต้องกรอกชื่อผู้บันทึก) — ล้มเหลวจะรอนานขึ้นเรื่อยๆ (15/30/60/120 วินาที)
 function scheduleAuto(){clearTimeout(autoT);if(!autoOn||!$('fb')||!$('fb').value.trim()||!Object.keys(DT).some(x=>!CF[x]))return;
  const w=autoFail?Math.min(120000,15000*2**(autoFail-1)):6000;autoT=setTimeout(async()=>{if(shOn||saving||document.hidden||!navigator.onLine){scheduleAuto();return;}await sendSync(true);scheduleAuto();},w);}
-async function sendSync(auto){if(saving)return;const url=gasUrl(),by=$('fb').value.trim();
+let SNT=0;/* v39: นับรอบที่ส่งสำเร็จ — ใช้ทิ้งผล pull ที่เริ่มก่อนการส่ง (ข้อมูลเก่ากว่า) */
+async function sendSync(auto){if(saving)return;const url=gasUrl(),by=$('fb').value.trim(),Y0=R.year,M0=R.month,same=()=>R.year===Y0&&R.month===M0;
  if(!by){renderSync();if(!auto){toast('กรุณากรอกชื่อผู้บันทึกก่อนส่งขึ้น Sheets',false);$('fb').focus();}return;}lss('sbk_by',by);
  if(!navigator.onLine){renderSync();if(!auto)toast('ออฟไลน์ — ข้อมูลเก็บในเครื่องแล้ว จะส่งให้อัตโนมัติเมื่อกลับมาออนไลน์',false);return;}
  const ks=Object.keys(DT).filter(x=>!CF[x]);if(!ks.length){if(!auto){const c=Object.keys(CF).length;toast(c?'ยังมีช่องที่ขัดแย้งกับผู้ใช้อื่น — กรุณาตรวจสอบก่อนส่ง':'ไม่มีรายการที่รอส่ง',!c);}return;}
- const sent=[];ks.forEach(x=>{const j=x.lastIndexOf('|'),k=x.slice(0,j),p=k.indexOf('|'),d=+x.slice(j+1);if(p<1||!Number.isInteger(d)||d<1||d>R.days){delete DT[x];return;}/* คีย์เสีย/วันเกินเดือน: ทิ้ง ไม่ให้ค้างตลอดไป */
+ let sent=[];ks.forEach(x=>{const j=x.lastIndexOf('|'),k=x.slice(0,j),p=k.indexOf('|'),d=+x.slice(j+1);if(p<1||!Number.isInteger(d)||d<1||d>R.days){delete DT[x];return;}/* คีย์เสีย/วันเกินเดือน: ทิ้ง ไม่ให้ค้างตลอดไป */
   const s=(A[k]||{})[d]||'',nt=s?((NT[k]||{})[d]||''):'';sent.push({k,d,s,nt,x,row:{day:d,shift:k.slice(0,p),name:k.slice(p+1),status:s,note:nt}});});
  if(!sent.length){save();return;}
  saving=true;$('bv').disabled=true;$('bv').textContent='⏳ กำลังส่ง...';setSync('busy');let ok=true;const et=m=>{if(!auto||autoFail<=1)toast(m,false);};
  /* v26: เดิมลบรายการค้างส่งทันทีหลัง POST (mode no-cors อ่านผลไม่ได้) — ถ้าเซิร์ฟเวอร์ไม่ว่าง/เครือข่ายสะดุดตอนตรวจยืนยัน ข้อมูลหายถาวร
     ตอนนี้: ส่งเป็นชุด (≤SYNC_CH แถว ใส่ day รายแถว) → อ่านกลับด้วย doGet → ลบออกจาก “รอส่ง” เฉพาะช่องที่ Sheets ตรงกับที่ส่ง และผู้ใช้ไม่ได้แก้ต่อระหว่างส่ง */
- try{for(let i=0;i<sent.length;i+=SYNC_CH){const ch=sent.slice(i,i+SYNC_CH);await fx(url,{method:'POST',mode:'no-cors',body:JSON.stringify({year:R.year,month:R.month,day:ch[0].d,by,rows:ch.map(z=>z.row)})},1);}
-  const v=await verify(sent);
-  if(!v){ok=false;autoFail++;et(`ส่งแล้ว ${sent.length} ช่อง แต่ยังตรวจยืนยันกับ Sheets ไม่ได้ — เก็บไว้เป็น “รอส่ง” และจะลองส่งใหม่ให้อัตโนมัติ`);}
+ try{/* v39: อ่านค่าปัจจุบันใน Sheets ก่อนส่งเสมอ — ถ้าเครื่องอื่นเพิ่งแก้ช่องเดียวกัน ให้ผู้ใช้เลือก (เดิมส่งทับทันที ข้อมูลของอีกเครื่องหายเงียบ) */
+  const j0=await getJSON(url+'?year='+Y0+'&month='+M0+'&_='+Date.now());if(!j0.ok||!Array.isArray(j0.rows))throw new Error(j0.error||'อ่านข้อมูลจาก Google Sheets ไม่ได้');
+  if(!same())throw new Error('เปลี่ยนเดือนระหว่างส่ง');const mp0=rowMap(j0.rows),by0={};j0.rows.forEach(r=>{const n=normRow(r);if(n)by0[n.k+'|'+n.d]=String(r.by||'');});let nc=0;
+  sent=sent.filter(z=>{const rv=mp0[z.x]||sg('',''),bs=RM[z.x]===undefined?sg('',''):RM[z.x];if(rv===bs||rv===sg(z.s,z.nt.slice(0,120)))return true;const q=rv.indexOf('\u0001');CF[z.x]={s:rv.slice(0,q),n:rv.slice(q+1),by:by0[z.x]||''};RM[z.x]=rv;nc++;return false;});
+  if(nc){save();toast('มีผู้ใช้เครื่องอื่นแก้ช่องเดียวกัน '+nc+' ช่อง — ยังไม่ส่งช่องนั้น กรุณาเลือกข้อมูลที่ถูกต้อง',false);if(!shOn)openConf();}
+  for(let i=0;i<sent.length;i+=SYNC_CH){const ch=sent.slice(i,i+SYNC_CH);await fx(url,{method:'POST',mode:'no-cors',body:JSON.stringify({year:Y0,month:M0,day:ch[0].d,by,rows:ch.map(z=>z.row)})},1);}
+  const v=sent.length?await verify(sent,Y0,M0):{bad:[]};SNT++;
+  if(!same()){ok=false;/* ข้อมูลเดือนเดิมยังค้างส่งอยู่ใน localStorage ของเดือนนั้น ไม่หาย */}
+  else if(!v){ok=false;autoFail++;et(`ส่งแล้ว ${sent.length} ช่อง แต่ยังตรวจยืนยันกับ Sheets ไม่ได้ — เก็บไว้เป็น “รอส่ง” และจะลองส่งใหม่ให้อัตโนมัติ`);}
   else if(v.auth){ok=false;autoFail++;et(v.auth);}
   else{const bad=new Set(v.bad.map(z=>z.x));sent.forEach(z=>{if(bad.has(z.x))return;RM[z.x]=sg(z.s,z.nt.slice(0,120));const cs=(A[z.k]||{})[z.d]||'',cn=cs?((NT[z.k]||{})[z.d]||''):'';if(cs===z.s&&cn===z.nt)delete DT[z.x];});save();
    if(v.bad.length){ok=false;autoFail++;et(`Sheets ไม่ตรงกับที่ส่ง ${v.bad.length}/${sent.length} ช่อง (เก็บไว้ส่งใหม่) — ตรวจสอบ Code.gs และสิทธิ์ Deploy เป็น Anyone`+(v.bad.some(z=>LVS.has(z.s)&&z.s!=='v')?' • มีช่อง “ลาป่วย/ลากิจ/ลาพักร้อน/ลา Extra” ที่ไม่ถูกบันทึก: ต้องอัปเดตสคริปต์เป็น Code_v12.gs แล้ว Deploy เวอร์ชันใหม่':''));}
-   else{autoFail=0;lastSync=bkk();if(!auto)toast(`ส่งและตรวจยืนยันกับ Sheets ครบ ${sent.length} ช่อง`);}}}
- catch(e){ok=false;autoFail++;et((e&&e.name==='AbortError'?'หมดเวลารอ Google Sheets ตอบกลับ':'ส่งไม่สำเร็จ')+' (ข้อมูลที่ยังไม่ส่งยังอยู่ในเครื่อง) ตรวจสอบอินเทอร์เน็ตหรือ URL แล้วลองใหม่');}
+   else{autoFail=0;lastSync=bkk();if(!auto&&sent.length)toast(`ส่งและตรวจยืนยันกับ Sheets ครบ ${sent.length} ช่อง`);}}}
+ catch(e){ok=false;autoFail++;et((e&&e.name==='AbortError'?'หมดเวลารอ Google Sheets ตอบกลับ':'ส่งไม่สำเร็จ: '+errTh(e))+' (ข้อมูลที่ยังไม่ส่งยังอยู่ในเครื่อง) ตรวจสอบอินเทอร์เน็ตหรือ URL แล้วลองใหม่');}
  saving=false;$('bv').disabled=false;$('bv').textContent='💾 ส่งขึ้น Sheets';setSync(ok?'ok':'err');rf();}
-async function verify(sent){try{const j=await getJSON(gasUrl()+'?year='+R.year+'&month='+R.month+'&_='+Date.now());if(!j.ok)return j.auth?{auth:String(j.error||'รหัสเชื่อมต่อไม่ถูกต้อง')}:null;if(!Array.isArray(j.rows))return null;
+/* แปลงแถวจากชีตเป็น {กะ|ชื่อ|วัน: ลายเซ็นค่า} */
+const rowMap=rows=>{const m={};rows.forEach(r=>{const n=normRow(r);if(n)m[n.k+'|'+n.d]=sg(n.st,n.nt);});return m;};
+async function verify(sent,Y,M){try{const j=await getJSON(gasUrl()+'?year='+Y+'&month='+M+'&_='+Date.now());if(!j.ok)return j.auth?{auth:String(j.error||'รหัสเชื่อมต่อไม่ถูกต้อง')}:null;if(!Array.isArray(j.rows))return null;
  const m={},mn={};(j.rows||[]).forEach(r=>{const n=normRow(r);if(!n)return;const q=n.k+'|'+n.d;m[q]=n.st;mn[q]=n.st?String(r.note==null?'':r.note):'';});return{bad:sent.filter(z=>(m[z.k+'|'+z.d]||'')!==z.s||(mn[z.k+'|'+z.d]||'')!==z.nt.slice(0,200))};}catch(e){return null;}}
 // ดึงข้อมูลจาก Sheets: ไม่ทับช่องที่แก้ค้างส่ง — ถ้าผู้ใช้อื่นแก้ช่องเดียวกันหลังจากที่เราเห็นล่าสุด จะเก็บเป็น "ความขัดแย้ง" ให้เลือก | ไม่วาดหน้าใหม่ถ้าข้อมูลไม่เปลี่ยน
 // v9: จำเดือนตอนเริ่มดึง ถ้าผู้ใช้เปลี่ยนเดือนระหว่างรอ จะทิ้งผลลัพธ์นั้น (v8 เดิมเขียนข้อมูลเดือนเก่าลงเดือนใหม่) แล้วดึงเดือนปัจจุบันใหม่
-async function pull(silent,quiet){if(pulling||(quiet&&saving))return;pulling=true;const url=gasUrl(),tk=R.year+'_'+R.month;let stale=false;if(!silent){$('fl').disabled=true;$('fl').textContent='⏳ กำลังดึง...';}if(!quiet&&syncSt!=='busy')setSync('busy');
- try{const j=await getJSON(url+'?year='+R.year+'&month='+R.month+'&_='+Date.now());if(tk!==R.year+'_'+R.month){stale=true;throw new Error('stale');}if(!j.ok)throw new Error(j.error||'ตอบกลับไม่ถูกต้อง');
+async function pull(silent,quiet){if(pulling||(quiet&&saving))return;pulling=true;const url=gasUrl(),tk=R.year+'_'+R.month,sq=SNT;let stale=false;if(!silent){$('fl').disabled=true;$('fl').textContent='⏳ กำลังดึง...';}if(!quiet&&syncSt!=='busy')setSync('busy');
+ try{const j=await getJSON(url+'?year='+R.year+'&month='+R.month+'&_='+Date.now());if(tk!==R.year+'_'+R.month||sq!==SNT||saving){stale=true;throw new Error('stale');}/* v39: มีการส่งข้อมูลระหว่างรอ → ผลนี้เก่ากว่า ห้ามเขียนทับ */if(!j.ok)throw new Error(j.error||'ตอบกลับไม่ถูกต้อง');
   if(!Array.isArray(j.rows))throw new Error('ไม่พบรายการข้อมูลในคำตอบ');/* v26: ตรวจก่อนใช้ j.rows (เดิม .map ก่อนตรวจ → TypeError) */
   const sig=j.rows.map(r=>r.day+'|'+r.shift+'|'+r.name+'|'+r.status+'|'+r.note).join('\n'),changed=sig!==lastSig;lastSig=sig;j.rows.forEach(r=>{const n=normRow(r);if(!n||n.d>R.days)return;const k=n.k,dn=n.d,st=n.st,q=k+'|'+dn,nt=n.nt;
    const rs=sg(st,nt);
    if(DT[q]){const ls=sg((A[k]||{})[dn]||'',(NT[k]||{})[dn]||'');if(rs===ls){delete CF[q];RM[q]=rs;return;}if(RM[q]!==rs){CF[q]={s:st,n:nt,by:String(r.by||'')};RM[q]=rs;}return;}
    delete CF[q];RM[q]=rs;A[k]=A[k]||{};st?A[k][dn]=st:delete A[k][dn];NT[k]=NT[k]||{};nt?NT[k][dn]=nt:delete NT[k][dn];});
-  save();lastSync=bkk();syncSt='ok';if(changed||!quiet){rf();if(!$('pd').hidden)rd();if(changed&&!$('pv').hidden&&PV.t!=='y')pvLater();}renderSync();if(Object.keys(CF).length&&!quiet)openConf();
+  goneScan(j.rows);save();lastSync=bkk();syncSt='ok';omPull();if(changed||!quiet){rf();if(!$('pd').hidden)rd();if(changed&&!$('pv').hidden&&PV.t!=='y')pvLater();}renderSync();if(Object.keys(CF).length&&!quiet)openConf();
   if(!quiet)toast(silent?'โหลดข้อมูลล่าสุดจาก Google Sheets แล้ว':'ดึงข้อมูลล่าสุดสำเร็จ ('+j.rows.length+' รายการ)');}
  catch(e){if(stale){syncSt='idle';renderSync();}else{syncSt='err';renderSync();}if(!stale&&!quiet)toast(silent?'เชื่อมต่อ Google Sheets ไม่ได้ ใช้ข้อมูลในเครื่องแทน':'ดึงข้อมูลไม่สำเร็จ: '+errTh(e)+' — ข้อมูลในเครื่องยังใช้งานได้',false);}
  pulling=false;if(!silent){$('fl').disabled=false;$('fl').textContent='⬇️ ดึงข้อมูลล่าสุด';}if(stale)pull(true,true);}
+/* v39: ช่องที่มีในเครื่องนี้ แต่ไม่มีแถวใน Sheets แล้ว (ถูกลบแถวในชีต / เปลี่ยนชีต) — ไม่ลบให้เอง ให้ผู้ใช้เลือก */
+let GONE=[];function goneScan(rows){const m=rowMap(rows),L=[];for(const k in A)for(const d in A[k])if(A[k][d]&&!DT[k+'|'+d]&&m[k+'|'+d]===undefined)L.push([k,+d]);GONE=L;
+ notice('gone',L.length?`🧾 มี <b>${L.length} ช่อง</b>ในเครื่องนี้ที่ไม่พบใน Google Sheets (อาจถูกลบแถวในชีต): ${L.slice(0,3).map(([k,d])=>esc(shortNm(k.slice(k.indexOf('|')+1)))+' วันที่ '+d).join(', ')}${L.length>3?' …':''} <button data-gone="send">⬆️ ส่งขึ้น Sheets อีกครั้ง</button> <button data-gone="del">🗑 ลบออกจากเครื่องนี้</button>`:null);}
+function goneFix(a){const L=GONE.filter(([k,d])=>(A[k]||{})[d]&&!DT[k+'|'+d]);if(a==='del'&&!confirm('ลบ '+L.length+' ช่องออกจากเครื่องนี้ ให้ตรงกับ Google Sheets หรือไม่?'))return;
+ L.forEach(([k,d])=>{if(a==='del'){logChg(k,d,A[k][d],(NT[k]||{})[d]||'','');delete A[k][d];if(NT[k])delete NT[k][d];delete RM[k+'|'+d];}else{DT[k+'|'+d]=1;delete RM[k+'|'+d];}});GONE=[];notice('gone',null);save();rf();if(!$('pd').hidden)rd();if(a==='send')sendSync(false);else toast('ลบออกจากเครื่องนี้แล้ว '+L.length+' ช่อง');}
 /* ---------- ความขัดแย้งระหว่างผู้ใช้ ---------- */
 function openConf(){const ks=Object.keys(CF);if(!ks.length){$('cf').hidden=true;return;}
  $('cfl').innerHTML=ks.map(q=>{const j=q.lastIndexOf('|'),k=q.slice(0,j),d=+q.slice(j+1),nm=k.slice(k.indexOf('|')+1),lo=(A[k]||{})[d]||'',ln=(NT[k]||{})[d]||'',c=CF[q],f=(s,n)=>(s?LBL[s]||s:'ว่าง (ล้างช่อง)')+(n?' — '+esc(n):'');
@@ -1268,23 +1301,29 @@ function genRoster(src,ty,tm){const days=new Date(ty>2400?ty-543:ty,tm+1,0).getD
   if(!W.length&&s.dayOff)W=WDN.map((n,i)=>s.dayOff.includes(n)?i:-1).filter(i=>i>=0);
   const off=[];for(let d=1;d<=days;d++)if(W.includes(wdOf(T,d)))off.push(d);return{name:s.name,shift:s.shift,role:s.role,off,dayOff:s.dayOff};});
  return cleanRoster({year:ty,month:tm,days,staff,minDays:src.minDays});}
-function genNext(){const nx=nextRosterYM();if(!nx)return;const src=getRoster(nx.src.y,nx.src.m);if(!src){toast('ไม่พบตารางเวรต้นแบบ',false);return;}
+async function genNext(){const nx=nextRosterYM();if(!nx)return;const src=getRoster(nx.src.y,nx.src.m);if(!src){toast('ไม่พบตารางเวรต้นแบบ',false);return;}
  const yb=nx.y>2400?nx.y:nx.y+543,nm=MON[nx.m]+' '+yb;
  if(!confirm(`สร้างตารางเวรเดือน ${nm} ล่วงหน้า จากตารางเวรเดือน ${MON[nx.src.m]}?\n\n• ใช้รายชื่อ กะ ตำแหน่ง และวันหยุดประจำสัปดาห์เดิมของแต่ละคน (${src.staff.length} คน)\n• เป็นฉบับร่าง — นำเข้าไฟล์ตารางเวรจริงทับได้ทุกเมื่อ\n• บันทึกขึ้น Google Sheets ให้เครื่องอื่นเห็นด้วย`))return;
+ /* v39: ตรวจ Sheets ก่อน — ถ้ามีตารางเวรเดือนนั้นแล้ว (เครื่องอื่นนำเข้า) ใช้ฉบับนั้น ห้ามส่งฉบับร่างไปทับ */
+ let off=false;try{const j=await getJSON(gasUrl()+'?roster=1&year='+nx.y+'&month='+nx.m+'&_='+Date.now());if(!j.ok)throw new Error(j.error||'');
+  if(j.roster){const X=cleanRoster(JSON.parse(j.roster));storeRoster(X);lss(RAT(nx.y,nx.m),String(j.at||''));lss(RDF(nx.y,nx.m),'');fillMonths();toast('มีตารางเวร '+nm+' ใน Google Sheets อยู่แล้ว — โหลดฉบับนั้นมาใช้แทนการสร้างใหม่',true,{t:'เปิดเดือนนั้น',f:()=>switchMonth(nx.y+'_'+nx.m)});return;}}catch(e){off=true;}
  let N;try{N=genRoster(src,nx.y,nx.m);}catch(e){toast('สร้างตารางเวรไม่สำเร็จ: '+e.message,false);return;}
  const nof=N.staff.filter(s=>!s.off.length).length;storeRoster(N);lss(RDF(nx.y,nx.m),'1');lss(RAT(nx.y,nx.m),'');fillMonths();
  toast(`สร้างตารางเวร ${nm} (ฉบับร่าง) แล้ว ${N.staff.length} คน`+(nof?` • ${nof} คนหาวันหยุดประจำไม่ได้ กรุณาตรวจสอบ`:''),!nof,{t:'เปิดเดือนนั้น',f:()=>switchMonth(nx.y+'_'+nx.m)});
+ if(off){lss(RPD(nx.y,nx.m),'1');notice('draftsync','⚠️ ตรวจสอบกับ Google Sheets ไม่ได้ — ตารางเวรร่างเดือน '+nm+' ใช้ได้ในเครื่องนี้ก่อน ระบบจะส่งให้เองเมื่อเชื่อมต่อได้ (ถ้า Sheets มีฉบับจริงอยู่แล้วจะใช้ฉบับนั้น)');return;}
  pushRoster(N).then(ok=>{if(!ok)notice('draftsync','⚠️ ส่งตารางเวรร่างเดือน '+nm+' ขึ้น Google Sheets ไม่สำเร็จ — ใช้ได้ในเครื่องนี้ก่อน เครื่องอื่นยังไม่เห็น');});}
-async function pushRoster(r){const url=gasUrl(),str=rosterJSON(r);try{await fx(url,{method:'POST',mode:'no-cors',body:JSON.stringify({type:'roster',year:r.year,month:r.month,by:$('fb').value.trim()||'ผู้นำเข้า',roster:str})},1);
- const j=await getJSON(url+'?roster=1&year='+r.year+'&month='+r.month+'&_='+Date.now());const ok=!!(j.ok&&j.roster===str);if(ok&&j.at)lss(RAT(r.year,r.month),String(j.at));return ok;}catch(e){return false;}}
+const RPD=(y,m)=>'sbk_rpend_'+y+'_'+m;/* v39: ตารางเวรที่ยังส่งขึ้น Sheets ไม่สำเร็จ → ส่งซ้ำให้เองในรอบ syncRosters */
+async function pushRoster(r){const url=gasUrl(),str=rosterJSON(r);lss(RPD(r.year,r.month),'1');try{await fx(url,{method:'POST',mode:'no-cors',body:JSON.stringify({type:'roster',year:r.year,month:r.month,by:$('fb').value.trim()||'ผู้นำเข้า',roster:str})},1);
+ const j=await getJSON(url+'?roster=1&year='+r.year+'&month='+r.month+'&_='+Date.now());const ok=!!(j.ok&&j.roster===str);if(ok){lss(RPD(r.year,r.month),'');if(j.at)lss(RAT(r.year,r.month),String(j.at));}return ok;}catch(e){return false;}}
 // v9: ดึงตารางเวรจาก Sheets — เดิมข้ามเดือนที่มีในเครื่องแล้วเสมอ ทำให้ตารางเวรที่แก้ไข/นำเข้าใหม่จากอีกเครื่องไม่มาถึง
 //     ตอนนี้เทียบเวลาบันทึก (at จาก Code_v8.gs) ถ้าใน Sheets ใหม่กว่า → ดึงมาแทน | ถ้าเป็นเดือนที่เปิดอยู่ จะโหลดใหม่เมื่อไม่มีรายการค้างส่ง
 async function syncRosters(){try{const j=await getJSON(gasUrl()+'?rosters=1&_='+Date.now());if(!j.ok||!Array.isArray(j.list))return;let cu=null;
+ for(const[y,m]of months()){if(lsg(RPD(y,m))!=='1')continue;const it=j.list.find(z=>+z.year===y&&+z.month===m),ra=it?String(it.at||''):'';if(it&&ra>lsg(RAT(y,m))){lss(RPD(y,m),'');continue;}/* ใน Sheets ใหม่กว่า → ใช้ของ Sheets */const X=getRoster(y,m);if(X&&await pushRoster(X))notice('draftsync',null);}
  for(const it of j.list){const y=+it.year,m=+it.month;if(!(y>0&&m>=0&&m<=11))continue;const la=lsg(RAT(y,m)),ra=String(it.at||'');
   if(lsg(RK(y,m))&&(!ra||(la&&la>=ra)))continue;
   const r=await getJSON(gasUrl()+'?roster=1&year='+y+'&month='+m+'&_='+Date.now());
-  if(r.ok&&r.roster){try{const nr=cleanRoster(JSON.parse(r.roster));const same=lsg(RK(y,m))===rosterJSON(nr);storeRoster(nr);lss(RAT(y,m),String(r.at||ra||new Date().toISOString()));if(!same&&nr.year===R.year&&nr.month===R.month)cu=nr;}catch(e){}}}
- fillMonths();if(cu){applyRemoteRoster(cu);return;}
+  if(r.ok&&r.roster){try{const nr=cleanRoster(JSON.parse(r.roster));const same=lsg(RK(y,m))===rosterJSON(nr);storeRoster(nr);lss(RAT(y,m),String(r.at||ra||new Date(Date.now()+CLK).toISOString()));lss(RDF(y,m),'');if(!same&&nr.year===R.year&&nr.month===R.month)cu=nr;}catch(e){}}}
+ fillMonths();if(cu){applyRemoteRoster(cu);return;}omPull();
  const t=nowRoster()||latestRoster();if(t&&!monthPicked&&(t.year!==R.year||t.month!==R.month)&&!Object.keys(DT).length&&!shOn&&!saving){R=t;lss('sbk_last',t.year+'_'+t.month);if(t.minDays)$('dm').value=t.minDays;initMonth();if(!$('pd').hidden)rd();pull(true,true);toast('โหลดตารางเวรเดือน '+MON[t.month]+' '+yTh()+' จาก Google Sheets แล้ว');}}catch(e){}}
 function applyRemoteRoster(nr){const go=()=>{if(nr.year!==R.year||nr.month!==R.month)return;if(Object.keys(DT).length||shOn||saving){toast('ยังมีช่องค้างส่งหรือกำลังแก้ไข — ส่งข้อมูลให้เสร็จก่อน แล้วกด “โหลดตอนนี้” อีกครั้ง',false);return;}
   R=nr;if(nr.minDays)$('dm').value=nr.minDays;initMonth(day);if(!$('pd').hidden)rd();toast('อัปเดตตารางเวร '+MON[nr.month]+' '+yTh()+' เป็นฉบับล่าสุดจาก Google Sheets แล้ว');};
@@ -1319,21 +1358,23 @@ function closeSheet(skip){if(shOn&&sel)saveNote($('nbi').value,true);shOn=false;
 function revealCell(){requestAnimationFrame(()=>{const c=document.querySelector('#fg td.cs');if(!c)return;const r=c.getBoundingClientRect(),ph=$('shp').offsetHeight,vh=window.innerHeight;
  if(r.top<80||r.bottom>vh-ph-14)window.scrollBy({top:r.top-Math.max(100,(vh-ph)/3),behavior:'smooth'});});}
 function setStatus(v){const n=noteInfo();if(!n||n.e===v)return;if(!n.off&&n.d>lastDay()&&v!=='s'&&!LVS.has(v)){toast('วันที่ '+n.d+' ยังมาไม่ถึง — บันทึกล่วงหน้าได้เฉพาะ “ลา (ทุกประเภท)” หรือ “เปลี่ยนวันหยุด”',false);return;}const k=n.k,d=n.d;A[k]=A[k]||{};
- const pre0=snapPre(k,d);if((NT[k]||{})[d]){delete NT[k][d];toast('เปลี่ยนสถานะแล้ว — ล้างหมายเหตุเดิมของช่องนี้');}
- {const pre=[pre0];logChg(k,d,pre[0].s,pre[0].n,v);pushUndo('เปลี่ยนสถานะ → '+stNm(v)+' วันที่ '+d,pre);A[k][d]=v;DT[k+'|'+d]=1;save();
+ const pre=[snapPre(k,d)],mt=(n.e==='s'||n.e==='w')?mateOf(n.s,d):null;if(mt&&askMate(mt))dropMate(n.s,d,pre);if((NT[k]||{})[d]){delete NT[k][d];toast('เปลี่ยนสถานะแล้ว — ล้างหมายเหตุเดิมของช่องนี้');}
+ {logChg(k,d,pre[0].s,pre[0].n,v);pushUndo('เปลี่ยนสถานะ → '+stNm(v)+' วันที่ '+d,pre);A[k][d]=v;DT[k+'|'+d]=1;save();
  if(v==='p'){closeSheet();toast('✓ มา — '+shortNm(R.staff.find(x=>key(x)===k).name)+' วันที่ '+d,true,{t:'↩ เลิกทำ',f:()=>undoCells(pre)});}else rf();}}   // "มา" ไม่ต้องมีหมายเหตุ ปิดหน้าต่างทันที สถานะอื่นเปิดค้างไว้ให้เลือกหมายเหตุ
-function clearCell(){const n=noteInfo();if(!n||!n.v)return;const pre=[snapPre(n.k,n.d)];logChg(n.k,n.d,pre[0].s,pre[0].n,'');pushUndo('ล้างช่อง วันที่ '+n.d,pre);delete A[n.k][n.d];if(NT[n.k])delete NT[n.k][n.d];DT[n.k+'|'+n.d]=1;save();rf();toast('ล้างช่องนี้แล้ว',true,{t:'↩ เลิกทำ',f:()=>undoCells(pre)});}
+function clearCell(){const n=noteInfo();if(!n||!n.v)return;const pre=[snapPre(n.k,n.d)],mt=(n.e==='s'||n.e==='w')?mateOf(n.s,n.d):null;if(mt&&askMate(mt))dropMate(n.s,n.d,pre);logChg(n.k,n.d,pre[0].s,pre[0].n,'');pushUndo('ล้างช่อง วันที่ '+n.d,pre);delete A[n.k][n.d];if(NT[n.k])delete NT[n.k][n.d];DT[n.k+'|'+n.d]=1;save();rf();toast('ล้างช่องนี้แล้ว',true,{t:'↩ เลิกทำ',f:()=>undoCells(pre)});}
 // วันที่จับคู่ได้: หยุดเปลี่ยน(วันปกติ) <-> มาทำแทนวันที่เปลี่ยน(วัน off) — เสนอเฉพาะช่องว่างหรือช่องที่เป็นสถานะคู่อยู่แล้ว (ไม่ทับ OT/ทำแทน)
 function pairCands(n){const a=A[n.k]||{},want=n.e==='s'?'w':'s',m=[],o=[];
  for(let d=1;d<=R.days;d++){if(d===n.d||n.s.off.includes(d)!==(n.e==='s'))continue;const x=a[d]||'';if(x===want)m.push(d);else if(!x)o.push(d);}return{m,o};}
 const dl=d=>'วันที่ '+d+' ('+AB[wdOf(R,d)]+')';
 // จับคู่ครั้งเดียว: ตั้งสถานะคู่ + ใส่หมายเหตุ "สลับกับวันที่ …" ให้ทั้ง 2 วัน และรอส่งขึ้น Sheets ทั้งคู่
-function pairSwap(d2){const n=noteInfo();if(!n||(n.e!=='s'&&n.e!=='w')||!(d2>=1&&d2<=R.days)||d2===n.d)return;if(LK){lockMsg();return;}A[n.k]=A[n.k]||{};const a=A[n.k],tx=x=>'สลับกับวันที่ '+x+' ('+AB[wdOf(R,x)]+')',pre=[snapPre(n.k,n.d),snapPre(n.k,d2)];
- a[d2]=n.e==='s'?'w':'s';NT[n.k]=NT[n.k]||{};NT[n.k][n.d]=tx(d2);NT[n.k][d2]=tx(n.d);DT[n.k+'|'+n.d]=1;DT[n.k+'|'+d2]=1;pre.forEach(z=>logChg(z.k,z.d,z.s,z.n,a[z.d]||''));pushUndo('จับคู่สลับวันหยุด '+n.d+' ↔ '+d2,pre);save();rf();toast('จับคู่แล้ว: '+dl(n.d)+' ↔ '+dl(d2)+' (บันทึกให้ทั้ง 2 วัน)',true,{t:'↩ เลิกทำ',f:()=>undoCells(pre)});}
+function pairSwap(d2){const n=noteInfo();if(!n||(n.e!=='s'&&n.e!=='w')||!(d2>=1&&d2<=R.days)||d2===n.d)return;if(LK){lockMsg();return;}A[n.k]=A[n.k]||{};const a=A[n.k],rs=(swMap(n.s)[n.d]||{}).rs||'',tx=x=>swTx(x,rs),pre=[snapPre(n.k,n.d),snapPre(n.k,d2)];dropMate(n.s,n.d,pre,c=>!c.p.o&&c.p.d===d2);dropMate(n.s,d2,pre,c=>!c.p.o&&c.p.d===n.d);
+ a[d2]=n.e==='s'?'w':'s';NT[n.k]=NT[n.k]||{};NT[n.k][n.d]=tx(d2);NT[n.k][d2]=tx(n.d);DT[n.k+'|'+n.d]=1;DT[n.k+'|'+d2]=1;pre.slice(0,2).forEach(z=>logChg(z.k,z.d,z.s,z.n,a[z.d]||''));pushUndo('จับคู่สลับวันหยุด '+n.d+' ↔ '+d2,pre);save();rf();toast('จับคู่แล้ว: '+dl(n.d)+' ↔ '+dl(d2)+' (บันทึกให้ทั้ง 2 วัน)',true,{t:'↩ เลิกทำ',f:()=>undoCells(pre)});}
 function chipHtml(n){const e=n.e,btn=(t,c)=>`<button data-t="${esc(t)}"${c?` class="${c}"`:''}>${esc(t)}</button>`;
  if(e==='s'||e==='w'){const c=pairCands(n),ttl=e==='s'?'วันนี้หยุด — ไปทำงานแทนในวันหยุดเดิมวันที่:':'มาทำวันนี้ — แทนวันปกติที่หยุดวันที่:';
   let h=`<div class="nbl">🔁 ${ttl}</div>`;
-  h+=c.m.map(d=>`<button data-p="${d}" class="pk">${dl(d)} ✓ ตั้งคู่ไว้แล้ว</button>`).join('');
+  const SM=swMap(n.s),me=SM[n.d];/* v39: บอกวันคู่ปัจจุบันแบบเต็ม + ผลตรวจ และบอกว่าวันอื่นจับคู่กับใครอยู่ */
+  if(me&&me.p)h=`<div class="nbl swcur ${me.ok?'ok':me.pend?'pq':'bad'}">${me.ok?'✔':me.pend?'⏳':'⚠️'} วันคู่: <b>${pdF(R,me.p)}</b>${me.msg?' — '+esc(me.msg):''}</div>`+h;
+  h+=c.m.map(d=>{const q=SM[d],mine=me&&me.p&&!me.p.o&&me.p.d===d&&me.ok;return`<button data-p="${d}" class="${mine?'pk':''}">${dl(d)} ${mine?'✓ คู่ปัจจุบัน':q&&q.p?'(คู่กับ '+pdT(q.p)+')':'(ยังไม่มีคู่)'}</button>`;}).join('')+'<button data-swx="1">🔀 วันคู่อยู่เดือนอื่น…</button>';
   if(c.o.length)h+=`<select id="nbp"><option value="">${c.m.length?'เลือกวันอื่น…':'เลือกวันที่สลับ…'}</option>${c.o.map(d=>`<option value="${d}">${dl(d)}</option>`).join('')}</select>`;
   if(!c.m.length&&!c.o.length)h+='<span class="lg">ไม่มีวันที่จับคู่ได้ในเดือนนี้ — พิมพ์หมายเหตุเองได้</span>';
   return h;}
@@ -1469,11 +1510,47 @@ async function cpCopy(){const t=$('cpX').value;let ok=false;try{if(navigator.cli
 /* ===== v16: บันทึกเปลี่ยนวันหยุดจากหน้าฟอร์ม ===== */
 const swTx=(x,r)=>('สลับกับวันที่ '+x+' ('+AB[wdOf(R,x)]+')'+(r?' — '+r:'')).slice(0,120);
 // วันคู่จากหมายเหตุ: "สลับกับวันที่ 9" (เดือนเดียวกัน) หรือวันที่แบบ 30-9-69 / 3/10/2569 (คร่อมเดือนได้) — คืน {d,m} หรือ null
-function swPartner(nt,d,mm){if(!nt)return null;mm=mm==null?R.month:mm;
- /* v37: “สลับกับวันที่ 3/11/2569” = คู่ข้ามเดือน (ตรวจก่อน) | “สลับกับวันที่ 9” = เดือนเดียวกัน | วันที่แบบ 30-9-69 ในหมายเหตุ */
- const f=/สลับกับวันที่\s*(\d{1,2})\s*[-/.]\s*(\d{1,2})\s*[-/.]\s*(\d{2,4})/.exec(nt);if(f){const x=+f[1],mo=+f[2]-1;return x>=1&&x<=31&&mo>=0&&mo<=11&&!(x===d&&mo===mm)?{d:x,m:mo}:null;}
- const m=/สลับกับวันที่\s*(\d{1,2})/.exec(nt);if(m){const x=+m[1];return x>=1&&x<=(mm===R.month?R.days:31)&&x!==d?{d:x,m:mm}:null;}
- const re=/(\d{1,2})\s*[-/.]\s*(\d{1,2})\s*[-/.]\s*(\d{2,4})/g;let q;while((q=re.exec(nt))){const x=+q[1],mo=+q[2]-1;if(!(x>=1&&x<=31)||mo<0||mo>11)continue;if(!(x===d&&mo===mm))return{d:x,m:mo};}return null;}
+const TDG=t=>String(t||'').replace(/[๐-๙]/g,c=>String(c.charCodeAt(0)-3664));
+const beY=X=>X.year>2400?X.year:X.year+543,ymO=(X,o)=>{const t=beY(X)*12+X.month+o;return{year:Math.floor(t/12),month:t%12};};/* เดือนที่ห่างจาก X ไป o เดือน (ข้ามปีได้) */
+const fdT=(Y,d)=>TH[wdOf(Y,d)]+'ที่ '+d+' '+MS[Y.month]+' '+beY(Y);/* พฤหัสบดีที่ 3 ธ.ค. 2569 */
+/* v39: อ่านวันที่จากหมายเหตุ ณ ตำแหน่งที่พบ: 9 | 3/11 | 3/11/2569 | 30 พ.ย. 69 | 30 พฤศจิกายน | เลขไทย — เดือนที่ไม่ระบุปีเลือกปีที่ใกล้เดือน X ที่สุด, วันที่ไม่มีจริงในปฏิทินคืน null */
+function dAt(t,re,X){const q=re.exec(t);if(!q)return null;const d=+q[1];let rest=t.slice(q.index+q[0].length),m=null,y=null;const nu=/^\s*([-\/.])\s*(\d{1,2})(?!\d)(?:\s*[-\/.]\s*(\d{4}|\d{2})(?!\d))?/.exec(rest);
+ if(nu&&(nu[3]||nu[1]==='/')){m=+nu[2]-1;if(m<0||m>11)return null;y=nu[3]?+nu[3]:null;}
+ else{rest=rest.replace(/^\s+/,'');const hit=MON.map((f,i)=>[[f,MS[i],MS[i].replace(/\./g,'')].find(z=>rest.startsWith(z)),i]).find(z=>z[0]);if(hit){m=hit[1];const yy=/^\.?\s*(\d{4}|\d{2})(?!\d)/.exec(rest.slice(hit[0].length));y=yy?+yy[1]:null;}}
+ const by=beY(X);let o=0;if(m!==null){if(y===null){o=m-X.month;if(o>6)o-=12;if(o<-6)o+=12;}else{if(y<100)y=Math.abs(2500+y-by)<=Math.abs(2543+y-by)?2500+y:2543+y;else if(y<2400)y+=543;o=y*12+m-by*12-X.month;}}
+ const Y=ymO(X,o),mx=new Date(Y.year-543,Y.month+1,0).getDate();return d>=1&&d<=mx?{d,m:Y.month,o}:null;}
+/* วันคู่ของการสลับ: {d,m,o} (o = ห่างกี่เดือนจากเดือน X; 0 = เดือนเดียวกัน) */
+function swPartner(nt,d,X){if(!nt)return null;X=X||R;const t=TDG(nt),ok=p=>p&&!(p.o===0&&p.d===d)?p:null;
+ for(const re of[/สลับกับวันที่\s*(\d{1,2})(?!\d)/,/(?:สลับ|แทน|เปลี่ยน|คู่|หยุด|ทำ)[^\d]{0,25}?วันที่\s*(\d{1,2})(?!\d)/])if(re.test(t))return ok(dAt(t,re,X));
+ const g=/(\d{1,2})\s*[-\/.]\s*\d{1,2}\s*[-\/.]\s*\d{2,4}/g;let q;while((q=g.exec(t))){const p=ok(dAt(t.slice(q.index),/^(\d{1,2})/,X));if(p)return p;}return null;}
+const pdT=p=>p?(p.o?p.d+'/'+(p.m+1):String(p.d)):'?';/* ป้ายสั้นในช่อง: 9 หรือ 25/11 */
+const pdF=(X,p)=>fdT(ymO(X,p.o),p.d);/* วันที่เต็ม */
+/* ข้อมูลเช็คชื่อของเดือนอื่นที่มีในเครื่อง (null = ยังไม่เคยโหลด) */
+function omCells(X,o){const Y=ymO(X,o);if(Y.year===beY(R)&&Y.month===R.month)return{X:R,a:A,n:NT};for(const y of[Y.year,Y.year-543]){const Z=rosterC(y,Y.month);if(Z){if(!lsg(ATT(y,Y.month)))return{X:Z};const od=omRead(y,Y.month);return{X:Z,a:od.a,n:od.n};}}return null;}
+/* v39: ตรวจวันคู่ของทุกช่อง สล/หย ของพนักงาน 1 คน → {วัน:{ev,p,ok,pend,msg,rs}}
+   ถูกต้อง = ทั้งสองวันมีสถานะตรงข้ามกัน และชี้หากันจริง (ถ้าฝั่งเดียวมีวันที่ ใช้ฝั่งนั้นเติมให้อีกฝั่ง) */
+function swMap(s,X,Ax,Nx){X=X||R;Ax=Ax||A;Nx=Nx||NT;const k=key(s),a=Ax[k]||{},n=Nx[k]||{},M={},ds=[];
+ for(let d=1;d<=X.days;d++){const v=a[d];if(!v)continue;const e=s.off.includes(d)?XOFF[v]:v;if(e!=='w'&&e!=='s')continue;const nt=n[d]||'',p=swPartner(nt,d,X);ds.push(d);M[d]={d,ev:e,p,ok:false,msg:'',rs:/^สลับกับวันที่/.test(nt)?(nt.split(' — ')[1]||''):nt};}
+ if(!ds.length)return M;
+ ds.forEach(d=>{const c=M[d],p=c.p,q=p&&!p.o?M[p.d]:null;if(q&&q.ev!==c.ev&&q.p&&!q.p.o&&q.p.d===d)c.ok=true;});
+ ds.forEach(d=>{const c=M[d],p=c.p,q=p&&!p.o?M[p.d]:null;if(!c.ok&&q&&q.ev!==c.ev&&!q.p){c.ok=q.ok=true;q.p={d,m:X.month,o:0};}});
+ const w2=e=>e==='w'?'หยุดแทน':'มาทำแทน';
+ ds.forEach(d=>{const c=M[d],p=c.p;if(c.ok)return;if(c.ev==='w'&&!s.off.includes(d)){c.msg='วันที่ '+d+' ไม่ใช่วันหยุดประจำตามตารางเวรปัจจุบัน';return;}if(!p){c.msg='ยังไม่ได้ระบุวันที่ของวันคู่';return;}
+  let Y=X,z=s,a2=a,n2=n;if(p.o){const om=Math.abs(p.o)===1?omCells(X,p.o):null,mn=MON[p.m];if(!om){c.pend=true;c.msg=Math.abs(p.o)===1?'ยังไม่มีตารางเวรเดือน'+mn:'วันคู่ห่างกันเกิน 1 เดือน กรุณาตรวจสอบ';if(Math.abs(p.o)!==1)c.pend=false;return;}
+   if(!om.a){c.pend=true;c.msg='รอโหลดข้อมูลเดือน'+mn;return;}Y=om.X;z=omStaff(Y,s);if(!z){c.msg='ไม่พบชื่อในตารางเวรเดือน'+mn;return;}a2=om.a[key(z)]||{};n2=om.n[key(z)]||{};}
+  const dn='วันที่ '+pdT(p),of=z.off.includes(p.d),v=a2[p.d],e=v?(of?XOFF[v]:v):'';
+  if(of!==(c.ev==='s')){c.msg=dn+(of?' เป็นวันหยุดประจำอยู่แล้ว':' ไม่ใช่วันหยุดประจำ')+' จึงใช้เป็นวัน'+w2(c.ev)+'ไม่ได้';return;}
+  if(!e){c.msg=dn+' ยังไม่ได้บันทึก “'+w2(c.ev)+'”';return;}if(e!==(c.ev==='w'?'s':'w')){c.msg=dn+' มีสถานะ “'+(LBL[e]||e)+'” ไม่ใช่ “'+w2(c.ev)+'”';return;}
+  const q=swPartner(n2[p.d],p.d,Y);if(q&&!(q.o===-p.o&&q.d===d)){c.msg=dn+' จับคู่อยู่กับวันที่ '+pdT(q)+' (วันที่ไม่ตรงกัน)';return;}if(!q&&!p.o){c.msg=dn+' มีรายการอื่นจับคู่อยู่แล้ว';return;}c.ok=true;});
+ return M;}
+const swTag=c=>`<small class="pd${c.ok?'':c.pend?' pq':' bad'}">⇄${pdT(c.p)}</small>`;
+/* ข้อความวันคู่แบบเต็มสำหรับรายงาน (วันที่ + เหตุผล + ผลตรวจถ้าไม่ผ่าน) */
+function swNote(s,d,nt,X,Ax,Nx){const c=swMap(s,X,Ax,Nx)[d];if(!c)return nt||'';return(c.p?(c.ev==='s'?'หยุดแทน โดยมาทำงานวัน':'มาทำแทน โดยหยุดวัน')+pdF(X||R,c.p):'ไม่ได้ระบุวันคู่')+(c.rs?' — '+c.rs:'')+(c.ok||c.pend?'':' [ต้องตรวจสอบ]');}
+const mateOf=(s,d)=>{const c=swMap(s)[d];return c&&c.ok&&c.p?c:null;};
+/* ล้างวันคู่ของช่องนี้ (เดือนเดียวกัน/ข้ามเดือน) และเก็บค่าเดิมไว้ใน pre เพื่อเลิกทำได้ — ต้องเรียกก่อนแก้ช่องหลัก */
+function dropMate(s,d,pre,skip){const c=mateOf(s,d),k=key(s);if(!c||(skip&&skip(c)))return false;if(!c.p.o){const e=c.p.d;if(!pre.some(z=>z.k===k&&z.d===e))pre.push(snapPre(k,e));logChg(k,e,A[k][e],(NT[k]||{})[e]||'','');delete A[k][e];if(NT[k])delete NT[k][e];DT[k+'|'+e]=1;return true;}
+ const u=omClear(s,c.p,d);if(!u)return false;const f=pre.ext;pre.ext=()=>{if(f)f();u();};return true;}
+const askMate=c=>confirm('ช่องนี้สลับวันหยุดคู่กับวัน'+pdF(R,c.p)+'\n\nตกลง = ล้างช่องวันคู่ให้ด้วย (ยกเลิกการสลับทั้งคู่)\nยกเลิก = เก็บช่องวันคู่ไว้ (ระบบจะแจ้งเตือนว่าวันคู่ไม่ครบ)');
 /* ===== v37: เปลี่ยนวันหยุดข้ามเดือน — บันทึกให้ทั้งเดือนนี้และเดือนก่อน/ถัดไป (ข้อมูลเดือนอื่นอยู่ใน localStorage ของเดือนนั้น และส่งขึ้น Sheets ให้ทันที) ===== */
 const adjYM=o=>{let m=R.month+o,y=R.year;if(m<0){m=11;y--;}else if(m>11){m=0;y++;}return{y,m};};
 const ATT=(y,m)=>'sbk_att2_'+y+'_'+m,RDF=(y,m)=>'sbk_rdraft_'+y+'_'+m;
@@ -1489,16 +1566,26 @@ function swSide(off){const s0=R.staff[+$('swS').value],o=+(($(off?'swAM':'swBM')
 function swMonths(){const t=o=>{if(!o)return'เดือนนี้ ('+MON[R.month]+')';const ym=adjYM(o),ok=!!rosterC(ym.y,ym.m);return(o<0?'◀ ':'▶ ')+MON[ym.m]+' '+(ym.y>2400?ym.y:ym.y+543)+(ok?'':' (ยังไม่มีตารางเวร)');};
  ['swAM','swBM'].forEach(id=>{$(id).innerHTML=[-1,0,1].map(o=>`<option value="${o}">${t(o)}</option>`).join('');$(id).value='0';});}
 /* ส่งข้อมูลเดือนอื่น (ที่บันทึกจากการเปลี่ยนวันหยุดข้ามเดือน) ขึ้น Sheets แล้วยืนยันด้วยการอ่านกลับ — ไม่สำเร็จก็ยังค้างไว้ส่งเมื่อเปิดเดือนนั้น */
-async function sendOM(y,m){const by=$('fb').value.trim();if(!by||!navigator.onLine)return false;const od=omLoad(y,m),ks=Object.keys(od.dt);if(!ks.length)return true;
- const rows=ks.map(x=>{const j=x.lastIndexOf('|'),k=x.slice(0,j),p=k.indexOf('|'),d=+x.slice(j+1),s=(od.a[k]||{})[d]||'',nt=s?((od.n[k]||{})[d]||''):'';return{x,k,d,s,nt,row:{day:d,shift:k.slice(0,p),name:k.slice(p+1),status:s,note:nt}};}).filter(z=>z.k.indexOf('|')>0&&z.d>=1&&z.d<=31);
- try{await fx(gasUrl(),{method:'POST',mode:'no-cors',body:JSON.stringify({year:y,month:m,day:rows[0].d,by,rows:rows.map(z=>z.row)})},1);
-  const j=await getJSON(gasUrl()+'?year='+y+'&month='+m+'&_='+Date.now());if(!j.ok||!Array.isArray(j.rows))return false;const mp={};j.rows.forEach(r=>{const n=normRow(r);if(n)mp[n.k+'|'+n.d]=sg(n.st,n.nt);});
-  const o2=omLoad(y,m);let left=0;rows.forEach(z=>{const cs=(o2.a[z.k]||{})[z.d]||'',cn=cs?((o2.n[z.k]||{})[z.d]||''):'',rv=mp[z.x]||sg('','');if(rv===sg(z.s,z.nt.slice(0,120))&&cs===z.s&&cn===z.nt){delete o2.dt[z.x];o2.rm[z.x]=rv;}else left++;});
-  setLS(ATT(y,m),JSON.stringify(o2));pendScan();return!left;}catch(e){return false;}}
+async function sendOM(y,m){const by=$('fb').value.trim();if(!by||!navigator.onLine)return false;const od=omLoad(y,m);if(ATT(y,m)===SK()||!Object.keys(od.dt).length)return true;
+ let rows=Object.keys(od.dt).map(x=>{const j=x.lastIndexOf('|'),k=x.slice(0,j),p=k.indexOf('|'),d=+x.slice(j+1),s=(od.a[k]||{})[d]||'',nt=s?((od.n[k]||{})[d]||''):'';return{x,k,d,s,nt,row:{day:d,shift:k.slice(0,p),name:k.slice(p+1),status:s,note:nt}};}).filter(z=>z.k.indexOf('|')>0&&z.d>=1&&z.d<=31);
+ const get=async()=>{const j=await getJSON(gasUrl()+'?year='+y+'&month='+m+'&_='+Date.now());if(!j.ok||!Array.isArray(j.rows))throw new Error(j.error||'อ่านข้อมูลไม่ได้');return rowMap(j.rows);},bl=sg('','');
+ try{/* v39: ช่องที่เครื่องอื่นแก้ไปแล้วไม่ส่งทับ — ค้างไว้ให้เลือกเมื่อเปิดเดือนนั้น */
+  const m0=await get(),all=rows.length;rows=rows.filter(z=>{const rv=m0[z.x]||bl;return rv===(od.rm[z.x]||bl)||rv===sg(z.s,z.nt.slice(0,120));});const skip=all-rows.length;
+  if(skip)notice('omcf','⚠️ เดือน'+MON[m]+' มี '+skip+' ช่องที่เครื่องอื่นบันทึกไว้ต่างกัน — ยังไม่ส่งทับ กรุณา<button data-goto="'+y+'_'+m+'">เปิดเดือน'+MON[m]+'</button>เพื่อเลือกข้อมูลที่ถูกต้อง');
+  if(rows.length){await fx(gasUrl(),{method:'POST',mode:'no-cors',body:JSON.stringify({year:y,month:m,day:rows[0].d,by,rows:rows.map(z=>z.row)})},1);const mp=await get();
+   if(ATT(y,m)===SK())return true;/* ผู้ใช้เปิดเดือนนั้นแล้ว → ให้รอบส่งปกติจัดการ */const o2=omLoad(y,m);let left=0;rows.forEach(z=>{const cs=(o2.a[z.k]||{})[z.d]||'',cn=cs?((o2.n[z.k]||{})[z.d]||''):'',rv=mp[z.x]||bl;if(rv===sg(z.s,z.nt.slice(0,120))&&cs===z.s&&cn===z.nt){delete o2.dt[z.x];o2.rm[z.x]=rv;}else left++;});
+   setLS(ATT(y,m),JSON.stringify(o2));pendScan();return!left;}
+  return!skip;}catch(e){return false;}}
+/* v39: โหลดข้อมูลเดือนก่อน/ถัดไปจาก Sheets มาเก็บในเครื่องเงียบ ๆ (อย่างมากทุก 4 นาที) เพื่อตรวจวันคู่ข้ามเดือนได้ทุกเครื่อง แม้ไม่เคยเปิดเดือนนั้น */
+const OMT={};async function omPull(){if(!navigator.onLine)return;const ep=EP;let ch=false;for(const o of[-1,1]){const{y,m}=adjYM(o),q=y+'_'+m;if(!rosterC(y,m)||Date.now()-(OMT[q]||0)<240000)continue;OMT[q]=Date.now();
+  try{const j=await getJSON(gasUrl()+'?year='+y+'&month='+m+'&_='+Date.now());if(!j.ok||!Array.isArray(j.rows))throw 0;if(ATT(y,m)===SK())continue;const od=omLoad(y,m);
+   j.rows.forEach(r=>{const n=normRow(r);if(!n)return;const x=n.k+'|'+n.d;if(od.dt[x])return;od.a[n.k]=od.a[n.k]||{};od.n[n.k]=od.n[n.k]||{};n.st?od.a[n.k][n.d]=n.st:delete od.a[n.k][n.d];n.nt?od.n[n.k][n.d]=n.nt:delete od.n[n.k][n.d];od.rm[x]=sg(n.st,n.nt);});
+   const v=JSON.stringify(od);if(v!==lsg(ATT(y,m))){setLS(ATT(y,m),v);ch=true;}}catch(e){OMT[q]=0;}}
+ if(ch&&ep===EP){incScan();rf();if(!$('pd').hidden)rd();}}
 /* คู่สลับจากเดือนก่อน/ถัดไปที่ชี้มาเดือนนี้ แต่เดือนนี้ยังไม่มีบันทึก (เช่น บันทึกจากเครื่องอื่น หรือข้อมูลก่อน v37) */
 function swIncoming(){const out=[];[-1,1].forEach(o=>{const ym=adjYM(o),X=rosterC(ym.y,ym.m);if(!X)return;const od=omRead(ym.y,ym.m);
  R.staff.forEach((s,i)=>{const z=omStaff(X,s);if(!z)return;const kz=key(z),a=od.a[kz]||{},n=od.n[kz]||{},k=key(s);
-  Object.keys(a).forEach(dd=>{const d=+dd,v=a[dd];if(v!=='w'&&v!=='s')return;const p=swPartner(n[dd],d,X.month);if(!p||p.m!==R.month||p.d<1||p.d>R.days)return;
+  Object.keys(a).forEach(dd=>{const d=+dd,v=a[dd];if(v!=='w'&&v!=='s')return;const p=swPartner(n[dd],d,X);if(!p||p.o!==-o||p.d<1||p.d>R.days)return;
    const need=v==='w'?'s':'w',cur=(A[k]||{})[p.d]||'';if(cur===need)return;const fit=need==='s'?!s.off.includes(p.d):s.off.includes(p.d);
    out.push({i,s,k,X,d,v,pd:p.d,need,cur,ok:!cur&&fit,fit,rs:(n[dd]||'').split(' — ')[1]||''});});});});return out;}
 function incApply(j){if(LK){lockMsg();return;}const z=swIncoming()[j];if(!z)return;if(!z.ok){toast(z.cur?'วันที่ '+z.pd+' มีสถานะ “'+stNm(z.cur)+'” อยู่แล้ว — แก้ช่องนั้นก่อน':'วันที่ '+z.pd+' ไม่ตรงกับตารางเวรเดือนนี้ ('+(z.need==='s'?'เป็นวันหยุดประจำ':'ไม่ใช่วันหยุดประจำ')+') — กรุณาตรวจสอบ',false);return;}
@@ -1511,18 +1598,18 @@ function swOpts(i,off){const sd=swSide(off),want=off?'w':'s',o=['<option value="
  if(sd.o&&!sd.X)return`<option value="">— ยังไม่มีตารางเวรเดือน ${MON[sd.ym.m]} (สร้างล่วงหน้าได้ที่เมนูเลือกเดือน) —</option>`;
  if(!sd.s)return'<option value="">— ไม่พบชื่อพนักงานคนนี้ในตารางเวรเดือนนั้น —</option>';
  const X=sd.X,s=sd.s,k=key(s),a=sd.o?(sd.od.a[k]||{}):(A[k]||{}),n=sd.o?(sd.od.n[k]||{}):(NT[k]||{}),mx=sd.o?' '+MON[X.month]:'';
- for(let d=1;d<=X.days;d++){if(s.off.includes(d)!==off)continue;const v=a[d]||'',p=v===want?swPartner(n[d],d,X.month):null,ok=!v||v===want,lb=off?(v?(XOFF[v]?LBL[XOFF[v]]:v):''):(v?LBL[v]:'');
-  o.push(`<option value="${d}"${ok?'':' disabled'}>วันที่ ${d}${mx} (${AB[wdOf(X,d)]})${v===want?' — '+(off?'สล':'หย')+(p?' คู่กับวันที่ '+p.d+(p.m!==X.month?'/'+(p.m+1):''):' (ยังไม่มีคู่)'):v?' — มี “'+esc(lb)+'” แล้ว':''}</option>`);}
+ for(let d=1;d<=X.days;d++){if(s.off.includes(d)!==off)continue;const v=a[d]||'',p=v===want?swPartner(n[d],d,X):null,ok=!v||v===want,lb=off?(v?(XOFF[v]?LBL[XOFF[v]]:v):''):(v?LBL[v]:'');
+  o.push(`<option value="${d}"${ok?'':' disabled'}>วันที่ ${d}${mx} (${AB[wdOf(X,d)]})${v===want?' — '+(off?'สล':'หย')+(p?' คู่กับวันที่ '+pdT(p):' (ยังไม่มีคู่)'):v?' — มี “'+esc(lb)+'” แล้ว':''}</option>`);}
  return o.join('');}
-function swOpen(i){if(i==null){i=sel?sel.i:R.staff.findIndex(s=>tab==='all'||s.shift===tab);if(i<0)i=0;}
+function swOpen(i,pf){if(i==null){i=sel?sel.i:R.staff.findIndex(s=>tab==='all'||s.shift===tab);if(i<0)i=0;}
  if(shOn)closeSheet(true);const g=[['day','sup','กะกลางวัน • หัวหน้า/ตรวจการ'],['day','guard','กะกลางวัน • รปภ.'],['night','sup','กะกลางคืน • หัวหน้า/ตรวจการ'],['night','guard','กะกลางคืน • รปภ.']];
  $('swS').innerHTML=g.map(x=>{const b=R.staff.map((s,j)=>[s,j]).filter(([s])=>s.shift===x[0]&&s.role===x[1]);return b.length?`<optgroup label="${x[2]}">${b.map(([s,j])=>`<option value="${j}">${esc(s.name)} — หยุด${esc(s.dayOff||'-')}</option>`).join('')}</optgroup>`:'';}).join('');
- $('swS').value=i;$('swR').value='';swMonths();$('swA').innerHTML='';$('swB').innerHTML='';$('swM').textContent=MON[R.month]+' '+yTh();swFill();$('swp').hidden=false;renderSwList();/* v37: แสดงหน้าต่างก่อนวาดรายการ (เดิมวาดตอนยังซ่อน → รายการว่างเมื่อเปิดครั้งแรก) */document.body.style.overflow='hidden';setTimeout(()=>$('swS').focus(),30);}
+ $('swS').value=i;$('swR').value='';swMonths();$('swA').innerHTML='';$('swB').innerHTML='';if(pf&&pf.o)$(pf.w?'swBM':'swAM').value=String(pf.o);$('swM').textContent=MON[R.month]+' '+yTh();swFill();if(pf){[['swA',pf.a],['swB',pf.b]].forEach(([id,v])=>{const op=[...$(id).options].find(x=>x.value===String(v)&&!x.disabled);if(op)$(id).value=op.value;});$('swR').value=pf.r||'';swPrev();}$('swp').hidden=false;renderSwList();/* v37: แสดงหน้าต่างก่อนวาดรายการ (เดิมวาดตอนยังซ่อน → รายการว่างเมื่อเปิดครั้งแรก) */document.body.style.overflow='hidden';setTimeout(()=>$('swS').focus(),30);}
 function swClose(){$('swp').hidden=true;document.body.style.overflow='';}
 function swFill(){const i=+$('swS').value,va=$('swA').value,vb=$('swB').value;$('swA').innerHTML=swOpts(i,true);$('swB').innerHTML=swOpts(i,false);
  [['swA',va],['swB',vb]].forEach(([id,v])=>{const op=[...$(id).options].find(x=>x.value===v&&!x.disabled);if(op)$(id).value=v;});swPrev();}
 function swPrev(){const i=+$('swS').value,s=R.staff[i],SA=swSide(true),SB=swSide(false),da=+$('swA').value,db=+$('swB').value,el=$('swP');let ok=false,h;
- const f=(sd,d)=>`วัน${TH[wdOf(sd.X,d)]}ที่ ${d} ${MON[sd.X.month]}`;
+ const f=(sd,d)=>`วัน${TH[wdOf(sd.X,d)]}ที่ ${d} ${MON[sd.X.month]} ${beY(sd.X)}`;
  if(!s)h='กรุณาเลือกพนักงาน';else if(SA.o&&SB.o)h='⚠️ ต้องมีอย่างน้อย 1 วันอยู่ในเดือนที่เปิดอยู่ ('+MON[R.month]+')';
  else if(!SA.o&&!s.off.length)h='พนักงานคนนี้ไม่มีวันหยุดประจำในตารางเวรเดือนนี้';
  else if(!da||!db)h=`เลือก ① วันหยุดเดิมที่ <b>${esc(shortNm(s.name))}</b> มาทำงาน และ ② วันทำงานปกติที่หยุดแทน • ถ้าวันคู่อยู่คนละเดือน เลือกเดือนที่ช่องเดือนของฝั่งนั้น`;
@@ -1533,47 +1620,54 @@ function swSave(){if(LK){lockMsg();return;}const i=+$('swS').value,s=R.staff[i];
  if(!da||!db||!SA.s||!SB.s||!SA.s.off.includes(da)||SB.s.off.includes(db)){toast('กรุณาเลือกวันหยุดเดิม และวันทำงานปกติให้ครบ',false);return;}
  if(!SA.o&&!SB.o)return swSaveSame(i,s,da,db,r);
  /* คู่ข้ามเดือน: cur = ฝั่งเดือนนี้ | oth = ฝั่งเดือนอื่น */
- const oth=SA.o?SA:SB,dc=SA.o?db:da,dx=SA.o?da:db,stc=SA.o?'s':'w',stx=SA.o?'w':'s',k=key(s),k2=key(oth.s),ym=oth.ym,od=omLoad(ym.y,ym.m);
- A[k]=A[k]||{};NT[k]=NT[k]||{};od.a[k2]=od.a[k2]||{};od.n[k2]=od.n[k2]||{};const vc=A[k][dc]||'',vx=od.a[k2][dx]||'';
+ const oth=SA.o?SA:SB,dc=SA.o?db:da,dx=SA.o?da:db,stc=SA.o?'s':'w',stx=SA.o?'w':'s',k=key(s),k2=key(oth.s),ym=oth.ym;
+ A[k]=A[k]||{};NT[k]=NT[k]||{};const vc=A[k][dc]||'',vx=(oth.od.a[k2]||{})[dx]||'';
  if((vc&&vc!==stc)||(vx&&vx!==stx)){toast('วันที่เลือกมีสถานะอื่นอยู่แล้ว — กรุณาเลือกวันอื่น',false);swFill();return;}
- const pre=[{k,d:dc,s:vc,n:NT[k][dc]||''}],opv={s:vx,n:od.n[k2][dx]||''};
+ const pre=[snapPre(k,dc)];dropMate(s,dc,pre,c=>c.p.o===oth.o&&c.p.d===dx);/* v39: ล้างคู่เดิมของวันนี้ก่อน กันเหลือวันค้างไม่มีคู่ */
+ const od=omLoad(ym.y,ym.m),bk=[],sv=d=>bk.push({d,s:(od.a[k2]||{})[d]||'',n:(od.n[k2]||{})[d]||''}),c2=swMap(oth.s,oth.X,od.a,od.n)[dx];od.a[k2]=od.a[k2]||{};od.n[k2]=od.n[k2]||{};sv(dx);
+ if(c2&&c2.ok&&c2.p){if(!c2.p.o){sv(c2.p.d);delete od.a[k2][c2.p.d];delete od.n[k2][c2.p.d];od.dt[k2+'|'+c2.p.d]=1;}else if(c2.p.o===-oth.o&&c2.p.d!==dc&&(A[k][c2.p.d]||'')===stc){pre.push(snapPre(k,c2.p.d));delete A[k][c2.p.d];delete NT[k][c2.p.d];DT[k+'|'+c2.p.d]=1;}}
  od.a[k2][dx]=stx;od.n[k2][dx]=swTxX(R,dc,r);od.dt[k2+'|'+dx]=1;
- if(!setLS(ATT(ym.y,ym.m),JSON.stringify(od))){toast('บันทึกข้อมูลเดือน'+MON[ym.m]+'ในเครื่องไม่ได้ (พื้นที่เก็บเต็ม) — ยังไม่ได้บันทึกรายการนี้',false);return;}
+ if(!setLS(ATT(ym.y,ym.m),JSON.stringify(od))){undoCells(pre);toast('บันทึกข้อมูลเดือน'+MON[ym.m]+'ในเครื่องไม่ได้ (พื้นที่เก็บเต็ม) — ยังไม่ได้บันทึกรายการนี้',false);return;}
+ {const f=pre.ext;pre.ext=()=>{omRestore(ym,k2,bk);if(f)f();};}
  A[k][dc]=stc;NT[k][dc]=swTxX(oth.X,dx,r);DT[k+'|'+dc]=1;logChg(k,dc,pre[0].s,pre[0].n,stc);pushUndo('เปลี่ยนวันหยุดข้ามเดือน '+shortNm(s.name),pre);save();rf();swFill();renderSwList();pendScan();
  const lab=`วันที่ ${da} ${MON[SA.X.month]} ⇄ หยุดวันที่ ${db} ${MON[SB.X.month]}`;
- toast(`บันทึกแล้ว (ข้ามเดือน): ${shortNm(s.name)} มาทำ${lab}`,true,{t:'↩ เลิกทำ',f:()=>{undoCells(pre);const o2=omLoad(ym.y,ym.m);o2.a[k2]=o2.a[k2]||{};o2.n[k2]=o2.n[k2]||{};opv.s?o2.a[k2][dx]=opv.s:delete o2.a[k2][dx];opv.n?o2.n[k2][dx]=opv.n:delete o2.n[k2][dx];o2.dt[k2+'|'+dx]=1;setLS(ATT(ym.y,ym.m),JSON.stringify(o2));sendOM(ym.y,ym.m);pendScan();if(!$('swp').hidden){swFill();renderSwList();}}});
+ toast(`บันทึกแล้ว (ข้ามเดือน): ${shortNm(s.name)} มาทำ${lab}`,true,{t:'↩ เลิกทำ',f:()=>undoCells(pre)});
  sendOM(ym.y,ym.m).then(ok=>{if(!ok&&$('fb').value.trim())toast('ข้อมูลเดือน'+MON[ym.m]+'ยังส่งขึ้น Sheets ไม่สำเร็จ — เก็บไว้ในเครื่อง จะส่งเมื่อเปิดเดือนนั้น',false);});}
+/* คืนค่าช่องของเดือนอื่น (ใช้ตอนเลิกทำ) */
+function omRestore(ym,k2,bk){const o=omLoad(ym.y,ym.m);o.a[k2]=o.a[k2]||{};o.n[k2]=o.n[k2]||{};bk.forEach(z=>{z.s?o.a[k2][z.d]=z.s:delete o.a[k2][z.d];z.n?o.n[k2][z.d]=z.n:delete o.n[k2][z.d];o.dt[k2+'|'+z.d]=1;});setLS(ATT(ym.y,ym.m),JSON.stringify(o));sendOM(ym.y,ym.m);pendScan();}
 function swSaveSame(i,s,da,db,r){const k=key(s);
  if(!da||!db||!s.off.includes(da)||s.off.includes(db)){toast('กรุณาเลือกวันหยุดเดิม และวันทำงานปกติให้ครบ',false);return;}
  A[k]=A[k]||{};NT[k]=NT[k]||{};const va=A[k][da]||'',vb=A[k][db]||'';if((va&&va!=='w')||(vb&&vb!=='s')){toast('วันที่เลือกมีสถานะอื่นอยู่แล้ว — กรุณาเลือกวันอื่น',false);swFill();return;}
- const pre=[],snap=d=>{if(!pre.some(z=>z.d===d))pre.push({k,d,s:A[k][d]||'',n:NT[k][d]||''});};
- // วันที่เลือกเคยจับคู่กับวันอื่น → ล้างคู่เดิม (กันเหลือ หย/สล ค้างไม่มีคู่)
- [da,db].forEach(d=>{const v=A[k][d];if(v==='w'||v==='s'){const p=swPartner(NT[k][d],d);if(p&&p.m===R.month&&p.d!==da&&p.d!==db&&['w','s'].includes(A[k][p.d])){snap(p.d);delete A[k][p.d];delete NT[k][p.d];DT[k+'|'+p.d]=1;}}});
- snap(da);snap(db);A[k][da]='w';A[k][db]='s';NT[k][da]=swTx(db,r);NT[k][db]=swTx(da,r);DT[k+'|'+da]=1;DT[k+'|'+db]=1;save();rf();swFill();renderSwList();
- toast(`บันทึกแล้ว: ${shortNm(s.name)} มาทำวันที่ ${da} ⇄ หยุดวันที่ ${db}`+(pre.length>2?' (ล้างคู่เดิมให้แล้ว)':''),true,{t:'↩ เลิกทำ',f:()=>{undoCells(pre);if(!$('swp').hidden){swFill();renderSwList();}}});}
+ const pre=[snapPre(k,da),snapPre(k,db)];dropMate(s,da,pre,c=>!c.p.o&&c.p.d===db);dropMate(s,db,pre,c=>!c.p.o&&c.p.d===da);/* วันที่เลือกเคยจับคู่กับวันอื่น → ล้างคู่เดิม (รวมคู่ข้ามเดือน) */
+ A[k][da]='w';A[k][db]='s';NT[k][da]=swTx(db,r);NT[k][db]=swTx(da,r);DT[k+'|'+da]=1;DT[k+'|'+db]=1;[da,db].forEach((d,j)=>logChg(k,d,pre[j].s,pre[j].n,A[k][d]));pushUndo('เปลี่ยนวันหยุด '+shortNm(s.name)+' '+da+' ⇄ '+db,pre);save();rf();swFill();renderSwList();
+ toast(`บันทึกแล้ว: ${shortNm(s.name)} มาทำ ${dl(da)} ⇄ หยุด ${dl(db)}`+(pre.length>2||pre.ext?' (ล้างคู่เดิมให้แล้ว)':''),true,{t:'↩ เลิกทำ',f:()=>undoCells(pre)});}
 // รายการเปลี่ยนวันหยุดทั้งเดือน: จับคู่จากหมายเหตุ — ช่องที่ยังไม่มีคู่แสดงเตือน
-function swPairs(){const L=[];R.staff.forEach((s,i)=>{const k=key(s),a=A[k]||{},n=NT[k]||{},used=new Set();
-  for(let d=1;d<=R.days;d++){const ev=s.off.includes(d)?XOFF[a[d]]:a[d];if((ev!=='w'&&ev!=='s')||used.has(d))continue;used.add(d);const p=swPartner(n[d],d),pv=p&&p.m===R.month?(s.off.includes(p.d)?XOFF[a[p.d]]:a[p.d]):null,mate=p&&p.m===R.month&&pv&&pv!==ev&&(pv==='w'||pv==='s');
-   if(mate)used.add(p.d);const w=ev==='w'?d:(mate?p.d:null),x=ev==='s'?d:(mate?p.d:null),rs=(n[d]||'').split(' — ')[1]||'';L.push({i,s,k,w,x,cross:p&&p.m!==R.month?p:null,rs});}});return L;}
+function swPairs(){const L=[];R.staff.forEach((s,i)=>{const M=swMap(s),k=key(s),used=new Set();Object.keys(M).map(Number).forEach(d=>{if(used.has(d))return;const c=M[d],p=c.p,same=c.ok&&p&&!p.o;if(same)used.add(p.d);const o=same?M[p.d]:null;
+   L.push({i,s,k,w:c.ev==='w'?d:same?p.d:null,x:c.ev==='s'?d:same?p.d:null,cross:p&&p.o?p:null,ref:p,st:c.ok?'ok':c.pend?'pend':'bad',msg:c.msg,rs:c.rs||(o?o.rs:'')});});});const rk={bad:0,pend:1,ok:2};return L.sort((a,b)=>rk[a.st]-rk[b.st]||(a.w||a.x)-(b.w||b.x));}
+/* วันที่ 2 ฝั่งแบบเต็ม: [วันหยุดเดิมที่มาทำ, วันทำงานที่หยุดแทน] — ฝั่งข้ามเดือนแสดงเดือนของฝั่งนั้น | ฝั่งที่ยังไม่ยืนยันมี “?” */
+const swDates=z=>{const o=z.ref&&!(z.w&&z.x)?pdF(R,z.ref)+(z.st==='bad'?' (?)':''):'ไม่ระบุ';return[z.w?fdT(R,z.w):o,z.x?fdT(R,z.x):o];};
+const swStT=z=>z.st==='ok'?(z.cross?'ถูกต้อง (ข้ามเดือน)':'ถูกต้อง'):z.st==='pend'?'รอยืนยัน':'ต้องตรวจสอบ';
 /* ยกเลิกคู่ข้ามเดือน → ล้างช่องคู่ในเดือนนั้นด้วย (เฉพาะช่องที่ยังชี้กลับมาวันนี้) */
-function swClearOther(z){const p=z.cross;const o=[-1,1].find(o=>adjYM(o).m===p.m);if(o==null)return;const ym=adjYM(o),X=rosterC(ym.y,ym.m),zz=omStaff(X,z.s);if(!zz)return;const od=omLoad(ym.y,ym.m),k2=key(zz),v=(od.a[k2]||{})[p.d];
- if(v!=='w'&&v!=='s')return;const q=swPartner((od.n[k2]||{})[p.d],p.d,ym.m),me=z.w||z.x;if(!q||q.m!==R.month||q.d!==me)return;delete od.a[k2][p.d];if(od.n[k2])delete od.n[k2][p.d];od.dt[k2+'|'+p.d]=1;setLS(ATT(ym.y,ym.m),JSON.stringify(od));sendOM(ym.y,ym.m);pendScan();}
+function omClear(s,p,me){if(Math.abs(p.o)!==1)return null;const ym=adjYM(p.o),X=rosterC(ym.y,ym.m),zz=omStaff(X,s);if(!zz)return null;const od=omLoad(ym.y,ym.m),k2=key(zz),v=(od.a[k2]||{})[p.d];
+ if(v!=='w'&&v!=='s')return null;const n=(od.n[k2]||{})[p.d]||'',q=swPartner(n,p.d,X);if(!q||q.o!==-p.o||q.d!==me)return null;delete od.a[k2][p.d];if(od.n[k2])delete od.n[k2][p.d];od.dt[k2+'|'+p.d]=1;setLS(ATT(ym.y,ym.m),JSON.stringify(od));sendOM(ym.y,ym.m);pendScan();return()=>omRestore(ym,k2,[{d:p.d,s:v,n}]);}
 function renderSwList(){const L=swPairs(),IN=swIncoming();$('swN').textContent=L.length;const b=$('bswn');b.hidden=!(L.length+IN.length);b.textContent=L.length+IN.length;b.title=IN.length?'มีคู่ข้ามเดือนรอบันทึก '+IN.length+' รายการ':'';if($('swp').hidden)return;
- $('swL').innerHTML=L.length?L.map((z,j)=>`<div class="swr"><div class="wn2"><b>${esc(shortNm(z.s.name))}</b> <small>${z.s.shift==='day'?'กลางวัน':'กลางคืน'}</small><br>${z.w?`<span class="swt sw">สล</span> มาทำ ${dl(z.w)}`:'<span class="wnx">ยังไม่ระบุวันมาทำ</span>'} ⇄ ${z.x?`<span class="swt sx">หย</span> หยุด ${dl(z.x)}`:'<span class="wnx">ยังไม่ระบุวันหยุดแทน</span>'}${z.cross?` <small>(คู่ข้ามเดือน ${z.cross.d}/${z.cross.m+1})</small>`:''}${z.rs?`<br><small>${esc(z.rs)}</small>`:''}</div><button data-sw="${j}" title="ยกเลิกการเปลี่ยนวันหยุดคู่นี้">🗑 ยกเลิก</button></div>`).join(''):'<div class="lg" style="padding:6px 2px">ยังไม่มีการเปลี่ยนวันหยุดในเดือนนี้</div>';
+ const nb=L.filter(z=>z.st==='bad').length,np=L.filter(z=>z.st==='pend').length;
+ $('swL').innerHTML=(L.length?`<div class="swsum ${nb?'bad':np?'pq':''}">${nb?'⚠️ ต้องตรวจสอบ '+nb+' รายการ • ':''}${np?'⏳ รอยืนยัน '+np+' รายการ • ':''}✔ วันคู่ถูกต้อง ${L.length-nb-np}/${L.length} รายการ</div>`:'')+(L.length?L.map((z,j)=>`<div class="swc ${z.st}"><div class="swch"><b>${esc(shortNm(z.s.name))}</b> <small>${z.s.shift==='day'?'กลางวัน':'กลางคืน'}</small><span class="swst">${z.st==='ok'?'✔ ':z.st==='pend'?'⏳ ':'⚠️ '}${swStT(z)}</span></div><div class="swdd"><div><small><span class="swt sw">สล</span> มาทำงาน (วันหยุดเดิม)</small><b>${swDates(z)[0]}</b></div><span aria-hidden="true">⇄</span><div><small><span class="swt sx">หย</span> หยุดแทน (วันทำงาน)</small><b>${swDates(z)[1]}</b></div></div>${z.msg?`<div class="swmsg">${esc(z.msg)}</div>`:''}<div class="swcf">${z.rs?`<small>📝 ${esc(z.rs)}</small>`:'<small></small>'}<span><button data-swe="${j}">✏️ ${z.st==='bad'?'แก้วันคู่':'แก้ไข'}</button> <button data-sw="${j}" title="ยกเลิกการเปลี่ยนวันหยุดรายการนี้">🗑 ยกเลิก</button></span></div></div>`).join(''):'<div class="lg" style="padding:6px 2px">ยังไม่มีการเปลี่ยนวันหยุดในเดือนนี้</div>');
  if(IN.length)$('swL').insertAdjacentHTML('afterbegin','<div class="swin"><b>📥 คู่สลับข้ามเดือนที่ยังไม่ได้บันทึกในเดือนนี้ ('+IN.length+')</b>'+IN.map((z,j)=>`<div class="swr"><div class="wn2"><b>${esc(shortNm(z.s.name))}</b> <small>${z.s.shift==='day'?'กลางวัน':'กลางคืน'}</small><br>เดือน${MON[z.X.month]}: ${z.v==='w'?'มาทำ':'หยุด'}วันที่ ${z.d} ⇄ เดือนนี้ต้อง${z.need==='s'?'<span class="swt sx">หย</span> หยุด':'<span class="swt sw">สล</span> มาทำ'}วันที่ ${z.pd}${z.ok?'':` <span class="wnx">${z.cur?'(มี “'+esc(stNm(z.cur))+'” อยู่แล้ว)':'(ไม่ตรงตารางเวร)'}</span>`}</div><button data-inc="${j}"${z.ok?'':' disabled'}>✔ บันทึก</button></div>`).join('')+'</div>');
- $('swL').onclick=e=>{const bi=e.target.closest('button[data-inc]');if(bi){incApply(+bi.dataset.inc);return;}const bt=e.target.closest('button[data-sw]');if(!bt)return;const z=L[+bt.dataset.sw];if(!z)return;if(LK){lockMsg();return;}if(z.cross)swClearOther(z);A[z.k]=A[z.k]||{};const pre=[];[z.w,z.x].filter(Boolean).forEach(d=>{pre.push({k:z.k,d,s:A[z.k][d]||'',n:(NT[z.k]||{})[d]||''});delete A[z.k][d];if(NT[z.k])delete NT[z.k][d];DT[z.k+'|'+d]=1;});
-  pre.forEach(p=>logChg(p.k,p.d,p.s,p.n,''));pushUndo('ยกเลิกการเปลี่ยนวันหยุด '+shortNm(z.s.name),pre);save();rf();swFill();renderSwList();toast('ยกเลิกการเปลี่ยนวันหยุดของ '+shortNm(z.s.name)+' แล้ว',true,{t:'↩ เลิกทำ',f:()=>{undoCells(pre);if(!$('swp').hidden){swFill();renderSwList();}}});};}
+ $('swL').onclick=e=>{const bi=e.target.closest('button[data-inc]');if(bi){incApply(+bi.dataset.inc);return;}const be=e.target.closest('button[data-swe]');if(be){const z=L[+be.dataset.swe],o=z.cross?z.cross.o:0,rd2=z.ref?z.ref.d:'';swOpen(z.i,{o,w:!!z.w,a:z.w||rd2,b:z.x||rd2,r:z.rs});$('swp').firstElementChild.scrollTop=0;return;}
+  const bt=e.target.closest('button[data-sw]');if(!bt)return;const z=L[+bt.dataset.sw];if(!z)return;if(LK){lockMsg();return;}A[z.k]=A[z.k]||{};const pre=[];if(z.cross)dropMate(z.s,z.w||z.x,pre);[z.w,z.x].filter(Boolean).forEach(d=>{pre.push(snapPre(z.k,d));logChg(z.k,d,A[z.k][d]||'',(NT[z.k]||{})[d]||'','');delete A[z.k][d];if(NT[z.k])delete NT[z.k][d];DT[z.k+'|'+d]=1;});
+  pushUndo('ยกเลิกการเปลี่ยนวันหยุด '+shortNm(z.s.name),pre);save();rf();swFill();renderSwList();toast('ยกเลิกการเปลี่ยนวันหยุดของ '+shortNm(z.s.name)+' แล้ว',true,{t:'↩ เลิกทำ',f:()=>undoCells(pre)});};}
 /* v30: เสาร์-อาทิตย์ (คำนวณจากปฏิทินจริงของเดือนที่เปิด) */
 const WEND=d=>{const w=wdOf(R,d);return w===0||w===6;};
 /* v38: วันที่ที่เกี่ยวข้องของช่อง “ทำแทน” จากหมายเหตุ — แสดงในช่องตารางเป็น ↷วันที่ (เหมือน ⇄ ของการสลับ) */
-const cvDay=(nt,d)=>{const m=/วันที่\s*(\d{1,2})/.exec(nt||'');if(!m)return null;const x=+m[1];return x>=1&&x<=31&&x!==d?x:null;};
+const cvDay=(nt,d)=>{if(!nt)return null;const t=TDG(nt),a=/ทำแทนของวันที่\s*(\d{1,2})(?!\d)/,p=dAt(t,a.test(t)?a:/วันที่\s*(\d{1,2})(?!\d)/,R);return p&&!(p.o===0&&p.d===d)?pdT(p):null;};
 function grid(rows,ed){let h='';const[d1,d2]=ed?rng():[1,R.days];
  for(const sh of['day','night'])for(const ro of['sup','guard']){const b=rows.filter(r=>r.s.shift===sh&&r.s.role===ro);if(!b.length)continue;
   const HM=holMonth(R);let th='<th class="n">ชื่อ-สกุล</th>';for(let d=d1;d<=d2;d++){const w=wdOf(R,d),hl=HM[d];th+=`<th ${ed?`data-d="${d}"`:''} class="${w==0||w==6?'wk':''} ${ed&&d==day?'sel':''} ${hl?(hl.every(x=>x.t==='gov')?'hol hol-g':'hol'):''}" ${hl?`title="🎌 ${esc(hl.map(x=>x.n).join(', '))}"`:''}>${AB[w]}<br>${d}${hl?'<i class="hdot"></i>':''}</th>`;}
   th+=ed?'<th class="t">รวม</th>':'<th>Day Off</th><th>วันทำงาน</th><th>OT</th><th>แทน</th><th>สลับ</th><th>หยุดเปลี่ยน</th><th>สาย</th><th>ขาด</th><th>เกณฑ์</th>';
-  let tr='';b.forEach(r=>{const a=A[key(r.s)]||{},t=r.t;tr+=`<tr><td class="n" title="${esc(r.s.name)}">${esc(ed?r.s.name.replace(/^(นาย|น\.ส\.|นาง)\s*/,''):r.s.name)}</td>`;
+  let tr='';b.forEach(r=>{const a=A[key(r.s)]||{},t=r.t,SM=swMap(r.s);tr+=`<tr><td class="n" title="${esc(r.s.name)}">${esc(ed?r.s.name.replace(/^(นาย|น\.ส\.|นาง)\s*/,''):r.s.name)}</td>`;
    for(let d=d1;d<=d2;d++){const wk=WEND(d),off=r.s.off.includes(d),v=a[d]||'',cl=off?(v?(CLS[v]||'ot'):'o'):(v==='s'?'sx':(!v||ST[v])?v:(CLS[v]||'ot')),tx=off?(v?(TXT[v]||'OT'):'off'):(v==='s'?'หย':(ST[v]||TXT[v]||''));
-    const nt=v?((NT[key(r.s)]||{})[d]||''):'',ev=off?XOFF[v]:v,pp=(ev==='s'||ev==='w')?swPartner(nt,d):null,cvd=ev==='c'?cvDay(nt,d):null;tr+=`<td class="${cl}${wk?' we':''} ${ed?'c':''} ${ed&&d==day?'sel':''} ${nt?'hn':''} ${ed&&!nt&&NEED.has(ev)?'nn':''} ${ed&&sel&&sel.i===r.i&&sel.d===d?'cs':''} ${ed&&POP===key(r.s)+'|'+d?'pop':''}" ${nt&&!ed?`title="${esc(nt)}"`:''} ${ed?`data-i="${r.i}" data-d="${d}"`:''}>${tx}${pp?`<small class="pd">⇄${pp.m===R.month?pp.d:pp.d+'/'+(pp.m+1)}</small>`:cvd?`<small class="pd cv2">↷${cvd}</small>`:''}</td>`;}
+    const nt=v?((NT[key(r.s)]||{})[d]||''):'',ev=off?XOFF[v]:v,pp=(ev==='s'||ev==='w')?SM[d]:null,cvd=ev==='c'?cvDay(nt,d):null;tr+=`<td class="${cl}${wk?' we':''} ${ed?'c':''} ${ed&&d==day?'sel':''} ${nt?'hn':''} ${ed&&!nt&&NEED.has(ev)?'nn':''} ${ed&&sel&&sel.i===r.i&&sel.d===d?'cs':''} ${ed&&POP===key(r.s)+'|'+d?'pop':''}" ${(nt||pp)&&!ed?`title="${esc((pp&&pp.p?'วันคู่ '+pdF(R,pp.p)+(pp.ok?' (ถูกต้อง)':' ('+pp.msg+')')+' • ':'')+nt)}"`:''} ${ed?`data-i="${r.i}" data-d="${d}"`:''}>${tx}${pp?swTag(pp):cvd?`<small class="pd cv2">↷${cvd}</small>`:''}</td>`;}
    tr+=ed?`<td><b>${t.att}</b></td></tr>`:`<td>${esc(r.s.dayOff||'-')}</td><td><b>${t.att}</b></td><td>${t.ot}</td><td>${t.cover}</td><td>${t.swIn}</td><td>${t.swOut}</td><td>${t.late}</td><td>${t.abs}</td><td><span class="bd ${t.pass?'ok':t.fail?'no':'wn'}">${t.pass?'ผ่าน':t.fail?'ต้องมาเพิ่ม':'กำลังนับ'}</span></td></tr>`;});
   let ft=`<td class="n">${ro==='sup'?'ยอดรวม หัวหน้า / ตรวจการ':'ยอดรวม รปภ.'}</td>`;for(let d=d1;d<=d2;d++)ft+=`<td${WEND(d)?' class="we"':''}><b>${b.filter(r=>here(r.s.off.includes(d),(A[key(r.s)]||{})[d])).length}</b></td>`;
   h+=`<div class="sec ${sh==='day'?'dy':'ng'}">${sh==='day'?'☀️ กะกลางวัน 09.00 - 21.00 น.':'🌙 กะกลางคืน 21.00 - 09.00 น.'} • ${ro==='sup'?'หัวหน้า / ตรวจการ':'รปภ.'}</div><div class="tw"><table class="gt${ed?' fit':''}"><thead><tr>${th}</tr></thead><tbody>${tr}</tbody><tfoot class="ft-${ro}"><tr>${ft}${ed?'<td></td>':'<td colspan="9"></td>'}</tr></tfoot></table></div>`;}
@@ -1644,9 +1738,10 @@ function rd(){const M=thr(),q=$('dq').value.trim(),fs=$('ds').value,fr=$('dr').v
  const pass=rows.filter(r=>r.t.pass).length,fail=rows.filter(r=>r.t.fail).length,pT=sum(t=>t.planTo),mT=sum(t=>t.markTo),full=LD>=R.days&&pT>0&&mT>=pT;
  // แถบขอบเขตข้อมูล: บอกชัดว่าตัวเลขมาจากเดือน/ช่วงวัน/ตัวกรองไหน และเป็นผลชั่วคราวหรือสรุปได้แล้ว
  const fd=[fs==='all'?'ทุกกะ':'กะ'+shN(fs),fr==='all'?'ทุกตำแหน่ง':fr==='sup'?'หัวหน้า/ตรวจการ':'รปภ.'].concat(q?['ค้นหา “'+esc(q)+'”']:[]).join(' • ');
+ const futT=[['ลา','fl'],['หยุดเปลี่ยน','fs'],['มาทำวันหยุด','fx']].map(([n,f])=>[n,sum(t=>t[f])]).filter(z=>z[1]).map(z=>z[0]+' '+z[1]).join(' • ');/* v39: ลงล่วงหน้า แสดงแยก ไม่รวมในยอด */
  const DS=Array.from({length:R.days},(_,i)=>daySnap(rows,i+1));window._DS=DS;
  const st=full?['#2F7D5B','✓ ข้อมูลครบ สรุปผลได้']:LD<R.days?['#C2571C','ผลชั่วคราว — เดือนยังไม่สิ้นสุด']:['#B5521A','ข้อมูลยังไม่ครบ '+pc1(mT,pT)+'%'];
- $('dpi').innerHTML=`<div><div class="ht1">📊 สรุปการปฏิบัติงาน รปภ. • ${MON[R.month]} ${yTh()}</div><div class="ht2">ตัวกรอง: <b>${fd}</b> • ${lastSync?'ซิงค์ Google Sheets ล่าสุด <b>'+hhmm(lastSync)+' น.</b>':'ยังไม่ได้ซิงค์ในรอบนี้'}</div></div><div class="hr"><span class="pill" style="background:${st[0]}">${st[1]}</span><div class="mp"><small><span>ข้อมูลถึงวันที่ ${LD}/${R.days}</span><span>บันทึกแล้ว ${pT?pc1(mT,pT):0}%</span></small><div class="mpb"><i style="width:${(LD*100/R.days).toFixed(1)}%"></i></div></div></div>`;
+ $('dpi').innerHTML=`<div><div class="ht1">📊 สรุปการปฏิบัติงาน รปภ. • ${MON[R.month]} ${yTh()}</div><div class="ht2">ตัวกรอง: <b>${fd}</b> • ${lastSync?'ซิงค์ Google Sheets ล่าสุด <b>'+hhmm(lastSync)+' น.</b>':'ยังไม่ได้ซิงค์ในรอบนี้'}${futT?' • ลงล่วงหน้า (ยังไม่นับในยอด): <b>'+futT+'</b>':''}</div></div><div class="hr"><span class="pill" style="background:${st[0]}">${st[1]}</span><div class="mp"><small><span>ข้อมูลถึงวันที่ ${LD}/${R.days}</span><span>บันทึกแล้ว ${pT?pc1(mT,pT):0}%</span></small><div class="mpb"><i style="width:${(LD*100/R.days).toFixed(1)}%"></i></div></div></div>`;
  const nD=rows.filter(r=>r.s.shift==='day').length,w7=f=>DS.slice(Math.max(0,LD-7),LD).reduce((x,o)=>x+f(o),0);// 7 วันล่าสุดที่ผ่านมา (นับถึงวันนี้)
  $('kp').innerHTML=[kc('#059669,#10B981 60%,#34D399','✅ อัตรามาทำงาน',mark?pc1(att,mark):'-',mark?'%':'',`มา ${nfm(att)} จาก ${nfm(mark)} ช่องที่บันทึก`,mark?pc1(att,mark):0,spark(DS.slice(0,LD).map(rateOf))),
   kc('#1D4ED8,#3B82F6 60%,#60A5FA',`🎯 ถึงเกณฑ์ ${M} วัน`,`${pass}/${rows.length}`,'คน',fail?`⚠️ ต้องมาเพิ่ม ${fail} คน`:rows.length&&pass===rows.length?'ผ่านเกณฑ์ครบทุกคน':`กำลังนับ ${rows.length-pass} คน`,rows.length?pass*100/rows.length:0),
@@ -1706,7 +1801,7 @@ function rd(){const M=thr(),q=$('dq').value.trim(),fs=$('ds').value,fr=$('dr').v
  {const rc=rows.map(r=>({sh:r.s.shift,role:r.s.role,nm:esc(r.s.name),c:r.t}));$('lvt').innerHTML=lvMatrix(rc,false);$('lvp').innerHTML=lvList(rc);}
  const SP=specials(rows);$('em2').hidden=SP.length>0;
  countUp();requestAnimationFrame(balanceCols);
- $('spx').innerHTML=SP.map(x=>`<tr><td data-l="วันที่">${x.d} ${AB[wdOf(R,x.d)]}</td><td class="nl" data-l="ชื่อ-สกุล"><b>${esc(x.s.name)}</b></td><td data-l="กะ">${shN(x.s.shift)}</td><td data-l="สถานะ"><span class="bd ${x.e==='a'?'no':'wn'}">${LBL[x.e]}</span></td><td class="full nt" data-l="หมายเหตุ" style="white-space:normal">${x.n?esc(x.n):'<i style="color:var(--mu)">— ยังไม่มีหมายเหตุ —</i>'}</td></tr>`).join('');
+ $('spx').innerHTML=SP.map(x=>`<tr><td data-l="วันที่">${x.d} ${AB[wdOf(R,x.d)]}</td><td class="nl" data-l="ชื่อ-สกุล"><b>${esc(x.s.name)}</b></td><td data-l="กะ">${shN(x.s.shift)}</td><td data-l="สถานะ"><span class="bd ${x.e==='a'?'no':'wn'}">${LBL[x.e]}</span></td><td class="full nt" data-l="หมายเหตุ" style="white-space:normal">${(x.e==='s'||x.e==='w')?esc(swNote(x.s,x.d,x.n)):x.n?esc(x.n):'<i style="color:var(--mu)">— ยังไม่มีหมายเหตุ —</i>'}</td></tr>`).join('');
  // ตารางรายเดือนหนักที่สุด (คนละ 31 ช่อง) → วาดเมื่อเปิดดูเท่านั้น
  $('gr').innerHTML=$('grd').open?grid(rows):'';}
 // ปุ่มลัดไปยังส่วนต่างๆ + ไฮไลต์ส่วนที่กำลังดู
@@ -1720,6 +1815,7 @@ function rpPages(){const M=thr(),rows=mkRows('all','all',''),sm=f=>rows.reduce((
  const pT=sm(t=>t.planTo),mT=sm(t=>t.markTo),cpl=pc(mT,pT);
  // สถานะเอกสาร: "ฉบับสมบูรณ์" ได้เฉพาะเมื่อเดือนสิ้นสุดแล้ว และบันทึกครบทุกช่อง (v8 เดิมขึ้นสมบูรณ์ได้กลางเดือน ถ้าเช็คครบถึงวันนี้)
  const interim=LD<R.days,full=!interim&&pT>0&&mT>=pT,stt=full?'ข้อมูลครบถ้วนทั้งเดือน':interim?`ข้อมูลถึงวันที่ ${LD} ${MON[R.month]} ${yTh()}`:`ข้อมูลบันทึกแล้ว ${cpl}%`;/* แสดงเป็นข้อความสถานะข้อมูล (ไม่ใช้ลายน้ำ) */
+ const futT=[['ลา','fl'],['หยุดเปลี่ยน','fs'],['มาทำวันหยุด','fx']].map(([n,f])=>[n,sm(t=>t[f])]).filter(z=>z[1]).map(z=>z[0]+' '+z[1]).join(', ');
  const K=[['พนักงาน',nf(rows.length),'คน'],['อัตรามาทำงาน',pc(sm(t=>t.attReg),sm(t=>t.mark)),'%'],['มาสาย',nf(sm(t=>t.late)),'ครั้ง'],['ขาดงาน',nf(sm(t=>t.abs)),'ครั้ง'],['ลา',nf(sm(t=>t.leave)),'คน-วัน'],['ทำวันหยุด OT/แทน/สลับ',nf(sm(t=>t.extra)),'คน-วัน'],['ความครบถ้วนข้อมูล',cpl,'%'],['ถึงเกณฑ์ '+M+' วัน',rows.filter(r=>r.t.pass).length+'/'+rows.length,'คน']];
  const G=[['day','sup','กะกลางวัน • หัวหน้า/ตรวจการ'],['day','guard','กะกลางวัน • รปภ.'],['night','sup','กะกลางคืน • หัวหน้า/ตรวจการ'],['night','guard','กะกลางคืน • รปภ.']];
  const gt=G.map(g=>{const b=rows.filter(r=>r.s.shift===g[0]&&r.s.role===g[1]);if(!b.length)return'';const f=k=>b.reduce((x,r)=>x+r.t[k],0);return`<tr><td>${g[2]}</td><td>${b.length}</td><td>${f('mark')}/${f('plan')}</td><td>${f('attReg')}</td><td>${f('late')}</td><td>${f('abs')}</td><td>${f('ot')}</td><td>${f('cover')}</td><td>${f('swIn')}</td><td>${f('swOut')}</td><td>${f('leave')}</td><td><b>${pc(f('attReg'),f('mark'))}%</b></td></tr>`;}).join('');
@@ -1734,18 +1830,20 @@ function rpPages(){const M=thr(),rows=mkRows('all','all',''),sm=f=>rows.reduce((
  if(interim)Q.unshift('เดือนนี้ยังไม่สิ้นสุด: ข้อมูลถึงวันที่ '+LD+' — ผล “ถึงเกณฑ์” เป็นผล ณ วันที่จัดทำ และจะสรุปแน่นอนเมื่อสิ้นเดือน');
  const cap=x=>{if(x.length<=200)return x;const c=x.slice(0,195),i=Math.max(c.lastIndexOf(', '),c.lastIndexOf('; '));return (i>40?c.slice(0,i):c)+' … และอื่น ๆ';},li=a=>{const b=a.length>5?a.slice(0,4).concat('… และอื่น ๆ รวม '+a.length+' รายการ (ดูรายละเอียดในหน้าถัดไป/แดชบอร์ด)'):a;/* หน้า 1 มีบทสรุปผู้บริหารเพิ่ม จึงจำกัดรายการให้พอดี A4 */return'<ul>'+b.map(x=>'<li>'+cap(x)+'</li>').join('')+'</ul>';};
  // บทสรุปผู้บริหาร: เขียนเป็นประโยคเดียวจากตัวเลขจริง (ไม่มีข้อความตายตัว) ให้ผู้บริหารอ่านจบในบรรทัดเดียว
- const exs=(()=>{const mk=sm(t=>t.mark),at=sm(t=>t.attReg);if(!mk)return'ยังไม่มีข้อมูลการเช็คชื่อในเดือนนี้';
-  const gr=sh=>{const b=rows.filter(r=>r.s.shift===sh),m=b.reduce((x,r)=>x+r.t.mark,0);return m?pc(b.reduce((x,r)=>x+r.t.attReg,0),m)+'%':'-';};
-  const ds=Array.from({length:LD},(_,i)=>daySnap(rows,i+1)),wd=ds.map((o,i)=>[i+1,o.l.length+o.a.length]).sort((a,b)=>b[1]-a[1])[0];
+  const SWL=swPairs(),swOK=SWL.filter(z=>z.st==='ok').length,swBad=SWL.filter(z=>z.st==='bad').length;
+ const exs=(()=>{const mk=sm(t=>t.mark),at=sm(t=>t.attReg);if(!mk)return fo(1,['ยังไม่มีข้อมูลการเช็คชื่อในเดือนนี้']);
+  const gr=sh=>{const b=rows.filter(r=>r.s.shift===sh),m=b.reduce((x,r)=>x+r.t.mark,0);return m?pc(b.reduce((x,r)=>x+r.t.attReg,0),m):'-';};
+  const ds=Array.from({length:LD},(_,i)=>daySnap(rows,i+1)),wd=ds.map((o,i)=>[i+1,o.l.length+o.a.length]).sort((a,b)=>b[1]-a[1])[0],lv=sm(t=>t.leave),L1=sm(t=>t.late),A1=sm(t=>t.abs);
   const top=rows.filter(r=>r.t.abs||r.t.late).sort((a,b)=>(b.t.abs*3+b.t.late)-(a.t.abs*3+a.t.late)).slice(0,3);
-  return`ประจำเดือน ${mo} (ข้อมูลถึงวันที่ ${LD}) เจ้าหน้าที่ ${rows.length} คน มีอัตรามาทำงาน <b>${pc(at,mk)}%</b> (กะกลางวัน ${gr('day')} • กะกลางคืน ${gr('night')}) มาสาย ${nf(sm(t=>t.late))} ครั้ง ขาดงาน ${nf(sm(t=>t.abs))} ครั้ง ลา ${nf(sm(t=>t.leave))} คน-วัน${sm(t=>t.leave)?` (${LVT.filter(x=>sm(q=>q[x[4]])).map(x=>x[1]+' '+nf(sm(q=>q[x[4]]))).join(' • ')})`:''}`
-   +(wd&&wd[1]?` • วันที่มีสาย/ขาดมากที่สุดคือวันที่ ${wd[0]} (${TH[wdOf(R,wd[0])]}) ${wd[1]} ราย`:'')+(top.length?` • ผู้ที่ควรติดตาม: ${top.map(r=>sn(r)+' (ขาด '+r.t.abs+' สาย '+r.t.late+')').join(', ')}`:'')
-   +(fl.length?` • <b>ไม่ถึงเกณฑ์ ${M} วันแน่นอนแล้ว ${fl.length} คน</b>`:'')+` • ความครบถ้วนข้อมูล ${cpl}%`;})();
- const scope=`<div class="rn">ขอบเขตข้อมูล: วันที่ 1–${LD} ${mo} (ทั้งเดือน ${R.days} วัน) • พนักงานทุกกะ ทุกตำแหน่ง ${rows.length} คน • อัตรามาทำงาน = (มา + สาย) ÷ ช่องวันปกติที่บันทึกแล้ว • ความครบถ้วน = ช่องที่บันทึก ÷ ช่องที่ต้องบันทึกถึงวันที่ ${LD}</div>`;
+  return fo(1,[`ในรอบการปฏิบัติงานวันที่ 1–${LD} ${mo} มีเจ้าหน้าที่รักษาความปลอดภัยตามตารางเวรจำนวน ${rows.length} คน อัตราการมาปฏิบัติงานร้อยละ <b>${pc(at,mk)}</b> (กะกลางวันร้อยละ ${gr('day')} และกะกลางคืนร้อยละ ${gr('night')})`,
+   L1+A1?`มีการมาสายรวม ${nf(L1)} ครั้ง และขาดงานรวม ${nf(A1)} ครั้ง`+(wd&&wd[1]?` โดยวัน${TH[wdOf(R,wd[0])]}ที่ ${wd[0]} มีจำนวนสูงสุด ${wd[1]} ราย`:'')+` เจ้าหน้าที่ที่ควรติดตาม ได้แก่ ${top.map(r=>sn(r)+' (ขาด '+r.t.abs+' สาย '+r.t.late+')').join(', ')}`:'ไม่มีการมาสายและขาดงานในรอบรายงานนี้',
+   (lv?`มีการลารวม ${nf(lv)} คน-วัน (${LVT.filter(x=>sm(q=>q[x[4]])).map(x=>x[1]+' '+nf(sm(q=>q[x[4]]))).join(', ')})`:'ไม่มีการลาในรอบรายงานนี้')+(SWL.length?` และมีการเปลี่ยนวันหยุด ${SWL.length} รายการ ตรวจสอบวันคู่ถูกต้องแล้ว ${swOK} รายการ`+(swBad?` <b>ต้องตรวจสอบ ${swBad} รายการ</b>`:'')+' (รายละเอียดตามข้อ 8)':' และไม่มีการเปลี่ยนวันหยุด'),
+   `ข้อมูลการเช็คชื่อมีความครบถ้วนร้อยละ ${cpl}`+(interim?' ทั้งนี้ เดือนยังไม่สิ้นสุด ผลตามเกณฑ์จึงเป็นผล ณ วันที่จัดทำรายงาน':'')+(fl.length?` <b>มีเจ้าหน้าที่ไม่สามารถถึงเกณฑ์ ${M} วันด้วยเวรปกติที่เหลือ ${fl.length} คน</b>`:'')]);})();
+ const scope=`<div class="rn">ขอบเขตข้อมูล: วันที่ 1–${LD} ${mo} (ทั้งเดือน ${R.days} วัน) • พนักงานทุกกะ ทุกตำแหน่ง ${rows.length} คน${futT?' • รายการลงล่วงหน้าที่ยังไม่นับในยอด: '+futT:''} • อัตรามาทำงาน = (มา + สาย) ÷ ช่องวันปกติที่บันทึกแล้ว • ความครบถ้วน = ช่องที่บันทึก ÷ ช่องที่ต้องบันทึกถึงวันที่ ${LD}</div>`;
  const P=[`<div class="rk">${K.map(k=>`<div style="--kc:${kcol(k[0])}"><small>${k[0]}</small><b>${k[1]}</b><small>${k[2]}</small></div>`).join('')}</div>${scope}
-  <div class="rs">1. บทสรุปผู้บริหาร</div><div class="exs">${exs}</div>
-  <div class="rs">2. สรุปแยกตามกะและตำแหน่ง</div><table><tr><th>กลุ่ม</th><th>คน</th><th>บันทึก/แผน</th><th>มาทำงาน (รวมสาย)</th><th>สาย</th><th>ขาด</th><th>OT</th><th>ทำแทน</th><th>สลับมาทำ</th><th>หยุดเปลี่ยน</th><th>ลา</th><th>อัตรามา</th></tr>${gt}</table>
-  <div class="r2"><div><div class="rs">3. ข้อสังเกตประจำเดือน</div>${li(O)}</div><div><div class="rs">4. ความถูกต้องของข้อมูล</div>${li(Q)}</div></div>`];
+  <div class="rs">1. บทสรุปผู้บริหาร</div>${exs}
+  <div class="rs">2. สรุปแยกตามกะและตำแหน่ง</div><table class="num c1"><tr><th>กลุ่ม</th><th>คน</th><th>บันทึก/แผน</th><th>มาทำงาน (รวมสาย)</th><th>สาย</th><th>ขาด</th><th>OT</th><th>ทำแทน</th><th>สลับมาทำ</th><th>หยุดเปลี่ยน</th><th>ลา</th><th>อัตรามา</th></tr>${gt}</table>
+  <div class="r2"><div><div class="rs">3. ข้อสังเกตประจำเดือน</div>${li(O)}</div><div><div class="rs">4. ผลการตรวจสอบความถูกต้องของข้อมูล</div>${li(Q)}</div></div>`];
  // หน้า 2: สรุปรายวัน (ใช้ daySnap ตัวเดียวกับแดชบอร์ด) — วันที่ยังมาไม่ถึงแสดง "·"
  const DS=Array.from({length:R.days},(_,i)=>daySnap(rows,i+1)),inR=d=>d<=LD,tot=f=>DS.reduce((x,o,i)=>x+(inR(i+1)?f(o):0),0);
  const rate=o=>{const m=o.p.length+o.l.length+o.a.length;return m?Math.round((o.p.length+o.l.length)*100/m):'-';};
@@ -1755,14 +1853,15 @@ function rpPages(){const M=thr(),rows=mkRows('all','all',''),sm=f=>rows.reduce((
  const blk=(a,b,wt)=>{let h=`<table class="dt2"><tr><th class="lb">รายการ \\ วันที่</th>`;for(let d=a;d<=b;d++){const w=wdOf(R,d);h+=`<th class="${w==0||w==6?'we':''}">${AB[w]}<br>${d}</th>`;}if(wt)h+=`<th class="tt">รวม<br>1–${LD}</th>`;h+='</tr>';
   DR.forEach(([lb,f,always,tv])=>{h+=`<tr><td class="lb">${lb}</td>`;for(let d=a;d<=b;d++){const fu=!inR(d)&&!always;h+=`<td class="${fu?'fu':''}${WEND(d)?' wd':''}">${fu?'·':f(DS[d-1])}</td>`;}if(wt)h+=`<td class="tt">${tv!==undefined?tv:nf(tot(f))}</td>`;h+='</tr>';});return h+'</table>';};
  const half=16;P.push(`<div class="rs">5. สรุปรายวัน — จำนวนคน (คน)</div>${blk(1,Math.min(half,R.days),false)}${blk(half+1,R.days,true)}<div class="rn">“ต้องปฏิบัติงาน” = พนักงานที่มีเวรวันปกติ (ไม่รวมวัน off ลา และหยุดเปลี่ยน) • “กำลังพลจริง” = มา + สาย + มาวันหยุด แยกตามกะ • ช่องสีเทา “·” = วันที่ยังมาไม่ถึง • คอลัมน์ “รวม” นับถึงวันที่ ${LD}</div>`);
- lvPages(rows.map(r=>({sh:r.s.shift,role:r.s.role,nm:sn(r),c:r.t})),'6. สรุปการลาแยกประเภท และแยกกะกลางวัน/กลางคืน',[9-(CAPADJ>>1),22]).forEach(h=>P.push(h));
+ lvPages(rows.map(r=>({sh:r.s.shift,role:r.s.role,nm:sn(r),c:r.t})),'6. สรุปการลาแยกประเภท และแยกกะกลางวัน/กลางคืน',[18-CAPADJ,26-(CAPADJ>>1)]).forEach(h=>P.push(h));
  // รายบุคคล: มีหัวกลุ่ม กะ/ตำแหน่ง (หน้าใหม่ที่ต่อกลุ่มเดิม จะมีหัวกลุ่ม "(ต่อ)") — 18 บรรทัดต่อหน้า
- const per=18,its=[];let ix=0;
+ const per=22-(CAPADJ>>1),its=[];let ix=0;
  G.forEach(g=>{const b=rows.filter(r=>r.s.shift===g[0]&&r.s.role===g[1]);if(!b.length)return;its.push({h:g[2]+(g[0]==='day'?' (09.00–21.00 น.)':' (21.00–09.00 น.)')+' — '+b.length+' คน'});b.forEach(r=>its.push({r,i:++ix}));});
  const pages=[];let cur=[],cg='';its.forEach(it=>{if(it.h&&cur.length>=per-1){pages.push(cur);cur=[];}if(!it.h&&cur.length>=per){pages.push(cur);cur=cg?[{h:cg+' (ต่อ)'}]:[];}if(it.h)cg=it.h;cur.push(it);});if(cur.length)pages.push(cur);
  const prow=it=>{if(it.h)return`<tr class="gh2"><td colspan="14">${it.h}</td></tr>`;const r=it.r,t=r.t;return`<tr><td>${it.i}</td><td>${sn(r)}</td><td>${r.s.role==='sup'?'หัวหน้า/ตรวจการ':'รปภ.'}</td><td>${esc(r.s.dayOff||'-')}</td><td>${t.plan}</td><td>${t.attReg}</td><td>${t.late}</td><td>${t.abs}</td><td>${t.ot}/${t.cover}/${t.swIn}</td><td>${t.swOut}</td><td>${t.leave}</td><td><b>${t.att}</b></td><td>${pc(t.att,M)}%</td><td>${stc(resN(t)[1])}</td></tr>`;};
- let lr=99;pages.forEach((pg,i)=>{P.push(`<div class="rs">7. รายงานรายบุคคล ${i?'(ต่อ)':''}</div><table><tr><th>#</th><th>ชื่อ-สกุล</th><th>ตำแหน่ง</th><th>วันหยุดประจำ</th><th>แผน</th><th>มาทำงาน (รวมสาย)</th><th>สาย</th><th>ขาด</th><th>OT/แทน/สลับ</th><th>หยุดเปลี่ยน</th><th>ลา</th><th>รวมวันทำงาน</th><th>% เกณฑ์</th><th>ผล</th></tr>${pg.map(prow).join('')}</table>`);lr=pg.length;});
+ let lr=99;pages.forEach((pg,i)=>{P.push(`<div class="rs">7. รายงานรายบุคคล ${i?'(ต่อ)':''}</div><table class="num c2"><tr><th>ที่</th><th>ชื่อ-สกุล</th><th>ตำแหน่ง</th><th>วันหยุดประจำ</th><th>แผน</th><th>มาทำงาน (รวมสาย)</th><th>สาย</th><th>ขาด</th><th>OT/แทน/สลับ</th><th>หยุดเปลี่ยน</th><th>ลา</th><th>รวมวันทำงาน</th><th>% เกณฑ์</th><th>ผล</th></tr>${pg.map(prow).join('')}</table>`);lr=pg.length;});
  /* v29: นำหัวข้อ “8. รายการพิเศษและหมายเหตุ” ออกจากรายงานประจำเดือนตามคำขอ */
+ {const G8=swRegPages(8,SWL,lr);(G8.pages||[]).forEach((h,i)=>{if(!i&&G8.join)P[P.length-1]+=h;else P.push(h);});}/* v39: เฉพาะการเปลี่ยนวันหยุด เพื่อให้ตรวจวันที่ได้ในเอกสาร */
  if(rpGridOn())rpGrid(rows,LD,mo,sn).forEach(h=>P.push(h));/* v28: แนบตาราง Working Schedule รายวัน (ติ๊กทุกวัน) เป็นภาคผนวก */
  const sg=`<div class="rn">เกณฑ์: ต้องมีวันทำงานอย่างน้อย ${M} วัน (นับ “สาย” และวันที่มาทำ OT/ทำแทน/สลับมาทำ เป็นวันทำงาน; “ลา” และ “หยุดเปลี่ยน” ไม่นับเป็นขาด) • ความครบถ้วนข้อมูล ${cpl}% • ${stt}</div>${sigBlock()}`;
  // ช่องลงชื่อแยกไปหน้าใหม่ถ้าหน้าสุดท้ายแน่นเกินไป (หน้า .pg ตายตัว A4 + overflow:hidden)
@@ -1793,7 +1892,7 @@ const SIGOK=/^data:image\/png;base64,[A-Za-z0-9+/=]+$/;// รับเฉพา�
 function sigBlock(){return'';}/* v37: นำช่องลงชื่อออกจากรายงานทุกแบบตามคำขอ */
 // กรอบหน้า A4 แบบทางการ (พื้นขาว ตัวอักษรดำ เส้นตารางเทา ไม่มีลายน้ำ)
 function rpWrap(P,m){const n=bkk(),pd=thDate(n),tm=p2(n.getHours())+':'+p2(n.getMinutes());RPM={fn:m.fn};
- const lg=rpLogo();return P.map((b,i)=>`<div class="pg fm"><div class="rh">${lg?`<img class="lgi" src="${lg}" alt="โลโก้">`:'<span></span>'}<div><div class="o1">ฝ่ายรักษาความปลอดภัย ศูนย์การค้า ซีคอนบางแค</div><div class="t1">${m.title}</div><div class="o2">${m.sub}</div></div><div class="rr">เลขที่เอกสาร <b>${m.no}</b><br>วันที่จัดทำ ${pd} เวลา ${tm} น.<br>หน้า ${i+1} / ${P.length}</div></div>${b}<div class="rf"><span>SBK Security Working Schedule • ระบบตารางเวรและเช็คการมาทำงาน</span><span>เลขที่เอกสาร ${m.no} • หน้า ${i+1}/${P.length}</span></div></div>`).join('');}
+ const lg=rpLogo();P=P.map(b=>b.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u26FF\u23F0-\u23F3\u2705\u274C\uFE0F]\s?/gu,''));/* v39: เอกสารทางการไม่มีอิโมจิ */return P.map((b,i)=>`<div class="pg fm"><div class="rh">${lg?`<img class="lgi" src="${lg}" alt="โลโก้">`:'<span></span>'}<div><div class="o1">ฝ่ายรักษาความปลอดภัย ศูนย์การค้า ซีคอนบางแค</div><div class="t1">${m.title}</div><div class="o2">${m.sub}</div></div><div class="rr">เลขที่เอกสาร <b>${m.no}</b><br>วันที่จัดทำ ${pd} เวลา ${tm} น.<br>หน้า ${i+1} / ${P.length}</div></div>${b}<div class="rf"><span>SBK Security Working Schedule • ระบบตารางเวรและเช็คการมาทำงาน</span><span>เลขที่เอกสาร ${m.no} • หน้า ${i+1}/${P.length}</span></div></div>`).join('');}
 // แบ่งหน้าตารางที่มีหัวกลุ่ม: หน้าแรกจุ caps[0] บรรทัด หน้าถัดไป caps[1] — หน้าที่ต่อกลุ่มเดิมจะมีหัวกลุ่ม "(ต่อ)"
 function paginate(items,caps){const pages=[];let cur=[],cg='',cap=caps[0];items.forEach(it=>{const f=it.h?cur.length>=cap-1:cur.length>=cap;if(f){pages.push(cur);cap=caps[1];cur=(!it.h&&cg)?[{h:cg+' (ต่อ)'}]:[];}if(it.h)cg=it.h;cur.push(it);});if(cur.length)pages.push(cur);return pages;}
 const GRP2=[['day','sup','กะกลางวัน (09.00–21.00 น.) • หัวหน้า/ตรวจการ'],['day','guard','กะกลางวัน (09.00–21.00 น.) • รปภ.'],['night','sup','กะกลางคืน (21.00–09.00 น.) • หัวหน้า/ตรวจการ'],['night','guard','กะกลางคืน (21.00–09.00 น.) • รปภ.']];
@@ -1803,25 +1902,32 @@ const rpGridOn=()=>lsg('sbk_rp_grid')!=='0';
 const RGA={p:'✓',l:'ส',a:'✗',v:'ลา',i:'ป่วย',b:'กิจ',h:'พร',e:'Ex',s:'หย'};
 function rpGrid(rows,LD,mo,sn,ttl,cp,ix0){const H=holMonth(R),D=R.days,its=[];let ix=ix0||0;
  GRP2.forEach(g=>{const b=rows.filter(r=>r.s.shift===g[0]&&r.s.role===g[1]);if(!b.length)return;its.push({h:g[2]+' — '+b.length+' คน'});b.forEach(r=>its.push({r,i:++ix}));});
- let hd='<tr><th class="gn">#</th><th class="gm">ชื่อ-สกุล</th>';for(let d=1;d<=D;d++){const w=wdOf(R,d);hd+=`<th class="${H[d]?(H[d].every(x=>x.t==='gov')?'hg':'ho'):w==0||w==6?'we':''}">${AB[w]}<br>${d}</th>`;}hd+='<th class="gt">ทำงาน</th><th class="gt">สาย</th><th class="gt">ขาด</th><th class="gt">ลา</th></tr>';
- const cell=(r,d)=>{const v=(A[key(r.s)]||{})[d]||'',off=r.s.off.includes(d),q=WEND(d)?' wd':'';
+ let hd='<tr><th class="gn">ที่</th><th class="gm">ชื่อ-สกุล</th>';for(let d=1;d<=D;d++){const w=wdOf(R,d);hd+=`<th class="${H[d]?(H[d].every(x=>x.t==='gov')?'hg':'ho'):w==0||w==6?'we':''}">${AB[w]}<br>${d}</th>`;}hd+='<th class="gt">ทำงาน</th><th class="gt">สาย</th><th class="gt">ขาด</th><th class="gt">ลา</th></tr>';
+ const cell=(r,d,SM)=>{const v=(A[key(r.s)]||{})[d]||'',off=r.s.off.includes(d),q=WEND(d)?' wd':'';
+  const e=off?XOFF[v]:v,c=(e==='s'||e==='w')?SM[d]:null,cv=e==='c'?cvDay((NT[key(r.s)]||{})[d],d):null;if(c||cv)return`<td class="${e==='s'?'gs':'gx'} g2${c&&!c.ok&&!c.pend?' gbad':''}${q}">${e==='s'?'หย':TXT[e]}<i>${c?pdT(c.p):cv}</i></td>`;/* v39: แสดงวันที่คู่ใต้รหัส */
   if(off)return v?`<td class="gx${q}">${TXT[v]||'OT'}</td>`:`<td class="go${q}">off</td>`;
   if(!v)return`<td class="${d>LD?'gf':'gz'}${q}"></td>`;
   if(RGA[v])return`<td class="g${v}${q}">${RGA[v]}</td>`;
   return`<td class="gx${q}">${TXT[v]||esc(v)}</td>`;};/* o/c/w บนวันปกติ (ตารางเวรถูกแก้ภายหลัง) แสดงเป็น OT/แทน/สล */
- const row=it=>{if(it.h)return`<tr class="gh2"><td colspan="${D+6}">${it.h}</td></tr>`;const r=it.r,t=r.t;let h=`<tr><td class="gn">${it.i}</td><td class="gm">${sn(r)}</td>`;for(let d=1;d<=D;d++)h+=cell(r,d);
+ const row=it=>{if(it.h)return`<tr class="gh2"><td colspan="${D+6}">${it.h}</td></tr>`;const r=it.r,t=r.t,SM=swMap(r.s);let h=`<tr><td class="gn">${it.i}</td><td class="gm">${sn(r)}</td>`;for(let d=1;d<=D;d++)h+=cell(r,d,SM);
   return h+`<td class="gt"><b>${t.att}</b></td><td class="gt">${t.late||'-'}</td><td class="gt">${t.abs||'-'}</td><td class="gt">${t.leave||'-'}</td></tr>`;};
- const lg=`<div class="rn wgl"><b>สัญลักษณ์:</b> <i class="gp">✓</i> มา <i class="gl">ส</i> สาย <i class="ga">✗</i> ขาด <i class="gi">ป่วย</i> ลาป่วย <i class="gb">กิจ</i> ลากิจ <i class="gh">พร</i> ลาพักร้อน <i class="ge2">Ex</i> ลา Extra <i class="gv">ลา</i> ลาอื่น ๆ <i class="gs">หย</i> หยุดเปลี่ยน <i class="go">off</i> วันหยุดประจำ <i class="gx">OT/แทน/สล</i> มาทำวันหยุด • ช่องว่าง = ยังไม่บันทึก • ช่องสีเทา = วันที่ยังมาไม่ถึง • คอลัมน์สีฟ้าอ่อน = เสาร์-อาทิตย์ • หัวสีแดง = วันหยุดบริษัท • หัวสีส้ม = วันหยุดราชการ • “ทำงาน” = วันทำงานรวม (มา+สาย+มาทำวันหยุด)</div>`;
- const cp0=cp||28;return paginate(its,[cp0-CAPADJ,cp0]).map((pg,i)=>`<div class="rs">${ttl||'ภาคผนวก ก. ตาราง Working Schedule ประจำเดือน '+mo+' (บันทึกการปฏิบัติงานรายวัน)'} ${i?'(ต่อ)':''}</div><table class="wg">${hd}${pg.map(row).join('')}</table>${lg}`);}
+ const lg=`<div class="rn wgl"><b>สัญลักษณ์:</b> <i class="gp">✓</i> มา <i class="gl">ส</i> สาย <i class="ga">✗</i> ขาด <i class="gi">ป่วย</i> ลาป่วย <i class="gb">กิจ</i> ลากิจ <i class="gh">พร</i> ลาพักร้อน <i class="ge2">Ex</i> ลา Extra <i class="gv">ลา</i> ลาอื่น ๆ <i class="gs">หย</i> หยุดเปลี่ยน <i class="go">off</i> วันหยุดประจำ <i class="gx">OT/แทน/สล</i> มาทำวันหยุด • <b>เลขใต้ หย/สล = วันที่ที่สลับกัน</b> (วัน/เดือน = ข้ามเดือน, สีแดง = ต้องตรวจสอบ) • ช่องว่าง = ยังไม่บันทึก • ช่องสีเทา = วันที่ยังมาไม่ถึง • คอลัมน์สีฟ้าอ่อน = เสาร์-อาทิตย์ • หัวสีแดง = วันหยุดบริษัท • หัวสีส้ม = วันหยุดราชการ • “ทำงาน” = วันทำงานรวม (มา+สาย+มาทำวันหยุด)</div>`;
+ const cp0=(cp||36)-CAPADJ;return paginate(its,[cp0,cp0]).map((pg,i)=>`<div class="rs">${ttl||'ภาคผนวก ก. ตาราง Working Schedule ประจำเดือน '+mo+' (บันทึกการปฏิบัติงานรายวัน)'} ${i?'(ต่อ)':''}</div><table class="wg" style="--rh:${Math.max(18,Math.min(24,Math.floor(500/pg.length)))}px">${hd}${pg.map(row).join('')}</table>${lg}`);}
 /* ===== v31: ออก “ตารางสรุปรายเดือน (รูปแบบตารางเวร)” แยกเป็นเอกสารเดี่ยว — ใช้ตารางชุดเดียวกับภาคผนวกในรายงานประจำเดือน ===== */
 function rpGridDoc(){const rows=mkRows('all','all',''),LD=lastDay(),mo=MON[R.month]+' '+yTh(),no='SBK-SEC-'+yTh()+'-'+p2(R.month+1)+'-WS',sn=r=>esc(r.s.name.replace(/^(นาย|น\.ส\.|นาง)\s*/,''));
  const fin=LD>=R.days,P=[];let n0=0;
  /* v32: แยกหน้าตามกะ — กะกลางวันหน้าแรก กะกลางคืนขึ้นหน้าใหม่ทั้งหมด (ลำดับเลขต่อเนื่อง) • เอกสารนี้ไม่มีช่องลงชื่อ */
  [['day','☀️ กะกลางวัน (09.00–21.00 น.)'],['night','🌙 กะกลางคืน (21.00–09.00 น.)']].forEach(([k,lb])=>{const b=rows.filter(r=>r.s.shift===k);if(!b.length)return;
-  rpGrid(b,LD,mo,sn,'ตาราง Working Schedule ประจำเดือน '+mo+' — '+lb+' '+b.length+' คน',31,n0).forEach(h=>P.push(h));n0+=b.length;});
+  rpGrid(b,LD,mo,sn,'ตาราง Working Schedule ประจำเดือน '+mo+' — '+lb+' '+b.length+' คน',36,n0).forEach(h=>P.push(h));n0+=b.length;});
  if(!P.length)P.push('<div class="exs" style="margin-top:20px">ไม่พบรายชื่อพนักงานในตารางเวรเดือนนี้</div>');
  P[P.length-1]+=`<div class="rn">ข้อมูลการปฏิบัติงานวันที่ 1–${LD} ${mo}${fin?' (ครบทั้งเดือน)':' • วันที่ '+(LD+1)+'–'+R.days+' ยังมาไม่ถึง (ช่องสีเทา)'} • ช่อง off = วันหยุดประจำตามตารางเวร • พนักงานทั้งหมด ${rows.length} คน</div>`;
  return rpWrap(P,{title:'ตาราง Working Schedule เจ้าหน้าที่รักษาความปลอดภัย ประจำเดือน '+mo,sub:`บันทึกการปฏิบัติงานรายวัน ข้อมูลวันที่ 1–${LD} ${mo}`+(fin?'':' (เดือนยังไม่สิ้นสุด)'),no,fn:no+'_ตารางเวรประจำเดือน_'+MON[R.month]});}
+/* v39: บทสรุปแบบทางการ — ข้อย่อยเรียงเลขข้อ */
+const fo=(n,a)=>`<div class="exs fo">${a.filter(Boolean).map((x,i)=>`<p><b>${n}.${i+1}</b><span>${x}</span></p>`).join('')}</div>`;
+/* v39: ทะเบียนการเปลี่ยนวันหยุดประจำเดือน (เฉพาะเดือนที่มีรายการ) */
+function swRegPages(no,L,lr){if(!L.length)return[];const row=it=>{const z=it.z,q=swDates(z);return`<tr><td>${it.i}</td><td>${snm(z.s)}</td><td>กะ${shN(z.s.shift)} / ${roleN(z.s)}</td><td><b>${q[0]}</b></td><td><b>${q[1]}</b></td><td>${esc(z.rs||'-')}</td><td class="swv">${z.st==='ok'?`<span class="st st-p">${swStT(z)}</span>`:`<span class="st st-${z.st==='pend'?'l':'a'}">${swStT(z)}</span><br><small>${esc(z.msg)}</small>`}</td></tr>`;};
+ const cap=18-(CAPADJ>>1),room=20-CAPADJ-lr-4,its=L.map((z,i)=>({z,i:i+1})),pg=paginate(its,[room>=Math.min(4,L.length)?room:cap,cap]);
+ return{join:room>=Math.min(4,L.length),pages:pg.map((p,i)=>`<div class="rs">${no}. ทะเบียนการเปลี่ยนวันหยุด ${i?'(ต่อ)':''}</div><table class="cmp swreg"><tr><th style="width:26px">ที่</th><th style="width:185px">ชื่อ-สกุล</th><th style="width:150px">กะ / ตำแหน่ง</th><th style="width:172px">วันหยุดเดิม<br>ที่มาปฏิบัติงาน</th><th style="width:172px">วันทำงาน<br>ที่หยุดแทน</th><th>เหตุผล</th><th style="width:210px">ผลการตรวจสอบวันคู่</th></tr>${p.map(row).join('')}</table>`+(i===pg.length-1?`<div class="rn">“ถูกต้อง” = มีบันทึกครบทั้งสองวันและระบุวันที่ตรงกัน • “รอยืนยัน” = วันคู่อยู่ในเดือนที่ยังไม่มีข้อมูล • “ต้องตรวจสอบ” = วันคู่ไม่ครบหรือวันที่ไม่ตรงกัน</div>`:''))};}
 const roleN=s=>s.role==='sup'?'หัวหน้า/ตรวจการ':'รปภ.',snm=s=>esc(s.name.replace(/^(นาย|น\.ส\.|นาง)\s*/,''));
 
 /* ---------- รายงานประจำวัน ---------- */
@@ -1834,19 +1940,22 @@ function rpDaily(d){d=Math.min(R.days,Math.max(1,d|0));const rows=mkRows('all','
  const tot=`<tr class="tr2"><td>รวม</td><td>${rows.length}</td><td>${offN('day')+offN('night')}</td><td>${o.need.length}</td><td><b>${o.p.length+o.l.length+o.x.length}</b></td><td>${o.p.length}</td><td>${o.l.length}</td><td>${o.a.length}</td><td>${o.v.length}</td><td>${o.s.length}</td><td>${o.x.length}</td><td>${fut?'-':o.un.length}</td></tr>`;
  const nmL=a=>a.map(z=>snm((Array.isArray(z)?z[0]:z).s)).join(', ');
  const lvr=[];LVT.forEach(x=>o[x[5]].forEach(r=>lvr.push({sh:r.s.shift,c:{leave:1,[x[4]]:1}})));const lvz=LVT.filter(x=>o[x[5]].length).length;
- const ex=fut?`${dtx} ยังมาไม่ถึง — รายงานนี้แสดงเฉพาะรายการที่บันทึกล่วงหน้า (ลา / หยุดเปลี่ยน)`:
-  `${dtx} มีเจ้าหน้าที่ต้องปฏิบัติงานตามตารางเวร ${o.need.length} คน มาปฏิบัติงานจริง ${o.p.length+o.l.length+o.x.length} คน (กะกลางวัน ${cs(o.p,'day')+cs(o.l,'day')+cs(o.x,'day')} • กะกลางคืน ${cs(o.p,'night')+cs(o.l,'night')+cs(o.x,'night')})`
-  +` อัตรามาทำงาน ${rt==null?'-':rt.toFixed(1)+'%'}`+(o.l.length?` • มาสาย ${o.l.length} คน: ${nmL(o.l)}`:' • ไม่มีผู้มาสาย')+(o.a.length?` • <b>ขาดงาน ${o.a.length} คน: ${nmL(o.a)}</b>`:' • ไม่มีผู้ขาดงาน')
-  +LVT.map(x=>{const a=o[x[5]];return a.length?` • ${x[1]} ${a.length} คน: ${nmL(a)}`:'';}).join('')+(o.x.length?` • มาทำวันหยุด ${o.x.length} คน: ${nmL(o.x)}`:'')+(o.un.length?` • <b>ยังไม่ได้เช็คชื่อ ${o.un.length} คน</b>`:' • เช็คชื่อครบทุกคน');
+ const cP=k=>cs(o.p,k)+cs(o.l,k)+cs(o.x,k);
+ const ex=fo(1,fut?[`${dtx} ยังมาไม่ถึง รายงานฉบับนี้แสดงเฉพาะรายการที่บันทึกล่วงหน้า`]:[
+  `${dtx} มีเจ้าหน้าที่ต้องปฏิบัติงานตามตารางเวร ${o.need.length} คน มาปฏิบัติงานจริง ${o.p.length+o.l.length+o.x.length} คน (กะกลางวัน ${cP('day')} คน กะกลางคืน ${cP('night')} คน) `+(rt==null?'ยังไม่มีข้อมูลสำหรับคำนวณอัตรามาทำงาน':`อัตราการมาปฏิบัติงานร้อยละ <b>${rt.toFixed(1)}</b>`),
+  (o.l.length?`มาสาย ${o.l.length} คน ได้แก่ ${nmL(o.l)}`:'ไม่มีผู้มาสาย')+(o.a.length?` <b>ขาดงาน ${o.a.length} คน ได้แก่ ${nmL(o.a)}</b>`:' และไม่มีผู้ขาดงาน'),
+  o.v.length?'การลา: '+LVT.filter(x=>o[x[5]].length).map(x=>`${x[1]} ${o[x[5]].length} คน (${nmL(o[x[5]])})`).join(', '):'',
+  o.x.length?`มาปฏิบัติงานในวันหยุด ${o.x.length} คน ได้แก่ ${o.x.map(z=>snm(z[0].s)+' ('+LBL[z[1]]+')').join(', ')}`:'']
+  .concat(o.un.length?`<b>ยังไม่ได้บันทึกการเช็คชื่อ ${o.un.length} คน</b>`:'บันทึกการเช็คชื่อครบทุกคน'))+'';
  const head=`<div class="rk">${K.map(k=>`<div style="--kc:${kcol(k[0])}"><small>${k[0]}</small><b>${k[1]}</b><small>${k[2]}</small></div>`).join('')}</div>
-  <div class="rs">1. สรุปผลการปฏิบัติงานประจำวัน</div><div class="exs">${ex}</div>
-  <div class="rs">2. กำลังพลแยกตามกะ</div><table><tr><th>กะ</th><th>พนักงานในตาราง</th><th>วันหยุดประจำ</th><th>ต้องปฏิบัติงาน</th><th>มาจริง</th><th>ตรงเวลา</th><th>สาย</th><th>ขาด</th><th>ลา</th><th>หยุดเปลี่ยน</th><th>มาวันหยุด</th><th>ยังไม่เช็ค</th></tr>${sr('day')}${sr('night')}${tot}</table>${lvr.length?`<div class="rs">3. การลาแยกประเภท แยกตามกะ</div>${lvMatrix(lvr,true,true)}`:''}`;
+  <div class="rs">1. สรุปผลการปฏิบัติงานประจำวัน</div>${ex}
+  <div class="rs">2. กำลังพลแยกตามกะ</div><table class="num c1"><tr><th>กะ</th><th>พนักงานในตาราง</th><th>วันหยุดประจำ</th><th>ต้องปฏิบัติงาน</th><th>มาจริง</th><th>ตรงเวลา</th><th>สาย</th><th>ขาด</th><th>ลา</th><th>หยุดเปลี่ยน</th><th>มาวันหยุด</th><th>ยังไม่เช็ค</th></tr>${sr('day')}${sr('night')}${tot}</table>${lvr.length?`<div class="rs">3. การลาแยกประเภท แยกตามกะ</div>${lvMatrix(lvr,true,true)}`:''}`;
  const lab=r=>{const v=(A[key(r.s)]||{})[d]||'',off=r.s.off.includes(d);if(off){const x=XOFF[v];return x?LBL[x]+' (วันหยุด)':'วันหยุดประจำ';}return v?LBL[v]:(fut?'—':'ยังไม่เช็ค');};
  const its=[];let ix=0;GRP2.forEach(g=>{const b=rows.filter(r=>r.s.shift===g[0]&&r.s.role===g[1]);if(!b.length)return;its.push({h:g[2]+' — '+b.length+' คน'});b.forEach(r=>its.push({r,i:++ix}));});
- const row=it=>{if(it.h)return`<tr class="gh2"><td colspan="5">${it.h}</td></tr>`;const r=it.r,l=lab(r),v=(A[key(r.s)]||{})[d]||'',nt=(NT[key(r.s)]||{})[d]||'',em=['a','l'].includes(v)&&!r.s.off.includes(d)||l==='ยังไม่เช็ค';
-  return`<tr><td>${it.i}</td><td>${snm(r.s)}</td><td>${roleN(r.s)}</td><td>${stc(l)}</td><td>${nt?esc(nt.length>45?nt.slice(0,44)+'…':nt):'-'}</td></tr>`;};
+ const row=it=>{if(it.h)return`<tr class="gh2"><td colspan="5">${it.h}</td></tr>`;const r=it.r,l=lab(r),v=(A[key(r.s)]||{})[d]||'',nt=swNote(r.s,d,(NT[key(r.s)]||{})[d]||''),em=['a','l'].includes(v)&&!r.s.off.includes(d)||l==='ยังไม่เช็ค';
+  return`<tr><td>${it.i}</td><td>${snm(r.s)}</td><td>${roleN(r.s)}</td><td>${stc(l)}</td><td>${nt?esc(nt.length>75?nt.slice(0,74)+'…':nt):'-'}</td></tr>`;};
  const pages=paginate(its,[Math.max(3,14-(lvr.length?lvz+4:0)-CAPADJ),28-(CAPADJ>>1)]),P=[];let lr=0,cap=14;
- pages.forEach((pg,i)=>{P.push((i?'':head)+`<div class="rs">${lvr.length?4:3}. รายชื่อและสถานะการปฏิบัติงาน ${i?'(ต่อ)':''}</div><table class="cmp"><tr><th style="width:40px">#</th><th>ชื่อ-สกุล</th><th style="width:150px">ตำแหน่ง</th><th style="width:170px">สถานะ</th><th>หมายเหตุ</th></tr>${pg.map(row).join('')}</table>`);lr=pg.length;cap=i?28:14;});
+ pages.forEach((pg,i)=>{P.push((i?'':head)+`<div class="rs">${lvr.length?4:3}. รายชื่อและสถานะการปฏิบัติงาน ${i?'(ต่อ)':''}</div><table class="cmp"><tr><th style="width:40px">ที่</th><th>ชื่อ-สกุล</th><th style="width:150px">ตำแหน่ง</th><th style="width:170px">สถานะ</th><th>หมายเหตุ</th></tr>${pg.map(row).join('')}</table>`);lr=pg.length;cap=i?28:14;});
  const sg=`<div class="rn">หมายเหตุ: “มาจริง” = มา + สาย + มาทำในวันหยุด (OT / ทำแทน / สลับมาทำ) • “ต้องปฏิบัติงาน” ไม่รวมวันหยุดประจำ ลา และหยุดเปลี่ยน • ข้อมูลจากระบบ ณ เวลาที่จัดทำรายงาน</div>${sigBlock()}`;
  if(SIGNEW)P.push(sg);else P[P.length-1]+=sg;/* ช่องลงชื่อสูงราว 8 บรรทัดตาราง */
  return rpWrap(P,{title:'รายงานการปฏิบัติงานประจำวัน เจ้าหน้าที่รักษาความปลอดภัย',sub:dtx+(fut?' • ยังมาไม่ถึง':''),no,fn:no+'_รายงานประจำวัน'});}
@@ -1868,20 +1977,21 @@ function rpYearly(yBE,data){const nf=x=>Number(x).toLocaleString('th-TH'),pc=(a,
   const a=PP[k];a.mo++;['plan','attReg','late','abs','leave','lvI','lvB','lvH','lvE','lvV','ot','cover','swIn','swOut','att','mark'].forEach(f=>a[f]+=p.t[f]);if(x.ld>=x.X.days){a.cmo++;if(p.t.pass)a.pass++;}});});
  const rkM=md.filter(x=>S(x,t=>t.mark)).map(x=>[x.m,S(x,t=>t.attReg)*100/S(x,t=>t.mark)]).sort((a,b)=>b[1]-a[1]);
  const top=ord.map(k=>PP[k]).filter(a=>a.abs||a.late).sort((a,b)=>(b.abs*3+b.late)-(a.abs*3+a.late)).slice(0,3);
- const ex=`ประจำปี พ.ศ. ${yBE} มีข้อมูล ${md.length} เดือน (${md.length>1?MON[md[0].m]+' – '+MON[md[md.length-1].m]:MON[md[0].m]}) เจ้าหน้าที่รวม ${uniq.size} คน อัตรามาทำงานทั้งปี <b>${pc(atY,mkY)}%</b> มาสาย ${nf(Y(t=>t.late))} ครั้ง ขาดงาน ${nf(Y(t=>t.abs))} ครั้ง ลา ${nf(Y(t=>t.leave))} คน-วัน${Y(t=>t.leave)?` (${LVT.filter(x=>Y(q=>q[x[4]])).map(x=>x[1]+' '+nf(Y(q=>q[x[4]]))).join(' • ')})`:''}`
-  +(rkM.length>1?` • เดือนที่อัตรามาสูงสุด: ${MON[rkM[0][0]]} (${rkM[0][1].toFixed(1)}%) • ต่ำสุด: ${MON[rkM[rkM.length-1][0]]} (${rkM[rkM.length-1][1].toFixed(1)}%)`:'')
-  +(top.length?` • ผู้ที่ควรติดตาม: ${top.map(a=>snm(a.s)+' (ขาด '+a.abs+' สาย '+a.late+')').join(', ')}`:'');
+  const ex=fo(1,[`ประจำปี พ.ศ. ${yBE} มีข้อมูล ${md.length} เดือน (${md.length>1?MON[md[0].m]+' – '+MON[md[md.length-1].m]:MON[md[0].m]}) เจ้าหน้าที่รวม ${uniq.size} คน อัตราการมาปฏิบัติงานร้อยละ <b>${pc(atY,mkY)}</b>`,
+  `มาสายรวม ${nf(Y(t=>t.late))} ครั้ง ขาดงานรวม ${nf(Y(t=>t.abs))} ครั้ง`+(top.length?` เจ้าหน้าที่ที่ควรติดตาม ได้แก่ ${top.map(a=>snm(a.s)+' (ขาด '+a.abs+' สาย '+a.late+')').join(', ')}`:''),
+  Y(t=>t.leave)?`มีการลารวม ${nf(Y(t=>t.leave))} คน-วัน (${LVT.filter(x=>Y(q=>q[x[4]])).map(x=>x[1]+' '+nf(Y(q=>q[x[4]]))).join(', ')})`:'ไม่มีการลา',
+  rkM.length>1?`เดือนที่มีอัตราการมาปฏิบัติงานสูงสุดคือ${MON[rkM[0][0]]} (ร้อยละ ${rkM[0][1].toFixed(1)}) และต่ำสุดคือ${MON[rkM[rkM.length-1][0]]} (ร้อยละ ${rkM[rkM.length-1][1].toFixed(1)})`:'']);
  const srcs=[...new Set(md.map(x=>x.src))].join(', ');
  const P=[`<div class="rk">${K.map(k=>`<div style="--kc:${kcol(k[0])}"><small>${k[0]}</small><b>${k[1]}</b><small>${k[2]}</small></div>`).join('')}</div>
-  <div class="rs">1. บทสรุปผู้บริหาร</div><div class="exs">${ex}</div>
-  <div class="rs">2. สรุปรายเดือน</div><table><tr><th>เดือน</th><th>พนักงาน</th><th>บันทึก/แผน</th><th>มาทำงาน (รวมสาย)</th><th>สาย</th><th>ขาด</th><th>ลา</th><th>ทำวันหยุด</th><th>หยุดเปลี่ยน</th><th>อัตรามา</th><th>ถึงเกณฑ์ (คน)</th><th>สถานะข้อมูล</th></tr>${rows}${tot}</table>
+  <div class="rs">1. บทสรุปผู้บริหาร</div>${ex}
+  <div class="rs">2. สรุปรายเดือน</div><table class="num c1"><tr><th>เดือน</th><th>พนักงาน</th><th>บันทึก/แผน</th><th>มาทำงาน (รวมสาย)</th><th>สาย</th><th>ขาด</th><th>ลา</th><th>ทำวันหยุด</th><th>หยุดเปลี่ยน</th><th>อัตรามา</th><th>ถึงเกณฑ์ (คน)</th><th>สถานะข้อมูล</th></tr>${rows}${tot}</table>
   <div class="rn">* จำนวนพนักงานไม่ซ้ำชื่อตลอดปี • “ถึงเกณฑ์” นับเฉพาะเดือนที่สิ้นสุดแล้ว • แหล่งข้อมูล: ${srcs}</div>`];
  {const sb=(x,sh,fl)=>x.ps.filter(q=>q.s.shift===sh).reduce((a,q)=>a+q.t[fl],0);
   P.push(`<div class="rs">3.1 สรุปการลารายเดือน แยกประเภท (ตัวเลข = กะกลางวัน / กะกลางคืน • คน-วัน)</div><table class="cmp lvm"><tr><th>เดือน</th>${LVT.map(x=>`<th>${x[1]}</th>`).join('')}<th>รวม</th></tr>${md.map(x=>`<tr><td>${MON[x.m]}</td>${LVT.map(y=>`<td>${sb(x,'day',y[4])}/${sb(x,'night',y[4])}</td>`).join('')}<td><b>${sb(x,'day','leave')}/${sb(x,'night','leave')}</b></td></tr>`).join('')}<tr class="tr2"><td>รวมทั้งปี</td>${LVT.map(y=>`<td>${md.reduce((a,x)=>a+sb(x,'day',y[4]),0)}/${md.reduce((a,x)=>a+sb(x,'night',y[4]),0)}</td>`).join('')}<td><b>${md.reduce((a,x)=>a+sb(x,'day','leave'),0)}/${md.reduce((a,x)=>a+sb(x,'night','leave'),0)}</b></td></tr></table><div class="rn">กะอ้างอิงตามตารางเวรของแต่ละเดือน (ผู้ที่ย้ายกะระหว่างปีจะนับตามกะในเดือนนั้น)</div>`);
-  lvPages(ord.map(k=>PP[k]).map(a=>({sh:a.s.shift,role:a.s.role,nm:snm(a.s),c:a})),'3.2 สรุปการลาแยกประเภท และแยกกะ (ทั้งปี • กะ/ตำแหน่งล่าสุด)',[9,22]).forEach(h=>P.push(h));}
+  lvPages(ord.map(k=>PP[k]).map(a=>({sh:a.s.shift,role:a.s.role,nm:snm(a.s),c:a})),'3.2 สรุปการลาแยกประเภท และแยกกะ (ทั้งปี • กะ/ตำแหน่งล่าสุด)',[18-CAPADJ,26-(CAPADJ>>1)]).forEach(h=>P.push(h));}
  const its=[];let ix=0;GRP2.forEach(g=>{const b=ord.filter(k=>PP[k].s.shift===g[0]&&PP[k].s.role===g[1]);if(!b.length)return;its.push({h:g[2]+' (กะ/ตำแหน่งล่าสุด) — '+b.length+' คน'});b.forEach(k=>its.push({a:PP[k],i:++ix}));});
  const row=it=>{if(it.h)return`<tr class="gh2"><td colspan="13">${it.h}</td></tr>`;const a=it.a;return`<tr><td>${it.i}</td><td>${snm(a.s)}</td><td>${roleN(a.s)}</td><td>${a.mo}</td><td>${a.plan}</td><td>${a.attReg}</td><td>${a.late}</td><td>${a.abs}</td><td>${a.leave}</td><td>${a.ot}/${a.cover}/${a.swIn}</td><td>${a.swOut}</td><td><b>${a.att}</b></td><td>${a.cmo?a.pass+'/'+a.cmo:'-'}</td></tr>`;};
- let lr=0;paginate(its,[18-(CAPADJ>>1),18-(CAPADJ>>1)]).forEach((pg,i)=>{P.push(`<div class="rs">4. สรุปรายบุคคลทั้งปี ${i?'(ต่อ)':''}</div><table><tr><th>#</th><th>ชื่อ-สกุล</th><th>ตำแหน่ง</th><th>จำนวนเดือน</th><th>แผน (วัน)</th><th>มาทำงาน (รวมสาย)</th><th>สาย</th><th>ขาด</th><th>ลา</th><th>OT/แทน/สลับ</th><th>หยุดเปลี่ยน</th><th>รวมวันทำงาน</th><th>ถึงเกณฑ์ (เดือน)</th></tr>${pg.map(row).join('')}</table>`);lr=pg.length;});
+ let lr=0;paginate(its,[22-(CAPADJ>>1),22-(CAPADJ>>1)]).forEach((pg,i)=>{P.push(`<div class="rs">4. สรุปรายบุคคลทั้งปี ${i?'(ต่อ)':''}</div><table class="num c2"><tr><th>ที่</th><th>ชื่อ-สกุล</th><th>ตำแหน่ง</th><th>จำนวนเดือน</th><th>แผน (วัน)</th><th>มาทำงาน (รวมสาย)</th><th>สาย</th><th>ขาด</th><th>ลา</th><th>OT/แทน/สลับ</th><th>หยุดเปลี่ยน</th><th>รวมวันทำงาน</th><th>ถึงเกณฑ์ (เดือน)</th></tr>${pg.map(row).join('')}</table>`);lr=pg.length;});
  const sg=`<div class="rn">เกณฑ์รายเดือนใช้ค่าที่บันทึกกับตารางเวรแต่ละเดือน • นับ “สาย” และวันที่มาทำ OT/ทำแทน/สลับมาทำ เป็นวันทำงาน; “ลา” และ “หยุดเปลี่ยน” ไม่นับเป็นขาด</div>${sigBlock()}`;
  if(SIGNEW)P.push(sg);else P[P.length-1]+=sg;
  return rpWrap(P,meta);}
@@ -1904,7 +2014,7 @@ async function monthData(yBE,m){if(m===R.month&&(yBE===R.year||yBE-543===R.year|
  catch(e){try{const o=JSON.parse(lsg('sbk_att2_'+X.year+'_'+X.month)||'{}');Ax=o.a||{};NTx=o.n||{};}catch(x){Ax={};NTx={};}src='เครื่องนี้ (เชื่อมต่อ Sheets ไม่ได้)';err=errTh(e);}
  return MC[ck]={m,X,Ax,NTx,src,err,ld:ldOf(X)};}
 async function yearData(yBE){try{await ensureRosters([yBE]);}catch(e){}const out=[];
- for(let m=0;m<12;m++){const d=await monthData(yBE,m);if(d.none){out.push({m,none:true});continue;}const min=d.X.minDays||thr();
+ for(let m=0;m<12;m++){const d=await monthData(yBE,m);if(d.none){out.push({m,none:true});continue;}const min=d.X===R?thr():d.X.minDays||thr();/* v39: เดือนที่เปิดอยู่ใช้เกณฑ์เดียวกับรายงานเดือน */
   out.push({m,X:d.X,ld:d.ld,min,src:d.src,ps:d.X.staff.map(s=>({s,t:stats(d.X,s,d.Ax[s.shift+'|'+s.name]||{},min,d.ld)}))});}
  return out;}
 // สัปดาห์ = จันทร์–อาทิตย์ | เลขสัปดาห์ตามมาตรฐาน ISO 8601 (สัปดาห์ที่มีวันพฤหัสบดีแรกของปี = สัปดาห์ที่ 1)
@@ -1947,6 +2057,8 @@ function rosterDiff(pm,cm){const RS=resolveIds([pm,cm]),a=RS.maps[0],b=RS.maps[1
  cm.staff.forEach(s=>{const id=b.get(s),q=pv.get(id);if(!q){o.added.push(s);return;}hit.add(id);if(q.shift!==s.shift||q.role!==s.role)o.moved.push([q,s]);if((q.dayOff||'')!==(s.dayOff||''))o.dayoff.push([q,s]);if(q.name!==s.name&&!RS.fz.some(z=>!z.ex&&z.a===q.name&&z.b===s.name))o.renamed.push([q,s]);});
  pm.staff.forEach(s=>{if(!hit.has(a.get(s)))o.gone.push(s);});return o;}
 const WCODE={p:['✓','p'],l:['ส','l'],a:['✗','a'],v:['ลา','v'],i:['ป่วย','i'],b:['กิจ','b'],h:['พร','h'],e:['Extra','e'],s:['หย','s'],o:['OT','x'],c:['แทน','x'],w:['สล','x']};
+/* รหัส + วันที่คู่สลับ สำหรับตารางรายสัปดาห์ */
+const wcS=(w,e,st,x)=>{if(e!=='s'&&e!=='w')return w;const c=swMap(st,x.md.X,x.md.Ax,x.md.NTx||{})[x.d];return c?[w[0]+`<small class="wsw${c.ok||c.pend?'':' bad'}">⇄${pdT(c.p)}</small>`,w[1]]:w;};
 function rpWeekly(W){const nf=x=>Number(x).toLocaleString('th-TH'),pc=(a,b)=>b?(Math.round(a*1000/b)/10).toFixed(1):'-',D=W.days,t0=D[0].dt,t6=D[6].dt,iw=isoWk(t0);
  const no='SBK-SEC-'+(iw.y+543)+'-W'+p2(iw.w),rng=`วันจันทร์ที่ ${t0.getDate()} ${MON[t0.getMonth()]}${t0.getFullYear()!==t6.getFullYear()?' '+(t0.getFullYear()+543):''} – วันอาทิตย์ที่ ${t6.getDate()} ${MON[t6.getMonth()]} ${t6.getFullYear()+543}`;
  const meta={title:'รายงานสรุปการปฏิบัติงานเจ้าหน้าที่รักษาความปลอดภัย ประจำสัปดาห์',sub:`สัปดาห์ที่ ${iw.w} ปี ${iw.y+543} • ${rng}`,no,fn:no+'_รายงานประจำสัปดาห์'};
@@ -1960,33 +2072,34 @@ function rpWeekly(W){const nf=x=>Number(x).toLocaleString('th-TH'),pc=(a,b)=>b?(
  // ตารางรายบุคคล: ทีละวัน ใช้ตารางเวรของเดือนที่วันนั้นสังกัด (สัปดาห์คร่อมเดือนได้ถูกต้อง)
  D.forEach((x,i)=>{const fut=!x.md||x.md.none?false:x.d>x.md.ld;ord.forEach(k=>{const P=PP[k],st=x.md&&!x.md.none?x.md.bi.get(k):null;
   if(!st){P.c[i]=['×','n'];return;}const v=(x.md.Ax[st.shift+'|'+st.name]||{})[x.d]||'';/* ข้อมูลเช็คชื่อใช้ชื่อตามตารางเวรของเดือนนั้น */
-  if(st.off.includes(x.d)){const e=XOFF[v];if(e){P.c[i]=WCODE[e];if(!fut)P.x++;}else P.c[i]=['off','o'];return;}
-  if(v&&WCODE[v]){P.c[i]=WCODE[v];if(!fut){if(v==='p')P.p++;if(v==='l'){P.p++;P.l++;}if(v==='a')P.a++;if(LVS.has(v))P.v++;}return;}
+  if(st.off.includes(x.d)){const e=XOFF[v];if(e){P.c[i]=wcS(WCODE[e],e,st,x);if(!fut)P.x++;}else P.c[i]=['off','o'];return;}
+  if(v&&WCODE[v]){P.c[i]=wcS(WCODE[v],v,st,x);if(!fut){if(v==='p'||v==='o'||v==='c'||v==='w')P.p++;/* v39: OT/แทน/สล บนวันปกติ = มา ตรงกับยอดรายวัน */if(v==='l'){P.p++;P.l++;}if(v==='a')P.a++;if(LVS.has(v))P.v++;}return;}
   P.c[i]=fut?['·','f']:['?','u'];if(!fut)P.u++;});});
  const top=ord.map(k=>PP[k]).filter(z=>z.a||z.l).sort((m,n)=>(n.a*3+n.l)-(m.a*3+m.l)).slice(0,3);
  const wd=past.map(z=>[z.x,L(z.o.l)+L(z.o.a)]).sort((m,n)=>n[1]-m[1])[0],fd=SN.filter(z=>z.fut).length,nd=SN.filter(z=>z.na).length;
- const ex=`สัปดาห์ที่ ${iw.w} (${rng})${fd?` ข้อมูลถึงวันที่ ${past.length?past[past.length-1].x.d+' '+MON[past[past.length-1].x.dt.getMonth()]:'-'} (ยังไม่ครบสัปดาห์)`:''} มีเวรวันปกติรวม ${nf(need)} คน-วัน อัตรามาทำงาน <b>${pc(p+l,p+l+a)}%</b> มาสาย ${nf(l)} ครั้ง ขาดงาน ${nf(a)} ครั้ง ลา ${nf(v)} คน-วัน มาทำวันหยุด ${nf(xx)} คน-วัน`
-  +(wd&&wd[1]?` • วันที่มีสาย/ขาดมากที่สุด: วัน${TH[wd[0].dt.getDay()]}ที่ ${wd[0].d} ${MON[wd[0].dt.getMonth()]} (${wd[1]} ราย)`:'')+(top.length?` • ผู้ที่ควรติดตาม: ${top.map(z=>snm(z.s)+' (ขาด '+z.a+' สาย '+z.l+')').join(', ')}`:'')
-  +(un?` • <b>ยังไม่ได้เช็คชื่อ ${nf(un)} ช่อง</b> (ความครบถ้วน ${pc(need-un,need)}%)`:' • เช็คชื่อครบถ้วน')+(nd?` • ${nd} วันไม่มีตารางเวรในระบบ`:'');
+ const ex=fo(1,[`สัปดาห์ที่ ${iw.w} (${rng})${fd?` ข้อมูลถึงวันที่ ${past.length?past[past.length-1].x.d+' '+MON[past[past.length-1].x.dt.getMonth()]:'-'} (ยังไม่ครบสัปดาห์)`:''} มีเวรวันปกติรวม ${nf(need)} คน-วัน อัตราการมาปฏิบัติงานร้อยละ <b>${pc(p+l,p+l+a)}</b>`,
+  l+a?`มาสายรวม ${nf(l)} ครั้ง และขาดงานรวม ${nf(a)} ครั้ง`+(wd&&wd[1]?` โดยวัน${TH[wd[0].dt.getDay()]}ที่ ${wd[0].d} ${MON[wd[0].dt.getMonth()]} มีจำนวนสูงสุด ${wd[1]} ราย`:'')+(top.length?` เจ้าหน้าที่ที่ควรติดตาม ได้แก่ ${top.map(z=>snm(z.s)+' (ขาด '+z.a+' สาย '+z.l+')').join(', ')}`:''):'ไม่มีการมาสายและขาดงานในสัปดาห์นี้',
+  `มีการลา ${nf(v)} คน-วัน หยุดเปลี่ยน ${nf(s)} คน-วัน และมาปฏิบัติงานในวันหยุด ${nf(xx)} คน-วัน`,
+  (un?`<b>ยังไม่ได้บันทึกการเช็คชื่อ ${nf(un)} ช่อง</b> (ความครบถ้วนร้อยละ ${pc(need-un,need)})`:'บันทึกการเช็คชื่อครบถ้วน')+(nd?` ทั้งนี้ มี ${nd} วันที่ไม่มีตารางเวรในระบบ`:'')]);
  const drow=z=>{const x=z.x,lab=`${TH[x.dt.getDay()]} ${x.d} ${MS[x.dt.getMonth()]}`;if(z.na)return`<tr class="nd"><td>${lab}</td><td colspan="10">ไม่มีตารางเวรของเดือนนี้ในระบบ</td></tr>`;const o=z.o;
   if(z.fut)return`<tr class="nd"><td>${lab}</td><td>${L(o.need)}</td><td colspan="9">ยังมาไม่ถึง${L(o.v)+L(o.s)?' (ลงล่วงหน้า: ลา '+L(o.v)+' • หยุดเปลี่ยน '+L(o.s)+')':''}</td></tr>`;
   const c=sh=>o.p.concat(o.l).filter(r=>r.s.shift===sh).length+o.x.filter(q=>q[0].s.shift===sh).length,r=rateOf(o);
   return`<tr><td>${lab}</td><td>${L(o.need)}</td><td><b>${c('day')}/${c('night')}</b></td><td>${L(o.p)}</td><td>${L(o.l)}</td><td>${L(o.a)}</td><td>${L(o.v)}</td><td>${L(o.s)}</td><td>${L(o.x)}</td><td>${L(o.un)}</td><td><b>${r==null?'-':r.toFixed(1)+'%'}</b></td></tr>`;};
- const P=[`<div class="rk">${K.map(k=>`<div><small>${k[0]}</small><b>${k[1]}</b><small>${k[2]}</small></div>`).join('')}</div>
-  <div class="rs">1. บทสรุปผู้บริหาร</div><div class="exs">${ex}</div>
-  <div class="rs">2. สรุปรายวัน</div><table class="cmp"><tr><th>วัน</th><th>ต้องปฏิบัติงาน</th><th>มาจริง กลางวัน/กลางคืน</th><th>ตรงเวลา</th><th>สาย</th><th>ขาด</th><th>ลา</th><th>หยุดเปลี่ยน</th><th>มาวันหยุด</th><th>ยังไม่เช็ค</th><th>อัตรามา</th></tr>${SN.map(drow).join('')}<tr class="tr2"><td>รวม (วันที่ผ่านมา)</td><td>${need}</td><td>${p+l+xx}</td><td>${p}</td><td>${l}</td><td>${a}</td><td>${v}</td><td>${s}</td><td>${xx}</td><td>${un}</td><td>${pc(p+l,p+l+a)}%</td></tr></table>`];
+ const P=[`<div class="rk">${K.map(k=>`<div style="--kc:${kcol(k[0])}"><small>${k[0]}</small><b>${k[1]}</b><small>${k[2]}</small></div>`).join('')}</div>
+  <div class="rs">1. บทสรุปผู้บริหาร</div>${ex}
+  <div class="rs">2. สรุปรายวัน</div><table class="cmp num c1"><tr><th>วัน</th><th>ต้องปฏิบัติงาน</th><th>มาจริง กลางวัน/กลางคืน</th><th>ตรงเวลา</th><th>สาย</th><th>ขาด</th><th>ลา</th><th>หยุดเปลี่ยน</th><th>มาวันหยุด</th><th>ยังไม่เช็ค</th><th>อัตรามา</th></tr>${SN.map(drow).join('')}<tr class="tr2"><td>รวม (วันที่ผ่านมา)</td><td>${need}</td><td>${p+l+xx}</td><td>${p}</td><td>${l}</td><td>${a}</td><td>${v}</td><td>${s}</td><td>${xx}</td><td>${un}</td><td>${pc(p+l,p+l+a)}%</td></tr></table>`];
  const its=[];let ix=0;GRP2.forEach(g=>{const b=ord.filter(k=>PP[k].s.shift===g[0]&&PP[k].s.role===g[1]);if(!b.length)return;its.push({h:g[2]+' — '+b.length+' คน'});b.forEach(k=>its.push({P:PP[k],i:++ix}));});
- const hd=`<tr><th style="width:34px">#</th><th>ชื่อ-สกุล</th><th style="width:110px">ตำแหน่ง</th>${D.map(x=>`<th class="${x.dt.getDay()%6===0?'we':''}" style="width:46px">${AB[x.dt.getDay()]} ${x.d}</th>`).join('')}<th style="width:48px">มา*</th><th style="width:40px">สาย</th><th style="width:40px">ขาด</th><th style="width:36px">ลา</th><th style="width:54px">วันหยุด</th><th style="width:52px">ไม่เช็ค</th></tr>`;
+ const hd=`<tr><th style="width:34px">ที่</th><th>ชื่อ-สกุล</th><th style="width:110px">ตำแหน่ง</th>${D.map(x=>`<th class="${x.dt.getDay()%6===0?'we':''}" style="width:46px">${AB[x.dt.getDay()]} ${x.d}</th>`).join('')}<th style="width:48px">มา*</th><th style="width:40px">สาย</th><th style="width:40px">ขาด</th><th style="width:36px">ลา</th><th style="width:54px">วันหยุด</th><th style="width:52px">ไม่เช็ค</th></tr>`;
  const MG=ord.map(k=>PP[k]).filter(z=>z.vars.length>1);
  const row=it=>{if(it.h)return`<tr class="gh2"><td colspan="16">${it.h}</td></tr>`;const z=it.P;return`<tr><td>${it.i}</td><td>${snm(z.s)}${z.vars.length>1?' <b style="color:#8A6D1D">⇄</b>':''}</td><td>${roleN(z.s)}</td>${z.c.map((c,j)=>`<td class="wc wc-${c[1]}${D[j]&&D[j].dt.getDay()%6===0?' wd':''}">${c[0]}</td>`).join('')}<td><b>${z.p}</b></td><td>${z.l}</td><td>${z.a}</td><td>${z.v}</td><td>${z.x}</td><td>${z.u}</td></tr>`;};
- paginate(its,[11-CAPADJ,25-(CAPADJ>>1)]).forEach((pg,i)=>{P.push((i?'':P.pop())+`<div class="rs">3. รายบุคคลรายวัน ${i?'(ต่อ)':''}</div><table class="cmp wk">${hd}${pg.map(row).join('')}</table>`);});
+ paginate(its,[13-CAPADJ,28-(CAPADJ>>2)]).forEach((pg,i)=>{P.push((i?'':P.pop())+`<div class="rs">3. รายบุคคลรายวัน ${i?'(ต่อ)':''}</div><table class="cmp wk">${hd}${pg.map(row).join('')}</table>`);});
  const FZw=RSw.fz.filter(z=>!z.ex);if(FZw.length)P[P.length-1]+='<div class="rn">≈ จับคู่จากชื่อใกล้เคียง (กรุณาตรวจสอบ หากไม่ใช่คนเดียวกันกด “คนละคน” ที่แดชบอร์ด): '+FZw.map(z=>'“'+esc(z.a)+'” ≈ “'+esc(z.b)+'”').join(' • ')+'</div>';
  if(MG.length)P[P.length-1]+='<div class="rn">⇄ รวมเป็นบุคคลเดียวกันข้ามเดือน (สะกดชื่อ/วงเล็บต่างกัน ย้ายกะ หรือเปลี่ยนตำแหน่ง): '+MG.map(z=>esc(shortNm(z.s.name))+' ('+z.vars.slice().reverse().map(q=>MS[q.m]+' '+(q.shift==='day'?'กลางวัน':'กลางคืน')+(z.vars.some(r=>r.name!==q.name)?' “'+esc(q.name)+'”':'')).join(' → ')+')').join(' • ')+'</div>';
- P[P.length-1]+='<div class="rn">สัญลักษณ์: ✓ มา • ส สาย • ✗ ขาด • ป่วย ลาป่วย • กิจ ลากิจ • พร ลาพักร้อน • Extra ลา Extra • ลา ลาอื่น ๆ • หย หยุดเปลี่ยน • off วันหยุดประจำ • OT / แทน / สล มาทำวันหยุด • ? ยังไม่เช็ค • · ยังมาไม่ถึง • × ไม่อยู่ในตารางเวรเดือนนั้น • * มา = มาทำงานวันปกติ (รวมสาย)</div>';
- {const rc=ord.map(k=>PP[k]).map(z=>{const c={leave:0};LVT.forEach(x=>c[x[4]]=0);z.c.forEach((q,i)=>{if(!q||!SN[i]||SN[i].fut||SN[i].na)return;const x=LVT.find(y=>y[0]===q[1]);if(x){c[x[4]]++;c.leave++;}});return{sh:z.s.shift,role:z.s.role,nm:snm(z.s),c};});lvPages(rc,'4. สรุปการลาแยกประเภท และแยกกะกลางวัน/กลางคืน',[9,22]).forEach(h=>P.push(h));}
+ P[P.length-1]+='<div class="rn">สัญลักษณ์: ✓ มา • ส สาย • ✗ ขาด • ป่วย ลาป่วย • กิจ ลากิจ • พร ลาพักร้อน • Extra ลา Extra • ลา ลาอื่น ๆ • หย หยุดเปลี่ยน • off วันหยุดประจำ • OT / แทน / สล มาทำวันหยุด • ⇄ วันที่ที่สลับกัน • ? ยังไม่เช็ค • · ยังมาไม่ถึง • × ไม่อยู่ในตารางเวรเดือนนั้น • * มา = มาทำงานวันปกติ (รวมสาย)</div>';
+ {const rc=ord.map(k=>PP[k]).map(z=>{const c={leave:0};LVT.forEach(x=>c[x[4]]=0);z.c.forEach((q,i)=>{if(!q||!SN[i]||SN[i].fut||SN[i].na)return;const x=LVT.find(y=>y[0]===q[1]);if(x){c[x[4]]++;c.leave++;}});return{sh:z.s.shift,role:z.s.role,nm:snm(z.s),c};});lvPages(rc,'4. สรุปการลาแยกประเภท และแยกกะกลางวัน/กลางคืน',[18-CAPADJ,26-(CAPADJ>>1)]).forEach(h=>P.push(h));}
  // รายการพิเศษพร้อมหมายเหตุของสัปดาห์
- const SP=[];D.forEach((x,i)=>{if(!x.md||x.md.none||x.d>x.md.ld)return;x.md.X.staff.forEach(st=>{const k=st.shift+'|'+st.name,v=(x.md.Ax[k]||{})[x.d]||'';if(!v)return;const e=st.off.includes(x.d)?XOFF[v]:v;if(!e)return;const nt=((x.md.NTx||{})[k]||{})[x.d]||'';if(LSP.has(e)||nt)SP.push({x,st,e,nt});});});
- for(let q=0;q<SP.length;q+=16){const ch=SP.slice(q,q+16);P.push(`<div class="rs">5. รายการพิเศษและหมายเหตุ ${q?'(ต่อ)':''}</div><table class="cmp"><tr><th style="width:120px">วัน</th><th>ชื่อ-สกุล</th><th style="width:90px">กะ</th><th style="width:150px">สถานะ</th><th>หมายเหตุ</th></tr>${ch.map(z=>`<tr><td>${TH[z.x.dt.getDay()]} ${z.x.d} ${MS[z.x.dt.getMonth()]}</td><td>${snm(z.st)}</td><td>${shN(z.st.shift)}</td><td>${stc(LBL[z.e])}</td><td>${z.nt?esc(z.nt.length>60?z.nt.slice(0,59)+'…':z.nt):'-'}</td></tr>`).join('')}</table>`);}
+ const SP=[];D.forEach((x,i)=>{if(!x.md||x.md.none||x.d>x.md.ld)return;x.md.X.staff.forEach(st=>{const k=st.shift+'|'+st.name,v=(x.md.Ax[k]||{})[x.d]||'';if(!v)return;const e=st.off.includes(x.d)?XOFF[v]:v;if(!e)return;const nt=((x.md.NTx||{})[k]||{})[x.d]||'';if(LSP.has(e)||nt)SP.push({x,st,e,nt:(e==='s'||e==='w')?swNote(st,x.d,nt,x.md.X,x.md.Ax,x.md.NTx||{}):nt});});});
+ for(let q=0;q<SP.length;q+=22){const ch=SP.slice(q,q+22);P.push(`<div class="rs">5. รายการพิเศษและหมายเหตุ ${q?'(ต่อ)':''}</div><table class="cmp"><tr><th style="width:120px">วัน</th><th>ชื่อ-สกุล</th><th style="width:90px">กะ</th><th style="width:150px">สถานะ</th><th>หมายเหตุ</th></tr>${ch.map(z=>`<tr><td>${TH[z.x.dt.getDay()]} ${z.x.d} ${MS[z.x.dt.getMonth()]}</td><td>${snm(z.st)}</td><td>${shN(z.st.shift)}</td><td>${stc(LBL[z.e])}</td><td>${z.nt?esc(z.nt.length>90?z.nt.slice(0,89)+'…':z.nt):'-'}</td></tr>`).join('')}</table>`);}
  const srcs=[...new Set(D.filter(x=>x.md&&!x.md.none).map(x=>x.md.src))].join(', '),errs=[...new Set(D.filter(x=>x.md&&x.md.err).map(x=>x.md.err))];
  const sg=`<div class="rn">แหล่งข้อมูล: ${srcs}${errs.length?' • ⚠️ '+esc(errs.join('; ')):''} • “ต้องปฏิบัติงาน” ไม่รวมวันหยุดประจำ ลา และหยุดเปลี่ยน</div>${sigBlock()}`;
  if(SIGNEW)P.push(sg);else P[P.length-1]+=sg;
@@ -2109,10 +2222,10 @@ function handleEvents(){layoutTB();window.addEventListener('resize',layoutTB);
   $('bc').onclick=()=>setDay('');// v23: เลือกกะในหน้าต่างยืนยันแทนการกดซ้ำ
   // v4: events ของหน้าต่างเลือกสถานะ/หมายเหตุ
   $('shg').onclick=e=>{const b=e.target.closest('button[data-s]');if(b)setStatus(b.dataset.s);};
-  $('nbc').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p){pairSwap(+b.dataset.p);return;}
+  $('nbc').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p){pairSwap(+b.dataset.p);return;}if(b.dataset.swx){const n=noteInfo();if(n)swOpen(n.s?R.staff.indexOf(n.s):0,{o:0,w:n.e==='w',a:n.e==='w'?n.d:'',b:n.e==='s'?n.d:'',r:''});return;}
    const i=$('nbi'),v=i.value.trim(),t=b.dataset.t;if(!t)return;if(v.split('; ').includes(t))return;i.value=v?v+'; '+t:t;saveNote(i.value);};
   $('nbc').onchange=e=>{if(e.target.id==='nbp'&&e.target.value){pairSwap(+e.target.value);return;}
-  if(e.target.id==='nbcd'&&e.target.value){const n=noteInfo();if(!n)return;const v=e.target.value,old=((NT[n.k]||{})[n.d]||'').replace(/;?\s*ทำแทนของวันที่\s*\d{1,2}\s*(\([^)]*\))?/g,'').replace(/^;\s*/,'').trim();
+  if(e.target.id==='nbcd'&&e.target.value){const n=noteInfo();if(!n)return;const v=e.target.value,old=((NT[n.k]||{})[n.d]||'').replace(/;?\s*ทำแทนของวันที่\s*\d{1,2}(\s*\/\s*\d{1,2})?(\s*\/\s*\d{2,4})?\s*(\([^)]*\))?/g,'').replace(/^;\s*/,'').trim();
    const t=v==='x'?old:(old?old+'; ':'')+'ทำแทนของวันที่ '+v+' ('+AB[wdOf(R,+v)]+')';saveNote(t);toast(v==='x'?'ลบวันที่ออกจากหมายเหตุแล้ว':'บันทึกแล้ว: ทำแทนของวันที่ '+v+' — ช่องตารางแสดง “แทน ↷'+v+'”');}};
   $('nbi').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();saveNote(e.target.value);e.target.blur();}};$('nbi').onchange=e=>saveNote(e.target.value);
   $('shx').onclick=$('shDone').onclick=()=>closeSheet();$('shClr').onclick=clearCell;
@@ -2131,11 +2244,11 @@ function handleEvents(){layoutTB();window.addEventListener('resize',layoutTB);
   $('cfl').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;resolveConf(b.closest('.cfr').dataset.q,b.dataset.a==='m');save();rf();openConf();};
   const hp=$('hp'),hv=lsg('sbk_help');hp.open=hv==='0';hp.addEventListener('toggle',()=>lss('sbk_help',hp.open?'0':'1'));// มือถือ: พับวิธีใช้ไว้ก่อน ให้ตารางขึ้นมาเร็ว
   document.addEventListener('keydown',e=>{if(spOn||shOn||$('pf').hidden||!$('cf').hidden)return;const t=e.target&&e.target.tagName;if(t==='INPUT'||t==='SELECT'||t==='TEXTAREA')return;if(e.key==='ArrowLeft'){e.preventDefault();goDay(day-1);}else if(e.key==='ArrowRight'){e.preventDefault();goDay(day+1);}});
-  window.addEventListener('online',()=>{renderSync();pull(true,true);scheduleAuto();});
+  window.addEventListener('online',()=>{renderSync();pull(true,true);syncRosters();scheduleAuto();});
   /* v26: เปิดหลายแท็บ/หน้าต่าง — เดิมแต่ละแท็บถือข้อมูลชุดของตัวเองแล้วเขียนทับกัน (ช่องที่อีกแท็บติ๊กหาย) → อีกแท็บบันทึกเมื่อไร โหลดข้อมูลเดือนนั้นใหม่ทันที */
   window.addEventListener('storage',e=>{try{if(!e.key)return;if(e.key===SK()){load(true);CF={};rf();if(!$('pd').hidden){clearTimeout(rdT);rdT=setTimeout(rd,300);}renderNote();}
    else if(/^sbk_roster_\d+_\d+$/.test(e.key))fillMonths();else if(/^sbk_att2_/.test(e.key))pendScan();}catch(x){onAppErr(x.message);}});
-  $('dw').onclick=e=>{const x=e.target.closest('button[data-nx]'),g=e.target.closest('button[data-goto]');if(x)notice(x.dataset.nx,null);else if(g)switchMonth(g.dataset.goto);else if(e.target.closest('button[data-swopen]'))swOpen();};window.addEventListener('offline',renderSync);
+  $('dw').onclick=e=>{const x=e.target.closest('button[data-nx]'),g=e.target.closest('button[data-goto]');if(x)notice(x.dataset.nx,null);else if(g)switchMonth(g.dataset.goto);else if(e.target.closest('button[data-swopen]'))swOpen();else{const gb=e.target.closest('button[data-gone]');if(gb)goneFix(gb.dataset.gone);}};window.addEventListener('offline',renderSync);
  ['ds','dr'].forEach(i=>$(i).onchange=rd);$('dq').oninput=()=>{clearTimeout(rdT);rdT=setTimeout(rd,180);};/* พิมพ์ค้นหาไม่กระตุก | v26: เดิม handler ของเกณฑ์วันทำงานถูกคอมเมนต์ // กลืนทั้งบรรทัด จึงไม่ทำงาน */
  $('dm').oninput=()=>{clearTimeout(rdT);rdT=setTimeout(rd,180);};$('dm').addEventListener('change',()=>{$('dm').value=thr();rd();});
  $('bt').onclick=()=>{const d=document.documentElement,dk=d.dataset.theme==='dark';d.dataset.theme=dk?'light':'dark';$('bt').innerHTML=dk?'🌙<span class="bl"> โหมดมืด</span>':'☀️<span class="bl"> โหมดสว่าง</span>';if(!$('pd').hidden)rd();};
@@ -2177,9 +2290,9 @@ function handleEvents(){layoutTB();window.addEventListener('resize',layoutTB);
      try{const rg=XLSX.utils.decode_range(ws['!ref']);rg.s.c=0;rg.s.r=0;// ชีตเริ่มที่ B1 ต้องบังคับเริ่ม A ไม่งั้น index เลื่อน
       N=parseRoster(XLSX.utils.sheet_to_json(ws,{header:1,defval:null,range:rg}));N.sheet=nm;break;}catch(x){er.push('ชีต “'+nm+'”: '+x.message);}}
     if(!N)throw new Error(er[0]||'ไม่พบชีตที่เป็นตารางเวร');
-    const prev=R;R=N;monthPicked=true;if(N.minDays)$('dm').value=N.minDays;
-    N.minDays=N.minDays||thr();closeSheet(true);storeRoster(N);lss(RDF(N.year,N.month),'');lss(RAT(N.year,N.month),new Date().toISOString());lss('sbk_last',N.year+'_'+N.month);
-    initMonth();if(!$('pd').hidden)rd();showImport(N,prev);pushRoster(N).then(ok=>{const e=$('irs');if(e)e.innerHTML=ok?'☁️ บันทึกตารางเวรขึ้น Google Sheets แล้ว — เครื่องอื่นจะเห็นตารางเวรนี้เองและเลือกเดือนได้':'⚠️ บันทึกตารางเวรในเครื่องนี้แล้ว แต่ส่งขึ้น Google Sheets ไม่สำเร็จ — เครื่องอื่นจะยังไม่เห็น (ตรวจสอบ Code_v8.gs และอินเทอร์เน็ต แล้วนำเข้าอีกครั้ง)';});toast('นำเข้าตารางเวรสำเร็จ ('+N.staff.length+' คน)'+(N.warn.length?' • มี '+N.warn.length+' ข้อสังเกต':''));}
+    if(saving)throw new Error('กำลังส่งข้อมูลขึ้น Sheets อยู่ กรุณารอสักครู่แล้วนำเข้าอีกครั้ง');closeSheet(true);/* v39: บันทึกหมายเหตุที่พิมพ์ค้างลงเดือนเดิมก่อนเปลี่ยนตารางเวร */const prev=R;R=N;monthPicked=true;if(N.minDays)$('dm').value=N.minDays;
+    N.minDays=N.minDays||thr();storeRoster(N);lss(RDF(N.year,N.month),'');lss(RAT(N.year,N.month),new Date(Date.now()+CLK).toISOString());lss('sbk_last',N.year+'_'+N.month);
+    initMonth();if(!$('pd').hidden)rd();showImport(N,prev);pushRoster(N).then(ok=>{const e=$('irs');if(e)e.innerHTML=ok?'☁️ บันทึกตารางเวรขึ้น Google Sheets แล้ว — เครื่องอื่นจะเห็นตารางเวรนี้เองและเลือกเดือนได้':'⚠️ บันทึกตารางเวรในเครื่องนี้แล้ว แต่ส่งขึ้น Google Sheets ไม่สำเร็จ — เครื่องอื่นจะยังไม่เห็น ระบบจะลองส่งให้อีกครั้งเองเมื่อเชื่อมต่อได้';});toast('นำเข้าตารางเวรสำเร็จ ('+N.staff.length+' คน)'+(N.warn.length?' • มี '+N.warn.length+' ข้อสังเกต':''));}
    catch(err){toast('นำเข้าไม่สำเร็จ: '+err.message+' — กรุณาใช้ไฟล์ตารางเวรรูปแบบเดิม',false);}
    $('bi').disabled=false;$('bi').innerHTML='📥<span class="bl"> นำเข้าตารางเวร</span>';e.target.value='';};
  $('bx').onclick=()=>{if(typeof XLSX==='undefined'){toast('โหลดตัวสร้างไฟล์ Excel ไม่สำเร็จ (ตรวจสอบอินเทอร์เน็ต) แล้วลองใหม่',false);return;}try{rd();const AR=mkRows('all','all','');const M=thr(),head=['กะ','ตำแหน่ง','ชื่อ-สกุล',...Array.from({length:R.days},(_,i)=>i+1),'Day Off','วันทำงาน(รวมนอกตาราง)','OT','ทำแทน','สลับมาทำ','หยุดเปลี่ยน','ลา (รวมทุกชนิด)','ลาป่วย','ลากิจ','ลาพักร้อน','ลา Extra','ลาอื่น ๆ','มาสาย','ขาด','ผลตามเกณฑ์'];
@@ -2188,7 +2301,7 @@ function handleEvents(){layoutTB();window.addEventListener('resize',layoutTB);
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([head,...body]),'เช็คการมาทำงาน');
   const T=AR.map((r,i)=>{const t=r.t;return[i+1,r.s.name,r.s.shift==='day'?'กลางวัน':'กลางคืน',r.s.role==='sup'?'หัวหน้า/ตรวจการ':'รปภ.',t.plan,t.attReg,t.late,t.abs,t.ot,t.cover,t.swIn,t.swOut,t.leave,t.lvI,t.lvB,t.lvH,t.lvE,t.lvV,t.att,t.pass?'ผ่าน':t.fail?'ต้องมาเพิ่ม':'กำลังนับ'];});
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['#','ชื่อ-สกุล','กะ','ตำแหน่ง','แผน (วัน)','มา','สาย','ขาด','OT','ทำแทน','สลับมาทำ','หยุดเปลี่ยน','ลา (รวมทุกชนิด)','ลาป่วย','ลากิจ','ลาพักร้อน','ลา Extra','ลาอื่น ๆ','รวมวันทำงาน','ผล (เกณฑ์ '+M+' วัน)'],...T]),'สรุปรายบุคคล');
-  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['ตรวจสอบตารางเวร'],...(AUD().length?AUD():['ไม่พบความผิดปกติ']).map(x=>[x])]),'ตรวจสอบข้อมูล');XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['วันที่','วัน','ชื่อ-สกุล','กะ','ตำแหน่ง','สถานะ','หมายเหตุ'],...specials(AR).map(x=>[x.d+' '+MON[R.month]+' '+yTh(),TH[wdOf(R,x.d)],x.s.name,x.s.shift==='day'?'กลางวัน':'กลางคืน',x.s.role==='sup'?'หัวหน้า/ตรวจการ':'รปภ.',LBL[x.e],x.n])]),'รายการพิเศษ-หมายเหตุ');{const LD=lastDay(),rt=o=>{const m=o.p.length+o.l.length+o.a.length;return m?Math.round((o.p.length+o.l.length)*1000/m)/10:'';};XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['วันที่','วัน','ต้องปฏิบัติงาน','มา','สาย','ขาด','ลา (รวมทุกชนิด)','ลาป่วย','ลากิจ','ลาพักร้อน','ลา Extra','ลาอื่น ๆ','หยุดเปลี่ยน','มาวันหยุด (OT/แทน/สลับ)','ยังไม่เช็ค','อัตรามา (%)','หมายเหตุ'],...Array.from({length:R.days},(_,i)=>{const d=i+1,o=daySnap(AR,d),fu=d>LD;return[d+' '+MON[R.month]+' '+yTh(),TH[wdOf(R,d)],o.need.length,o.p.length,o.l.length,o.a.length,o.v.length,o.i.length,o.b.length,o.h.length,o.e.length,o.vg.length,o.s.length,o.x.length,fu?'':o.un.length,fu?'':rt(o),fu?'ยังมาไม่ถึง':''];})]),'สรุปรายวัน');}
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['ตรวจสอบตารางเวร'],...(AUD().length?AUD():['ไม่พบความผิดปกติ']).map(x=>[x])]),'ตรวจสอบข้อมูล');XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['วันที่','วัน','ชื่อ-สกุล','กะ','ตำแหน่ง','สถานะ','หมายเหตุ'],...specials(AR).map(x=>[x.d+' '+MON[R.month]+' '+yTh(),TH[wdOf(R,x.d)],x.s.name,x.s.shift==='day'?'กลางวัน':'กลางคืน',x.s.role==='sup'?'หัวหน้า/ตรวจการ':'รปภ.',LBL[x.e],(x.e==='s'||x.e==='w')?swNote(x.s,x.d,x.n):x.n])]),'รายการพิเศษ-หมายเหตุ');XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['ลำดับ','ชื่อ-สกุล','กะ','ตำแหน่ง','วันหยุดเดิมที่มาปฏิบัติงาน','วันทำงานที่หยุดแทน','เหตุผล','ผลการตรวจสอบวันคู่','รายละเอียด'],...swPairs().map((z,i)=>[i+1,z.s.name,shN(z.s.shift),roleN(z.s),...swDates(z),z.rs,swStT(z),z.msg])]),'ทะเบียนเปลี่ยนวันหยุด');{const LD=lastDay(),rt=o=>{const m=o.p.length+o.l.length+o.a.length;return m?Math.round((o.p.length+o.l.length)*1000/m)/10:'';};XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['วันที่','วัน','ต้องปฏิบัติงาน','มา','สาย','ขาด','ลา (รวมทุกชนิด)','ลาป่วย','ลากิจ','ลาพักร้อน','ลา Extra','ลาอื่น ๆ','หยุดเปลี่ยน','มาวันหยุด (OT/แทน/สลับ)','ยังไม่เช็ค','อัตรามา (%)','หมายเหตุ'],...Array.from({length:R.days},(_,i)=>{const d=i+1,o=daySnap(AR,d),fu=d>LD;return[d+' '+MON[R.month]+' '+yTh(),TH[wdOf(R,d)],o.need.length,o.p.length,o.l.length,o.a.length,o.v.length,o.i.length,o.b.length,o.h.length,o.e.length,o.vg.length,o.s.length,o.x.length,fu?'':o.un.length,fu?'':rt(o),fu?'ยังมาไม่ถึง':''];})]),'สรุปรายวัน');}
    XLSX.writeFile(wb,'SBK-SEC-'+yTh()+'-'+String(R.month+1).padStart(2,'0')+'_เช็คการมาทำงาน_'+MON[R.month]+'.xlsx');toast('ส่งออกไฟล์สำเร็จ (พนักงานทั้งหมด '+AR.length+' คน)');}
   catch(err){toast('ส่งออกไม่สำเร็จ: '+err.message,false);}};
 }
