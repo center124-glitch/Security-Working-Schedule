@@ -807,7 +807,7 @@ html[data-theme=dark] .swin>b{color:#C7D2FE}
 <noscript><style>#sp{display:none}</style></noscript>
 <div class="w">
 <header id="hd" data-pg="f">
- <h1><svg class="lgo" aria-hidden="true"><use href="#lg"/></svg><span>SBK Security Working Schedule <b class="ver" title="เวอร์ชันของโปรแกรม">v39</b><small id="sub"></small></span></h1>
+ <h1><svg class="lgo" aria-hidden="true"><use href="#lg"/></svg><span>SBK Security Working Schedule <b class="ver" title="เวอร์ชันของโปรแกรม">v40</b><small id="sub"></small></span></h1>
  <nav class="navt hnav" role="tablist" aria-label="เลือกหน้า"><button id="nf" class="on" role="tab">📝 ฟอร์มเช็คชื่อ</button><button id="nd" role="tab">📊 แดชบอร์ดสรุป</button></nav>
  <div class="hact">
   <span class="sy" id="syh" role="button" tabindex="0" title="สถานะการซิงค์ Google Sheets (แตะเพื่อซิงค์ตอนนี้)"></span><select id="mo" aria-label="เลือกเดือนตารางเวร" hidden></select><button id="bi" title="นำเข้าตารางเวร (Excel)" aria-label="นำเข้าตารางเวร">📥<span class="bl"> นำเข้าตารางเวร</span></button><input type="file" id="fi" accept=".xlsx,.xls" hidden>
@@ -935,7 +935,8 @@ html[data-theme=dark] .swin>b{color:#C7D2FE}
  <div class="shf"><button id="shPrev" aria-label="คนก่อนหน้า">◀ ก่อน</button><button id="shNext" aria-label="คนถัดไป">ถัดไป ▶</button><span class="sp"></span><button id="shClr">🧹 ล้างช่องนี้</button><button id="shDone" class="on">✔ เสร็จ</button></div>
 </div></div>
 <script>
-/* v39 — ตรวจทานความแม่นยำทั้งระบบ: ทะเบียน/ตรวจวันคู่สลับวันหยุดทุกรายการ • ไม่เขียนทับข้อมูลเครื่องอื่น • ไม่นับวันที่ยังมาไม่ถึง • รายงานรูปแบบทางการ
+/* v40 — ดึงตารางเวรเดือนใหม่จาก Sheets ให้ขึ้นเมนูทันที (กดดึงข้อมูล/กลับมาที่หน้าจอ/ทุก 3 นาที) • เดือนหนึ่งโหลดพลาดไม่กระทบเดือนอื่น • แจ้งสาเหตุเมื่อดึงไม่ได้
+   v39 — ตรวจทานความแม่นยำทั้งระบบ: ทะเบียน/ตรวจวันคู่สลับวันหยุดทุกรายการ • ไม่เขียนทับข้อมูลเครื่องอื่น • ไม่นับวันที่ยังมาไม่ถึง • รายงานรูปแบบทางการ
    v38 — ช่อง “ทำแทน” ระบุและแสดงวันที่ที่เกี่ยวข้องได้ (แทน ↷วันที่) ทั้งตารางฟอร์มและแดชบอร์ด
    v37 — เปลี่ยนวันหยุดข้ามเดือน (บันทึกทั้ง 2 เดือน + แสดงในเดือนถัดไป) • สร้างตารางเวรเดือนถัดไปล่วงหน้า • นำช่องลงชื่อออกจากรายงาน
    v36 — ตัวหนังสือแถวยอดรวมเป็นสีขาวหนาบนแถบสีเข้ม (ชัดในโหมดสว่าง)
@@ -1095,7 +1096,7 @@ const RK=(y,m)=>'sbk_roster_'+y+'_'+m;
 const rosterJSON=r=>JSON.stringify({month:r.month,year:r.year,days:r.days,staff:r.staff,minDays:r.minDays||null});
 function storeRoster(r){lss(RK(r.year,r.month),rosterJSON(r));}
 function getRoster(y,m){const s=lsg(RK(y,m));if(s){try{return cleanRoster(JSON.parse(s));}catch(e){}}return(y===DEFAULT.year&&m===DEFAULT.month)?cleanRoster(DEFAULT):null;}
-function months(){const a={};a[DEFAULT.year+'_'+DEFAULT.month]=[DEFAULT.year,DEFAULT.month];try{for(let i=0;i<localStorage.length;i++){const m=localStorage.key(i).match(/^sbk_roster_(\d+)_(\d+)$/);if(m)a[m[1]+'_'+m[2]]=[+m[1],+m[2]];}}catch(e){}return Object.values(a).sort((x,y)=>y[0]*12+y[1]-(x[0]*12+x[1]));}
+function months(){const a={};a[DEFAULT.year+'_'+DEFAULT.month]=[DEFAULT.year,DEFAULT.month];try{for(let i=0;i<localStorage.length;i++){const m=localStorage.key(i).match(/^sbk_roster_(\d+)_(\d+)$/);if(m)a[m[1]+'_'+m[2]]=[+m[1],+m[2]];}}catch(e){}for(const k in MEM){const m=k.match(/^sbk_roster_(\d+)_(\d+)$/);if(m)a[m[1]+'_'+m[2]]=[+m[1],+m[2]];}return Object.values(a).sort((x,y)=>y[0]*12+y[1]-(x[0]*12+x[1]));}
 // วันปฏิบัติงาน: กะกลางคืน 21.00-09.00 น. — ช่วงหลังเที่ยงคืนถึง 06.00 น. ยังเป็นเวรของ "เมื่อวาน" จึงเปิดมาที่วันก่อนหน้า
 // (การกันติ๊กล่วงหน้ายังใช้วันที่ตามปฏิทินจริง: lastDay())
 const OPDAY_H=6,opNow=()=>{const n=bkk();return n.getHours()<OPDAY_H?new Date(n.getTime()-OPDAY_H*3600000):n;};
@@ -1112,7 +1113,8 @@ const ST={p:'✓',l:'ส',a:'✗',v:'ลา',i:'ป่วย',b:'กิจ',h:'�
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const NOTE={};/* v26: แถบแจ้งเตือนที่ค้างไว้จนผู้ใช้ปิด (ข้อมูลเสีย / มีข้อมูลค้างส่งในเดือนอื่น / เปิดไม่สำเร็จ) */
 function notice(id,h){if(h)NOTE[id]=h;else delete NOTE[id];const e=document.getElementById('dw');if(!e)return;const ks=Object.keys(NOTE);e.hidden=!ks.length;e.innerHTML=ks.map(k=>`<div class="dwr"><span>${NOTE[k]}</span><button data-nx="${k}" aria-label="ปิดข้อความนี้">✕</button></div>`).join('');}
-const lsg=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}},lss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+/* v40: พื้นที่เก็บในเครื่องเต็ม → ตารางเวรเก็บในหน่วยความจำแทน (ใช้ได้จนปิดหน้า แล้วดึงจาก Sheets ใหม่) เดิมบันทึกไม่ลงแบบเงียบ ๆ เดือนใหม่จึงไม่ขึ้นเมนู */
+const MEM={},lsg=k=>{if(k in MEM)return MEM[k];try{return localStorage.getItem(k)||''}catch(e){return''}},lss=(k,v)=>{try{localStorage.setItem(k,v);delete MEM[k];}catch(e){if(/^sbk_roster_/.test(k))MEM[k]=v;}};
 // ดักข้อผิดพลาดที่ไม่คาดคิด: แจ้งเป็นภาษาไทย ไม่ให้หน้าค้างเงียบ (ข้อมูลที่บันทึกแล้วยังอยู่ในเครื่อง)
 let errAt=0;function onAppErr(m){try{console.error(m);}catch(e){}const t=String(m==null?'':m);if(!t||/Script error|ResizeObserver/i.test(t)||Date.now()-errAt<8000)return;errAt=Date.now();
  try{toast('เกิดข้อผิดพลาดที่ไม่คาดคิด: '+t.slice(0,140)+' — ข้อมูลที่บันทึกแล้วยังปลอดภัย หากใช้งานต่อไม่ได้ให้รีเฟรชหน้า',false);}catch(e){}}
@@ -1227,7 +1229,7 @@ function renderSync(){const n=Object.keys(DT).length,cf=Object.keys(CF).length;l
  else if(n){c='pend';t='รอส่ง '+n+' ช่อง'+(autoOn&&$('fb').value.trim()?' (ส่งอัตโนมัติ)':$('fb').value.trim()?' — แตะเพื่อส่ง':' — กรอกชื่อผู้บันทึกก่อน');}
  else{c='ok';t=lastSync?'ซิงค์แล้ว '+hhmm(lastSync):'ไม่มีรายการค้างส่ง';}
  document.querySelectorAll('.sy').forEach(e=>{e.className='sy '+c;e.textContent=t;e.title=t+' — แตะเพื่อซิงค์ตอนนี้';});/* v27: จอที่ย่อชิปเหลือจุดสี ยังดูข้อความได้จาก tooltip */$('fb').classList.toggle('bad',!$('fb').value.trim()&&n>0);}
-function syncClick(){if(Object.keys(CF).length)openConf();else if(Object.keys(DT).length)sendSync(false);else pull(false,false);}
+function syncClick(){syncRosters();/* v40 */if(Object.keys(CF).length)openConf();else if(Object.keys(DT).length)sendSync(false);else pull(false,false);}
 // ส่งอัตโนมัติหลังแก้ไข 6 วินาที (ต้องกรอกชื่อผู้บันทึก) — ล้มเหลวจะรอนานขึ้นเรื่อยๆ (15/30/60/120 วินาที)
 function scheduleAuto(){clearTimeout(autoT);if(!autoOn||!$('fb')||!$('fb').value.trim()||!Object.keys(DT).some(x=>!CF[x]))return;
  const w=autoFail?Math.min(120000,15000*2**(autoFail-1)):6000;autoT=setTimeout(async()=>{if(shOn||saving||document.hidden||!navigator.onLine){scheduleAuto();return;}await sendSync(true);scheduleAuto();},w);}
@@ -1286,10 +1288,10 @@ function openConf(){const ks=Object.keys(CF);if(!ks.length){$('cf').hidden=true;
 function resolveConf(q,mine){const c=CF[q];if(!c)return;if(!mine){const j=q.lastIndexOf('|'),k=q.slice(0,j),d=+q.slice(j+1);A[k]=A[k]||{};c.s?A[k][d]=c.s:delete A[k][d];NT[k]=NT[k]||{};c.n?NT[k][d]=c.n:delete NT[k][d];delete DT[q];}RM[q]=sg(c.s,c.n);delete CF[q];}
 function resolveAll(mine){Object.keys(CF).forEach(q=>resolveConf(q,mine));save();rf();openConf();toast(mine?'เก็บข้อมูลของคุณไว้ทั้งหมด — จะส่งขึ้น Sheets ตามรอบ':'ใช้ข้อมูลจาก Sheets ทั้งหมดแล้ว');}
 /* ---------- ตารางเวรหลายเดือน: เก็บถาวรในเครื่อง + แชร์ผ่าน Google Sheets (แผ่นงาน Roster) ---------- */
-function fillMonths(){const a=months();$('mo').innerHTML=a.map(x=>`<option value="${x[0]}_${x[1]}">${MON[x[1]]} ${x[0]>2400?x[0]:x[0]+543}</option>`).join('');{const nx=nextRosterYM();if(nx)$('mo').insertAdjacentHTML('beforeend',`<option value="new">➕ สร้างตารางเวร ${MON[nx.m]} ${nx.y>2400?nx.y:nx.y+543} ล่วงหน้า…</option>`);}$('mo').value=R.year+'_'+R.month;$('mo').hidden=false;$('mo').title=a.length<2?'มีตารางเวรในเครื่องเดือนเดียว — นำเข้าหรือซิงค์ตารางเวรเดือนอื่นเพื่อสลับดู':'เลือกเดือนตารางเวร ('+a.length+' เดือน)';}/* v27: แสดงเมนูเดือนเสมอ */
+function fillMonths(){const a=months();$('mo').innerHTML=a.map(x=>`<option value="${x[0]}_${x[1]}">${MON[x[1]]} ${x[0]>2400?x[0]:x[0]+543}</option>`).join('');{const nx=nextRosterYM();if(nx)$('mo').insertAdjacentHTML('beforeend',`<option value="new">➕ สร้างตารางเวร ${MON[nx.m]} ${nx.y>2400?nx.y:nx.y+543} ล่วงหน้า…</option>`);}$('mo').insertAdjacentHTML('beforeend','<option value="sync">🔄 ตรวจหาตารางเวรใหม่จาก Sheets</option>');$('mo').value=R.year+'_'+R.month;$('mo').hidden=false;$('mo').title=a.length<2?'มีตารางเวรในเครื่องเดือนเดียว — นำเข้าหรือซิงค์ตารางเวรเดือนอื่นเพื่อสลับดู':'เลือกเดือนตารางเวร ('+a.length+' เดือน)';}/* v27: แสดงเมนูเดือนเสมอ */
 // ห้ามเปลี่ยนเดือนระหว่างกำลังส่ง: การส่งอ้างอิงข้อมูลของเดือนที่เปิดอยู่ (กันส่ง/ลบรายการค้างผิดเดือน)
-function switchMonth(v){if(v==='new'){fillMonths();genNext();return;}monthPicked=true;if(saving){toast('กำลังส่งข้อมูลขึ้น Sheets — กรุณารอสักครู่แล้วเปลี่ยนเดือนอีกครั้ง',false);fillMonths();return;}
- const[y,m]=v.split('_').map(Number),r=getRoster(y,m);if(!r){toast('ไม่พบตารางเวรเดือนนี้',false);fillMonths();return;}closeSheet(true);R=r;lss('sbk_last',y+'_'+m);if(r.minDays)$('dm').value=r.minDays;initMonth();if(!$('pd').hidden)rd();pull(true,true);}
+function switchMonth(v){if(v==='new'){fillMonths();genNext();return;}if(v==='sync'){fillMonths();return syncRosters(true);}monthPicked=true;if(saving){toast('กำลังส่งข้อมูลขึ้น Sheets — กรุณารอสักครู่แล้วเปลี่ยนเดือนอีกครั้ง',false);fillMonths();return;}
+ const[y,m]=v.split('_').map(Number),r=getRoster(y,m);if(!r){toast('ไม่พบตารางเวรเดือนนี้',false);fillMonths();return;}closeSheet(true);R=r;if(NEWM===v){NEWM='';notice('newm',null);}lss('sbk_last',y+'_'+m);if(r.minDays)$('dm').value=r.minDays;initMonth();if(!$('pd').hidden)rd();pull(true,true);}
 // เวลาบันทึกตารางเวรแต่ละเดือน (เทียบกับ Sheets เพื่อรู้ว่าเครื่องอื่นนำเข้าฉบับใหม่กว่า)
 const RAT=(y,m)=>'sbk_roster_at_'+y+'_'+m;
 /* ===== v37: สร้างตารางเวรเดือนถัดไปล่วงหน้า — ใช้รายชื่อ/กะ/ตำแหน่ง/เกณฑ์ และ “วันหยุดประจำสัปดาห์” ของเดือนล่าสุด (วันในสัปดาห์ที่หยุด ≥2 ครั้ง; ถ้าไม่พบ ใช้ช่อง Day off) =====
@@ -1317,14 +1319,28 @@ async function pushRoster(r){const url=gasUrl(),str=rosterJSON(r);lss(RPD(r.year
  const j=await getJSON(url+'?roster=1&year='+r.year+'&month='+r.month+'&_='+Date.now());const ok=!!(j.ok&&j.roster===str);if(ok){lss(RPD(r.year,r.month),'');if(j.at)lss(RAT(r.year,r.month),String(j.at));}return ok;}catch(e){return false;}}
 // v9: ดึงตารางเวรจาก Sheets — เดิมข้ามเดือนที่มีในเครื่องแล้วเสมอ ทำให้ตารางเวรที่แก้ไข/นำเข้าใหม่จากอีกเครื่องไม่มาถึง
 //     ตอนนี้เทียบเวลาบันทึก (at จาก Code_v8.gs) ถ้าใน Sheets ใหม่กว่า → ดึงมาแทน | ถ้าเป็นเดือนที่เปิดอยู่ จะโหลดใหม่เมื่อไม่มีรายการค้างส่ง
-async function syncRosters(){try{const j=await getJSON(gasUrl()+'?rosters=1&_='+Date.now());if(!j.ok||!Array.isArray(j.list))return;let cu=null;
- for(const[y,m]of months()){if(lsg(RPD(y,m))!=='1')continue;const it=j.list.find(z=>+z.year===y&&+z.month===m),ra=it?String(it.at||''):'';if(it&&ra>lsg(RAT(y,m))){lss(RPD(y,m),'');continue;}/* ใน Sheets ใหม่กว่า → ใช้ของ Sheets */const X=getRoster(y,m);if(X&&await pushRoster(X))notice('draftsync',null);}
- for(const it of j.list){const y=+it.year,m=+it.month;if(!(y>0&&m>=0&&m<=11))continue;const la=lsg(RAT(y,m)),ra=String(it.at||'');
-  if(lsg(RK(y,m))&&(!ra||(la&&la>=ra)))continue;
-  const r=await getJSON(gasUrl()+'?roster=1&year='+y+'&month='+m+'&_='+Date.now());
-  if(r.ok&&r.roster){try{const nr=cleanRoster(JSON.parse(r.roster));const same=lsg(RK(y,m))===rosterJSON(nr);storeRoster(nr);lss(RAT(y,m),String(r.at||ra||new Date(Date.now()+CLK).toISOString()));lss(RDF(y,m),'');if(!same&&nr.year===R.year&&nr.month===R.month)cu=nr;}catch(e){}}}
- fillMonths();if(cu){applyRemoteRoster(cu);return;}omPull();
- const t=nowRoster()||latestRoster();if(t&&!monthPicked&&(t.year!==R.year||t.month!==R.month)&&!Object.keys(DT).length&&!shOn&&!saving){R=t;lss('sbk_last',t.year+'_'+t.month);if(t.minDays)$('dm').value=t.minDays;initMonth();if(!$('pd').hidden)rd();pull(true,true);toast('โหลดตารางเวรเดือน '+MON[t.month]+' '+yTh()+' จาก Google Sheets แล้ว');}}catch(e){}}
+// v40: man = ผู้ใช้กดเอง → แจ้งผลเสมอ | แต่ละเดือนแยกกัน เดือนหนึ่งพลาดไม่หยุดเดือนอื่น | โหลดเดือนใหม่สุดก่อน และขึ้นเมนูทันทีทีละเดือน
+let RSY=null,RSAT=0,RSF=0,NEWM='';
+function syncRosters(man){if(RSY){return man?RSY.then(()=>syncRosters(true)):RSY;}RSAT=Date.now();return RSY=syncRosters_(man).catch(e=>onAppErr(e.message)).finally(()=>{RSY=null;});}
+async function syncRosters_(man){let list,cu=null,add=[];const er=[];
+ try{const j=await getJSON(gasUrl()+'?rosters=1&_='+Date.now());if(!j.ok||!Array.isArray(j.list))throw new Error(j.error||'Apps Script ไม่ส่งรายการตารางเวร');list=j.list;}
+ catch(e){RSF++;/* อัตโนมัติ: ลองใหม่เองใน 20 วินาที แจ้งเมื่อพลาดติดกัน 3 ครั้ง */if(!man&&RSF<3&&navigator.onLine)setTimeout(()=>syncRosters(),20000);
+  if(man||RSF>=3)notice('rsync','⚠️ ตรวจหาตารางเวรใหม่จาก Google Sheets ไม่ได้ ('+esc(errTh(e))+') <button data-rsync="1">🔄 ลองใหม่</button>');return;}
+ const n0=opNow(),nowK=n0.getFullYear()*12+n0.getMonth(),ck=z=>(+z.year>2400?+z.year-543:+z.year)*12+ +z.month;
+ for(const it of list.slice().sort((a,b)=>ck(b)-ck(a))){const y=+it.year,m=+it.month;if(!(y>0&&m>=0&&m<=11))continue;const la=lsg(RAT(y,m)),ra=String(it.at||''),had=!!getRoster(y,m);
+  if(lsg(RK(y,m))&&had&&(!ra||(la&&la>=ra)))continue;
+  try{const r=await getJSON(gasUrl()+'?roster=1&year='+y+'&month='+m+'&_='+Date.now());if(!r.ok)throw new Error(r.error||'อ่านไม่ได้');if(!r.roster)continue;
+   const nr=cleanRoster(JSON.parse(r.roster));if(nr.year!==y||nr.month!==m)throw new Error('เดือนในตารางเวรไม่ตรงกับแถวใน Sheets');
+   const same=lsg(RK(y,m))===rosterJSON(nr);storeRoster(nr);lss(RAT(y,m),String(r.at||ra||new Date(Date.now()+CLK).toISOString()));lss(RDF(y,m),'');lss(RPD(y,m),'');
+   if(!had){add.push([y,m]);fillMonths();}if(!same&&nr.year===R.year&&nr.month===R.month)cu=nr;}
+  catch(e){er.push(MON[m]+' '+(y>2400?y:y+543)+': '+errTh(e));}}
+ for(const[y,m]of months()){if(lsg(RPD(y,m))!=='1')continue;const X=getRoster(y,m);if(X&&await pushRoster(X))notice('draftsync',null);}/* ตารางเวรที่ยังส่งไม่ขึ้น — ส่งซ้ำหลังดึงฉบับใหม่กว่าแล้ว */
+ RSF=0;fillMonths();notice('rsync',er.length?'⚠️ โหลดตารางเวรบางเดือนจาก Google Sheets ไม่ได้ — '+esc(er.slice(0,3).join(' • '))+' <button data-rsync="1">🔄 ลองใหม่</button>':null);
+ const fu=add.filter(([y,m])=>ck({year:y,month:m})>nowK&&!(y===R.year&&m===R.month)).pop();/* เดือนถัดไปเพิ่งมาถึง → บอกพร้อมปุ่มเปิด */
+ if(fu){NEWM=fu[0]+'_'+fu[1];notice('newm','📅 ตารางเวรเดือน <b>'+MON[fu[1]]+' '+(fu[0]>2400?fu[0]:fu[0]+543)+'</b> พร้อมใช้งานแล้ว <button data-goto="'+NEWM+'">เปิดเดือน'+MON[fu[1]]+'</button>');}
+ if(man)toast(er.length?'โหลดตารางเวรได้ไม่ครบทุกเดือน — ดูรายละเอียดด้านบน':add.length?'เพิ่มตารางเวรใหม่ '+add.length+' เดือน: '+add.map(z=>MON[z[1]]).join(', '):'ตารางเวรในเครื่องเป็นฉบับล่าสุดแล้ว ('+months().length+' เดือน)',!er.length);
+ if(cu){applyRemoteRoster(cu);return;}omPull();
+ const t=nowRoster()||latestRoster();if(t&&!monthPicked&&(t.year!==R.year||t.month!==R.month)&&!Object.keys(DT).length&&!shOn&&!saving){R=t;lss('sbk_last',t.year+'_'+t.month);if(t.minDays)$('dm').value=t.minDays;initMonth();if(!$('pd').hidden)rd();pull(true,true);toast('โหลดตารางเวรเดือน '+MON[t.month]+' '+yTh()+' จาก Google Sheets แล้ว');}}
 function applyRemoteRoster(nr){const go=()=>{if(nr.year!==R.year||nr.month!==R.month)return;if(Object.keys(DT).length||shOn||saving){toast('ยังมีช่องค้างส่งหรือกำลังแก้ไข — ส่งข้อมูลให้เสร็จก่อน แล้วกด “โหลดตอนนี้” อีกครั้ง',false);return;}
   R=nr;if(nr.minDays)$('dm').value=nr.minDays;initMonth(day);if(!$('pd').hidden)rd();toast('อัปเดตตารางเวร '+MON[nr.month]+' '+yTh()+' เป็นฉบับล่าสุดจาก Google Sheets แล้ว');};
  if(!Object.keys(DT).length&&!shOn&&!saving)go();else toast('มีตารางเวรเดือนนี้ฉบับใหม่ใน Google Sheets',true,{t:'โหลดตอนนี้',f:go});}
@@ -2181,9 +2197,9 @@ function handleEvents(){layoutTB();window.addEventListener('resize',layoutTB);
  $('fk').onclick=async()=>{const u=$('fu').value.trim(),k=$('fkey').value.trim();if(u&&!GASRE.test(u)){toast('URL ไม่ถูกต้อง — ต้องเป็นรูปแบบ https://script.google.com/macros/s/…/exec (ไม่มีข้อความต่อท้าย /exec)',false);return;}
   if(k&&!/^[\x21-\x7E]{4,100}$/.test(k)){toast('รหัสเชื่อมต่อใช้ได้เฉพาะตัวอักษรอังกฤษ/ตัวเลข/สัญลักษณ์ 4-100 ตัว (ไม่มีช่องว่าง)',false);return;}
   lss('sbk_gas',u);lss('sbk_key',k);toast(u?'บันทึกการเชื่อมต่อแล้ว — กำลังทดสอบ…':'กลับไปใช้ URL เริ่มต้นที่ฝังในโค้ด — กำลังทดสอบ…');
-  try{const j=await getJSON(gasUrl()+'?ping=1&_='+Date.now());if(!j.ok)throw new Error(j.error||'ตอบกลับไม่ถูกต้อง');if(j.needKey&&!k){toast('Apps Script นี้ตั้งรหัสเชื่อมต่อ (API_KEY) ไว้ — กรุณาใส่รหัสก่อน ไม่งั้นจะส่ง/ดึงข้อมูลไม่ได้',false);return;}pull(false);}
+  try{const j=await getJSON(gasUrl()+'?ping=1&_='+Date.now());if(!j.ok)throw new Error(j.error||'ตอบกลับไม่ถูกต้อง');if(j.needKey&&!k){toast('Apps Script นี้ตั้งรหัสเชื่อมต่อ (API_KEY) ไว้ — กรุณาใส่รหัสก่อน ไม่งั้นจะส่ง/ดึงข้อมูลไม่ได้',false);return;}pull(false);syncRosters();}
   catch(e){toast('ทดสอบการเชื่อมต่อไม่สำเร็จ: '+errTh(e),false);}};
- $('fl').onclick=()=>pull(false);
+ $('fl').onclick=()=>{pull(false);syncRosters();};
  $('fd').onchange=e=>goDay(+e.target.value);$('fq').oninput=e=>{fq=e.target.value.trim();rf();};
  document.querySelectorAll('.hb').forEach(b=>b.onclick=()=>{hf=+b.dataset.h;rf();});let rzW=window.innerWidth;window.addEventListener('resize',()=>{if(!$('pf').hidden)rf();else if(Math.abs(window.innerWidth-rzW)>40){clearTimeout(rdT);rdT=setTimeout(rd,250);}rzW=window.innerWidth;});// แดชบอร์ด: วาดกราฟใหม่เมื่อความกว้างเปลี่ยนจริง (หมุนจอ) ไม่ใช่แค่แถบที่อยู่ของมือถือเลื่อน
  document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));rf();});
@@ -2248,7 +2264,7 @@ function handleEvents(){layoutTB();window.addEventListener('resize',layoutTB);
   /* v26: เปิดหลายแท็บ/หน้าต่าง — เดิมแต่ละแท็บถือข้อมูลชุดของตัวเองแล้วเขียนทับกัน (ช่องที่อีกแท็บติ๊กหาย) → อีกแท็บบันทึกเมื่อไร โหลดข้อมูลเดือนนั้นใหม่ทันที */
   window.addEventListener('storage',e=>{try{if(!e.key)return;if(e.key===SK()){load(true);CF={};rf();if(!$('pd').hidden){clearTimeout(rdT);rdT=setTimeout(rd,300);}renderNote();}
    else if(/^sbk_roster_\d+_\d+$/.test(e.key))fillMonths();else if(/^sbk_att2_/.test(e.key))pendScan();}catch(x){onAppErr(x.message);}});
-  $('dw').onclick=e=>{const x=e.target.closest('button[data-nx]'),g=e.target.closest('button[data-goto]');if(x)notice(x.dataset.nx,null);else if(g)switchMonth(g.dataset.goto);else if(e.target.closest('button[data-swopen]'))swOpen();else{const gb=e.target.closest('button[data-gone]');if(gb)goneFix(gb.dataset.gone);}};window.addEventListener('offline',renderSync);
+  $('dw').onclick=e=>{const x=e.target.closest('button[data-nx]'),g=e.target.closest('button[data-goto]');if(x)notice(x.dataset.nx,null);else if(e.target.closest('button[data-rsync]'))syncRosters(true);else if(g)switchMonth(g.dataset.goto);else if(e.target.closest('button[data-swopen]'))swOpen();else{const gb=e.target.closest('button[data-gone]');if(gb)goneFix(gb.dataset.gone);}};window.addEventListener('offline',renderSync);
  ['ds','dr'].forEach(i=>$(i).onchange=rd);$('dq').oninput=()=>{clearTimeout(rdT);rdT=setTimeout(rd,180);};/* พิมพ์ค้นหาไม่กระตุก | v26: เดิม handler ของเกณฑ์วันทำงานถูกคอมเมนต์ // กลืนทั้งบรรทัด จึงไม่ทำงาน */
  $('dm').oninput=()=>{clearTimeout(rdT);rdT=setTimeout(rd,180);};$('dm').addEventListener('change',()=>{$('dm').value=thr();rd();});
  $('bt').onclick=()=>{const d=document.documentElement,dk=d.dataset.theme==='dark';d.dataset.theme=dk?'light':'dark';$('bt').innerHTML=dk?'🌙<span class="bl"> โหมดมืด</span>':'☀️<span class="bl"> โหมดสว่าง</span>';if(!$('pd').hidden)rd();};
@@ -2322,9 +2338,9 @@ function initSplash(){const s=$('sp');s.style.setProperty('--spms',SPLASH_MS+'ms
  // เช็คด้วยเวลาจริง (ไม่ใช่นับถอยหลัง) เพื่อให้ทำงานถูกต้องแม้แท็บอยู่เบื้องหลังหรือเครื่องหลับ / ไม่ล็อกระหว่างกำลังส่งข้อมูลหรือสร้างรายงาน
  const chk=()=>{if(spOn)return;if(saving||!$('pv').hidden||!$('swp').hidden||!$('hcp').hidden||!$('cpp').hidden||['bp','bj','fl','bi','pvPdf'].some(i=>$(i).disabled)){lastAct=Date.now();return;}/* ไม่พักหน้าจอระหว่างตรวจตัวอย่าง/เซ็นชื่อรายงาน */if(Date.now()-lastAct>=IDLE_MS)showSplash('idle');};
  setInterval(chk,5000);setInterval(()=>{if(!spOn&&!document.hidden&&!saving&&!shOn&&$('cf').hidden)pull(true,true);},2*60*1000);// รีเฟรชข้อมูลจาก Sheets ทุก 2 นาทีขณะเปิดใช้งาน
-  setInterval(()=>{if(!spOn&&!document.hidden)syncRosters();},10*60*1000);// ตรวจตารางเวรฉบับใหม่จากเครื่องอื่นทุก 10 นาที
+  setInterval(()=>{if(!spOn&&!document.hidden)syncRosters();},3*60*1000);// v40: ตรวจตารางเวรใหม่ทุก 3 นาที (เดิม 10)
  window.addEventListener('beforeunload',e=>{if(Object.keys(DT).length){e.preventDefault();e.returnValue='';}});// เตือนก่อนปิดหน้าถ้ายังมีช่องที่ยังไม่ส่งขึ้น Sheets
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk();});showSplash('boot');}
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){chk();if(Date.now()-RSAT>30000)syncRosters();}});/* v40: กลับมาที่หน้านี้ = ตรวจตารางเวรใหม่ทันที */showSplash('boot');}
 // manifest สร้างตอนรัน (แอปเป็นไฟล์เดียว) — ชื่อ/ไอคอนตอน Add to Home Screen ใช้ได้; ปุ่ม "ติดตั้งแอป" แบบเต็มของ Chrome ต้องโฮสต์ผ่าน HTTPS
 function initManifest(){try{const ic=s=>({src:document.querySelector('link[rel="icon"][sizes="'+s+'"]').href,sizes:s,type:'image/png',purpose:'any maskable'}),u=location.href.split('#')[0];
  const m={name:'SBK Security Working Schedule',short_name:'SBK Schedule',description:'ระบบตารางเวรและเช็คการมาทำงาน เจ้าหน้าที่รักษาความปลอดภัย ศูนย์การค้า ซีคอนบางแค',lang:'th',start_url:u,scope:u.replace(/[^/]*$/,''),display:'standalone',background_color:'#2E3A2F',theme_color:'#2E3A2F',icons:[ic('192x192'),ic('512x512')]};
